@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>ReadLog — Offline Reading Habit Tracker</title>
+  <link id="manifest-link" rel="manifest" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #273549;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dim: rgba(56, 189, 248, 0.14);
+      --green: #10b981;
+      --green-dim: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 14px 14px 92px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* Streak & Daily Target Strip */
+    .streak-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.2fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-pill {
+      background: var(--surface-2);
+      border-radius: 11px;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .stat-val {
+      font-size: 1.12rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .progress-wrap {
+      background: var(--surface-2);
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Timer Section */
+    .timer-display {
+      text-align: center;
+      padding: 10px 0 14px;
+    }
+
+    .timer-clock {
+      font-size: 2.75rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .timer-clock.running {
+      color: var(--green);
+    }
+
+    .timer-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      min-height: 18px;
+    }
+
+    .timer-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #042f2e;
+    }
+
+    .btn-pause {
+      background: var(--amber);
+      color: #451a03;
+    }
+
+    .btn-stop {
+      background: var(--accent);
+      color: #082f49;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    /* Tallies Tabs */
+    .timeframe-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .tf-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 7px 4px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tf-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    .tally-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .tally-box {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 11px;
+    }
+
+    .tally-box .k {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .tally-box .v {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tally-box .s {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Breakdown Bar */
+    .dist-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .dist-chip {
+      flex: 1;
+      background: var(--surface-2);
+      border-radius: 9px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+
+    .dist-chip .lbl {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .dist-chip .val {
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Forms & Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    input, select {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .chip-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .choice-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .choice-chip.selected {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Session History */
+    .session-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .session-item {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .session-main {
+      min-width: 0;
+    }
+
+    .session-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .session-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .session-badges {
+      display: flex;
+      gap: 5px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.66rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .badge.green {
+      background: var(--green-dim);
+      color: var(--green);
+    }
+
+    .session-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .session-dur {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .del-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      cursor: pointer;
+      margin-top: 4px;
+      padding: 2px 4px;
+    }
+
+    .del-btn:hover {
+      color: var(--red);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 500px;
+      padding: 16px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      padding: 18px 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-badge">R</div>
+      <div>
+        <h1>ReadLog</h1>
+        <div class="subtitle" id="header-date">Offline Habit Tracker</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="open-manual-btn">+ Manual</button>
+      <button class="icon-btn" id="open-settings-btn">Goals & Backup</button>
+    </div>
+  </header>
+
+  <!-- Streaks & Daily Progress -->
+  <section class="card">
+    <div class="streak-grid">
+      <div class="stat-pill">
+        <span class="stat-label">Current Streak</span>
+        <span class="stat-val" id="current-streak" style="color: var(--amber);">0d</span>
+        <span class="stat-sub" id="streak-rule-sub">≥10p or 15m</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Best Streak</span>
+        <span class="stat-val" id="best-streak">0d</span>
+        <span class="stat-sub">all-time record</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Today's Goal</span>
+        <span class="stat-val" id="today-goal-pct" style="color: var(--green);">0%</span>
+        <span class="stat-sub" id="today-goal-text">0 / 10 pages</span>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-fill" id="today-progress-bar"></div>
+    </div>
+  </section>
+
+  <!-- Live Session Timer -->
+  <section class="card">
+    <div class="card-header">
+      <span class="card-title">Live Reading Timer</span>
+      <span class="subtitle" id="timer-status-badge">Ready</span>
+    </div>
+    <div class="timer-display">
+      <div class="timer-clock" id="timer-clock">00:00:00</div>
+      <div class="timer-meta" id="timer-started-label">Tap Start when you open your book</div>
+    </div>
+    <div class="timer-controls">
+      <button class="btn btn-primary" id="btn-start-pause">Start Reading</button>
+      <button class="btn btn-stop" id="btn-finish" disabled>Finish & Log</button>
+    </div>
+  </section>
+
+  <!-- Multi-Timeframe Tallies -->
+  <section class="card">
+    <div class="card-header">
+      <span class="card-title">Reading Tallies</span>
+      <span class="subtitle" id="tally-range-label">Today</span>
+    </div>
+
+    <div class="timeframe-tabs" id="timeframe-tabs">
+      <button class="tf-btn active" data-tf="day">Day</button>
+      <button class="tf-btn" data-tf="week">Week</button>
+      <button class="tf-btn" data-tf="month">Month</button>
+      <button class="tf-btn" data-tf="year">Year</button>
+      <button class="tf-btn" data-tf="all">All-Time</button>
+    </div>
+
+    <div class="tally-grid">
+      <div class="tally-box">
+        <div class="k">Total Time Read</div>
+        <div class="v" id="tally-time" style="color: var(--accent);">0m</div>
+        <div class="s" id="tally-sessions">0 sessions</div>
+      </div>
+      <div class="tally-box">
+        <div class="k">Pages Read</div>
+        <div class="v" id="tally-pages" style="color: var(--green);">0</div>
+        <div class="s" id="tally-pace">0.0 pages/hr</div>
+      </div>
+      <div class="tally-box">
+        <div class="k">Avg Session</div>
+        <div class="v" id="tally-avg">0m</div>
+        <div class="s" id="tally-focus">Avg focus: —</div>
+      </div>
+      <div class="tally-box">
+        <div class="k">Daily Average</div>
+        <div class="v" id="tally-daily-avg">0m</div>
+        <div class="s" id="tally-active-days">0 active days</div>
+      </div>
+    </div>
+
+    <div class="dist-row" id="time-of-day-row">
+      <div class="dist-chip"><span class="lbl">Morning</span><span class="val" id="tod-morning">0m</span></div>
+      <div class="dist-chip"><span class="lbl">Afternoon</span><span class="val" id="tod-afternoon">0m</span></div>
+      <div class="dist-chip"><span class="lbl">Evening</span><span class="val" id="tod-evening">0m</span></div>
+      <div class="dist-chip"><span class="lbl">Night</span><span class="val" id="tod-night">0m</span></div>
+    </div>
+  </section>
+
+  <!-- Recent Sessions -->
+  <section class="card">
+    <div class="card-header">
+      <span class="card-title">Recent Sessions</span>
+      <span class="subtitle" id="total-logged-count">0 total</span>
+    </div>
+    <div class="session-list" id="session-list"></div>
+  </section>
+
+  <!-- Finish / Manual Log Modal -->
+  <div class="modal-backdrop" id="log-modal">
+    <div class="modal">
+      <div class="modal-title">
+        <span id="log-modal-heading">Log Reading Session</span>
+        <button class="icon-btn" id="close-log-modal">✕</button>
+      </div>
+      <form id="session-form" class="form-grid">
+        <div class="form-group">
+          <label for="inp-date">Date</label>
+          <input type="date" id="inp-date" required />
+        </div>
+        <div class="form-group">
+          <label for="inp-start">Start Time</label>
+          <input type="time" id="inp-start" required />
+        </div>
+        <div class="form-group">
+          <label for="inp-duration">Duration (minutes)</label>
+          <input type="number" id="inp-duration" min="1" max="1440" step="1" required />
+        </div>
+        <div class="form-group">
+          <label for="inp-pages">Pages Read</label>
+          <input type="number" id="inp-pages" min="0" max="5000" step="1" placeholder="e.g. 12" />
+        </div>
+        <div class="form-group full">
+          <label for="inp-book">Book Title (optional)</label>
+          <input type="text" id="inp-book" list="book-suggestions" placeholder="e.g. Atomic Habits" />
+          <datalist id="book-suggestions"></datalist>
+        </div>
+        <div class="form-group full">
+          <label>Trigger / Context</label>
+          <div class="chip-group" id="context-chips">
+            <button type="button" class="choice-chip selected" data-val="Habit Anchor">Habit Anchor</button>
+            <button type="button" class="choice-chip" data-val="Replaced Scrolling">Replaced Scrolling</button>
+            <button type="button" class="choice-chip" data-val="Break / Downtime">Break / Downtime</button>
+            <button type="button" class="choice-chip" data-val="Before Sleep">Before Sleep</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="inp-format">Format</label>
+          <select id="inp-format">
+            <option value="Physical">Physical Book</option>
+            <option value="E-Reader">E-Reader / Kindle</option>
+            <option value="Phone / Tablet">Phone / Tablet</option>
+            <option value="Audiobook">Audiobook</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="inp-focus">Focus Rating</label>
+          <select id="inp-focus">
+            <option value="3">3 — Deep Focus</option>
+            <option value="2" selected>2 — Normal</option>
+            <option value="1">1 — Distracted</option>
+          </select>
+        </div>
+        <div class="form-group full" style="margin-top: 6px; display: flex; gap: 8px;">
+          <button type="button" class="btn btn-danger" id="btn-discard-timer" style="display:none; flex:1;">Discard</button>
+          <button type="submit" class="btn btn-primary" style="flex:2;">Save Session</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings & Backup Modal -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal">
+      <div class="modal-title">
+        <span>Goals & Offline Backup</span>
+        <button class="icon-btn" id="close-settings-modal">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="set-goal-pages">Daily Page Goal</label>
+          <input type="number" id="set-goal-pages" min="1" max="500" />
+        </div>
+        <div class="form-group">
+          <label for="set-goal-mins">Daily Minutes Goal</label>
+          <input type="number" id="set-goal-mins" min="1" max="600" />
+        </div>
+        <div class="form-group full">
+          <label for="set-goal-mode">Primary Daily Progress Bar</label>
+          <select id="set-goal-mode">
+            <option value="pages">Pages per day (e.g. 10 pages)</option>
+            <option value="minutes">Minutes per day (e.g. 20 mins)</option>
+          </select>
+        </div>
+        <div class="form-group full" style="margin-top: 4px;">
+          <button type="button" class="btn btn-primary" id="btn-save-settings">Save Goals</button>
+        </div>
+        <div class="form-group full" style="border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px;">
+          <label>Data Backup (Stored Locally in Browser)</label>
+          <div style="display:flex; gap:8px; margin-top:4px;">
+            <button type="button" class="btn btn-secondary" id="btn-export-json" style="flex:1;">Export JSON</button>
+            <button type="button" class="btn btn-secondary" id="btn-export-csv" style="flex:1;">Export CSV</button>
+          </div>
+          <div style="margin-top:8px;">
+            <label for="inp-import-json" class="btn btn-secondary" style="width:100%; text-align:center;">Restore from JSON Backup</label>
+            <input type="file" id="inp-import-json" accept=".json" style="display:none;" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- PWA Manifest & Service Worker (Offline Support) ---
+    (function setupOfflinePWA() {
+      const manifest = {
+        name: "ReadLog Habit Tracker",
+        short_name: "ReadLog",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#0b1120",
+        theme_color: "#0f172a",
+        icons: [{
+          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230284c7'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='104' fill='white'%3ER%3C/text%3E%3C/svg%3E",
+          sizes: "192x192",
+          type: "image/svg+xml"
+        }]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      document.getElementById("manifest-link").setAttribute("href", URL.createObjectURL(blob));
+
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        const swCode = `
+          const CACHE = 'readlog-v1';
+          self.addEventListener('install', e => {
+            e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])));
+            self.skipWaiting();
+          });
+          self.addEventListener('activate', e => {
+            e.waitUntil(self.clients.claim());
+          });
+          self.addEventListener('fetch', e => {
+            e.respondWith(
+              caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
+                const copy = res.clone();
+                caches.open(CACHE).then(c => c.put(e.request, copy));
+                return res;
+              }).catch(() => cached))
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: "application/javascript" });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+    })();
+
+    // --- State Management ---
+    const STORAGE_KEY = "readlog_sessions_v1";
+    const SETTINGS_KEY = "readlog_settings_v1";
+    const TIMER_KEY = "readlog_active_timer_v1";
+
+    let sessions = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let settings = Object.assign({
+      goalPages: 10,
+      goalMinutes: 20,
+      goalMode: "pages"
+    }, JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}"));
+
+    let timerState = JSON.parse(localStorage.getItem(TIMER_KEY) || "null") || {
+      running: false,
+      accumulatedMs: 0,
+      lastResumeTs: null,
+      initialStartTs: null
+    };
+
+    let activeTimeframe = "day";
+    let timerInterval = null;
+    let isTimerCompletion = false;
+
+    // --- Date & Formatting Helpers ---
+    function toLocalDateStr(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function toLocalTimeStr(dateObj) {
+      const h = String(dateObj.getHours()).padStart(2, "0");
+      const m = String(dateObj.getMinutes()).padStart(2, "0");
+      return `${h}:${m}`;
+    }
+
+    function formatDuration(totalMins) {
+      totalMins = Math.round(totalMins);
+      if (totalMins < 60) return `${totalMins}m`;
+      const h = Math.floor(totalMins / 60);
+      const m = totalMins % 60;
+      return m === 0 ? `${h}h` : `${h}h ${m}m`;
+    }
+
+    function formatClock(ms) {
+      const totalSec = Math.floor(ms / 1000);
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const s = String(totalSec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    function getStartOfWeek(dateObj) {
+      const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      const day = d.getDay(); // 0 Sun, 1 Mon
+      const diff = (day === 0 ? -6 : 1) - day;
+      d.setDate(d.getDate() + diff);
+      return d;
+    }
+
+    function getTimeOfDayBucket(timeStr) {
+      const hour = parseInt((timeStr || "12:00").split(":")[0], 10);
+      if (hour >= 5 && hour < 12) return "morning";
+      if (hour >= 12 && hour < 17) return "afternoon";
+      if (hour >= 17 && hour < 21) return "evening";
+      return "night";
+    }
+
+    function saveAll() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions));
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    }
+
+    function saveTimerState() {
+      localStorage.setItem(TIMER_KEY, JSON.stringify(timerState));
+    }
+
+    // --- Timer Logic ---
+    function getElapsedMs() {
+      if (!timerState.running) return timerState.accumulatedMs;
+      return timerState.accumulatedMs + (Date.now() - timerState.lastResumeTs);
+    }
+
+    function updateTimerUI() {
+      const ms = getElapsedMs();
+      const clockEl = document.getElementById("timer-clock");
+      const startPauseBtn = document.getElementById("btn-start-pause");
+      const finishBtn = document.getElementById("btn-finish");
+      const badge = document.getElementById("timer-status-badge");
+      const startedLbl = document.getElementById("timer-started-label");
+
+      clockEl.textContent = formatClock(ms);
+
+      if (timerState.running) {
+        clockEl.classList.add("running");
+        startPauseBtn.textContent = "Pause";
+        startPauseBtn.className = "btn btn-pause";
+        finishBtn.disabled = false;
+        badge.textContent = "Reading in progress";
+        badge.style.color = "var(--green)";
+      } else if (ms > 0) {
+        clockEl.classList.remove("running");
+        startPauseBtn.textContent = "Resume";
+        startPauseBtn.className = "btn btn-primary";
+        finishBtn.disabled = false;
+        badge.textContent = "Paused";
+        badge.style.color = "var(--amber)";
+      } else {
+        clockEl.classList.remove("running");
+        startPauseBtn.textContent = "Start Reading";
+        startPauseBtn.className = "btn btn-primary";
+        finishBtn.disabled = true;
+        badge.textContent = "Ready";
+        badge.style.color = "var(--text-muted)";
+      }
+
+      if (timerState.initialStartTs) {
+        const d = new Date(timerState.initialStartTs);
+        startedLbl.textContent = `Started at ${toLocalTimeStr(d)}`;
+      } else {
+        startedLbl.textContent = "Tap Start when you open your book";
+      }
+    }
+
+    document.getElementById("btn-start-pause").addEventListener("click", () => {
+      if (timerState.running) {
+        timerState.accumulatedMs += Date.now() - timerState.lastResumeTs;
+        timerState.running = false;
+        timerState.lastResumeTs = null;
+      } else {
+        if (!timerState.initialStartTs) {
+          timerState.initialStartTs = Date.now();
+        }
+        timerState.running = true;
+        timerState.lastResumeTs = Date.now();
+      }
+      saveTimerState();
+      updateTimerUI();
+    });
+
+    document.getElementById("btn-finish").addEventListener("click", () => {
+      if (timerState.running) {
+        timerState.accumulatedMs += Date.now() - timerState.lastResumeTs;
+        timerState.running = false;
+        timerState.lastResumeTs = null;
+        saveTimerState();
+        updateTimerUI();
+      }
+      const mins = Math.max(1, Math.round(timerState.accumulatedMs / 60000));
+      const startDt = timerState.initialStartTs ? new Date(timerState.initialStartTs) : new Date();
+      openLogModal({
+        fromTimer: true,
+        date: toLocalDateStr(startDt),
+        startTime: toLocalTimeStr(startDt),
+        duration: mins
+      });
+    });
+
+    document.getElementById("btn-discard-timer").addEventListener("click", () => {
+      timerState = { running: false, accumulatedMs: 0, lastResumeTs: null, initialStartTs: null };
+      saveTimerState();
+      updateTimerUI();
+      closeLogModal();
+    });
+
+    timerInterval = setInterval(() => {
+      if (timerState.running) updateTimerUI();
+    }, 500);
+
+    // --- Streaks & Daily Target ---
+    function computeStreaks() {
+      const byDate = {};
+      sessions.forEach(s => {
+        if (!byDate[s.date]) byDate[s.date] = { mins: 0, pages: 0 };
+        byDate[s.date].mins += Number(s.duration) || 0;
+        byDate[s.date].pages += Number(s.pages) || 0;
+      });
+
+      const qualifiedDates = new Set(
+        Object.keys(byDate).filter(d =>
+          byDate[d].pages >= settings.goalPages || byDate[d].mins >= settings.goalMinutes
+        )
+      );
+
+      // Current streak (includes today if qualified, or yesterday if today not yet done)
+      let current = 0;
+      const cursor = new Date();
+      const todayStr = toLocalDateStr(cursor);
+      if (!qualifiedDates.has(todayStr)) {
+        cursor.setDate(cursor.getDate() - 1);
+      }
+      while (qualifiedDates.has(toLocalDateStr(cursor))) {
+        current++;
+        cursor.setDate(cursor.getDate() - 1);
+      }
+
+      // Best streak across all dates
+      const sortedDates = Array.from(qualifiedDates).sort();
+      let best = 0;
+      let run = 0;
+      let prevTime = null;
+      sortedDates.forEach(dStr => {
+        const [y, m, d] = dStr.split("-").map(Number);
+        const ts = new Date(y, m - 1, d).getTime();
+        if (prevTime !== null && Math.round((ts - prevTime) / 86400000) === 1) {
+          run++;
+        } else {
+          run = 1;
+        }
+        if (run > best) best = run;
+        prevTime = ts;
+      });
+
+      const todayStats = byDate[todayStr] || { mins: 0, pages: 0 };
+      return { current, best, todayStats };
+    }
+
+    // --- Tallies & Filtering ---
+    function filterSessionsByTimeframe(tf) {
+      const now = new Date();
+      const todayStr = toLocalDateStr(now);
+      const weekStart = getStartOfWeek(now);
+      const year = now.getFullYear();
+      const month = now.getMonth();
+
+      return sessions.filter(s => {
+        if (tf === "all") return true;
+        if (tf === "day") return s.date === todayStr;
+        const [sy, sm, sd] = s.date.split("-").map(Number);
+        const sDate = new Date(sy, sm - 1, sd);
+        if (tf === "week") return sDate >= weekStart && sDate <= now;
+        if (tf === "month") return sy === year && (sm - 1) === month;
+        if (tf === "year") return sy === year;
+        return true;
+      });
+    }
+
+    function renderDashboard() {
+      const now = new Date();
+      document.getElementById("header-date").textContent = now.toLocaleDateString(undefined, {
+        weekday: "short", month: "short", day: "numeric"
+      });
+
+      // Streaks & Goal
+      const { current, best, todayStats } = computeStreaks();
+      document.getElementById("current-streak").textContent = `${current}d`;
+      document.getElementById("best-streak").textContent = `${best}d`;
+      document.getElementById("streak-rule-sub").textContent = `≥${settings.goalPages}p or ${settings.goalMinutes}m`;
+
+      const targetVal = settings.goalMode === "pages" ? settings.goalPages : settings.goalMinutes;
+      const currentVal = settings.goalMode === "pages" ? todayStats.pages : todayStats.mins;
+      const unitLabel = settings.goalMode === "pages" ? "pages" : "mins";
+      const pct = Math.min(100, Math.round((currentVal / Math.max(1, targetVal)) * 100));
+
+      document.getElementById("today-goal-pct").textContent = `${pct}%`;
+      document.getElementById("today-goal-text").textContent = `${currentVal} / ${targetVal} ${unitLabel}`;
+      document.getElementById("today-progress-bar").style.width = `${pct}%`;
+
+      // Tallies
+      const filtered = filterSessionsByTimeframe(activeTimeframe);
+      const rangeNames = {
+        day: "Today",
+        week: "This Week (Mon–Sun)",
+        month: now.toLocaleDateString(undefined, { month: "long", year: "numeric" }),
+        year: String(now.getFullYear()),
+        all: "All-Time History"
+      };
+      document.getElementById("tally-range-label").textContent = rangeNames[activeTimeframe];
+
+      const totalMins = filtered.reduce((acc, s) => acc + (Number(s.duration) || 0), 0);
+      const totalPages = filtered.reduce((acc, s) => acc + (Number(s.pages) || 0), 0);
+      const count = filtered.length;
+      const activeDays = new Set(filtered.map(s => s.date)).size;
+      const pagesPerHr = totalMins > 0 ? ((totalPages / totalMins) * 60).toFixed(1) : "0.0";
+      const avgSession = count > 0 ? Math.round(totalMins / count) : 0;
+      const dailyAvg = activeDays > 0 ? Math.round(totalMins / activeDays) : 0;
+
+      const ratedSessions = filtered.filter(s => s.focus);
+      const avgFocus = ratedSessions.length > 0
+        ? (ratedSessions.reduce((a, s) => a + Number(s.focus), 0) / ratedSessions.length).toFixed(1) + "/3"
+        : "—";
+
+      document.getElementById("tally-time").textContent = formatDuration(totalMins);
+      document.getElementById("tally-sessions").textContent = `${count} session${count === 1 ? "" : "s"}`;
+      document.getElementById("tally-pages").textContent = totalPages.toLocaleString();
+      document.getElementById("tally-pace").textContent = `${pagesPerHr} pages/hr`;
+      document.getElementById("tally-avg").textContent = formatDuration(avgSession);
+      document.getElementById("tally-focus").textContent = `Avg focus: ${avgFocus}`;
+      document.getElementById("tally-daily-avg").textContent = formatDuration(dailyAvg);
+      document.getElementById("tally-active-days").textContent = `${activeDays} active day${activeDays === 1 ? "" : "s"}`;
+
+      // Time of Day Distribution
+      const tod = { morning: 0, afternoon: 0, evening: 0, night: 0 };
+      filtered.forEach(s => {
+        tod[getTimeOfDayBucket(s.startTime)] += Number(s.duration) || 0;
+      });
+      document.getElementById("tod-morning").textContent = formatDuration(tod.morning);
+      document.getElementById("tod-afternoon").textContent = formatDuration(tod.afternoon);
+      document.getElementById("tod-evening").textContent = formatDuration(tod.evening);
+      document.getElementById("tod-night").textContent = formatDuration(tod.night);
+
+      // Book Datalist Suggestions
+      const uniqueBooks = Array.from(new Set(sessions.map(s => s.book).filter(Boolean)));
+      document.getElementById("book-suggestions").innerHTML = uniqueBooks
+        .map(b => `<option value="${b.replace(/"/g, "&quot;")}"></option>`)
+        .join("");
+
+      // Recent Sessions List
+      document.getElementById("total-logged-count").textContent = `${sessions.length} total`;
+      const listEl = document.getElementById("session-list");
+      const sorted = [...sessions].sort((a, b) => `${b.date} ${b.startTime}`.localeCompare(`${a.date} ${a.startTime}`));
+
+      if (sorted.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">No sessions logged yet. Start the timer or tap <b>+ Manual</b> to log your first read.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = sorted.slice(0, 25).map(s => {
+        const focusMap = { "3": "Deep Focus", "2": "Normal", "1": "Distracted" };
+        return `
+          <div class="session-item">
+            <div class="session-main">
+              <div class="session-title">${escapeHtml(s.book || "Reading Session")}</div>
+              <div class="session-sub">${s.date} at ${s.startTime} • ${escapeHtml(s.format || "Physical")}</div>
+              <div class="session-badges">
+                ${s.pages > 0 ? `<span class="badge green">${s.pages} pages</span>` : ""}
+                ${s.context ? `<span class="badge">${escapeHtml(s.context)}</span>` : ""}
+                ${s.focus ? `<span class="badge">${focusMap[s.focus] || ""}</span>` : ""}
+              </div>
+            </div>
+            <div class="session-right">
+              <div class="session-dur">${formatDuration(s.duration)}</div>
+              <button class="del-btn" onclick="deleteSession('${s.id}')">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    window.deleteSession = function(id) {
+      if (!confirm("Delete this reading session?")) return;
+      sessions = sessions.filter(s => s.id !== id);
+      saveAll();
+      renderDashboard();
+    };
+
+    // --- Timeframe Tabs ---
+    document.getElementById("timeframe-tabs").addEventListener("click", e => {
+      if (!e.target.classList.contains("tf-btn")) return;
+      document.querySelectorAll(".tf-btn").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      activeTimeframe = e.target.dataset.tf;
+      renderDashboard();
+    });
+
+    // --- Context Chips ---
+    document.getElementById("context-chips").addEventListener("click", e => {
+      if (!e.target.classList.contains("choice-chip")) return;
+      document.querySelectorAll("#context-chips .choice-chip").forEach(c => c.classList.remove("selected"));
+      e.target.classList.add("selected");
+    });
+
+    // --- Log Modal Controls ---
+    function openLogModal({ fromTimer = false, date, startTime, duration } = {}) {
+      isTimerCompletion = fromTimer;
+      const now = new Date();
+      document.getElementById("log-modal-heading").textContent = fromTimer ? "Complete Reading Session" : "Log Manual Session";
+      document.getElementById("inp-date").value = date || toLocalDateStr(now);
+      document.getElementById("inp-start").value = startTime || toLocalTimeStr(now);
+      document.getElementById("inp-duration").value = duration || 15;
+      document.getElementById("inp-pages").value = "";
+
+      // Pre-fill most recent book
+      const lastWithBook = [...sessions].reverse().find(s => s.book);
+      document.getElementById("inp-book").value = lastWithBook ? lastWithBook.book : "";
+
+      document.getElementById("btn-discard-timer").style.display = fromTimer ? "inline-flex" : "none";
+      document.getElementById("log-modal").classList.add("open");
+    }
+
+    function closeLogModal() {
+      document.getElementById("log-modal").classList.remove("open");
+    }
+
+    document.getElementById("open-manual-btn").addEventListener("click", () => openLogModal({ fromTimer: false }));
+    document.getElementById("close-log-modal").addEventListener("click", closeLogModal);
+
+    document.getElementById("session-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const selectedContext = document.querySelector("#context-chips .choice-chip.selected")?.dataset.val || "Habit Anchor";
+      const entry = {
+        id: String(Date.now()) + Math.random().toString(36).slice(2, 6),
+        date: document.getElementById("inp-date").value,
+        startTime: document.getElementById("inp-start").value,
+        duration: Math.max(1, parseInt(document.getElementById("inp-duration").value, 10) || 1),
+        pages: Math.max(0, parseInt(document.getElementById("inp-pages").value, 10) || 0),
+        book: document.getElementById("inp-book").value.trim(),
+        context: selectedContext,
+        format: document.getElementById("inp-format").value,
+        focus: document.getElementById("inp-focus").value
+      };
+
+      sessions.push(entry);
+      saveAll();
+
+      if (isTimerCompletion) {
+        timerState = { running: false, accumulatedMs: 0, lastResumeTs: null, initialStartTs: null };
+        saveTimerState();
+        updateTimerUI();
+      }
+
+      closeLogModal();
+      renderDashboard();
+    });
+
+    // --- Settings & Export Modal ---
+    document.getElementById("open-settings-btn").addEventListener("click", () => {
+      document.getElementById("set-goal-pages").value = settings.goalPages;
+      document.getElementById("set-goal-mins").value = settings.goalMinutes;
+      document.getElementById("set-goal-mode").value = settings.goalMode;
+      document.getElementById("settings-modal").classList.add("open");
+    });
+
+    document.getElementById("close-settings-modal").addEventListener("click", () => {
+      document.getElementById("settings-modal").classList.remove("open");
+    });
+
+    document.getElementById("btn-save-settings").addEventListener("click", () => {
+      settings.goalPages = Math.max(1, parseInt(document.getElementById("set-goal-pages").value, 10) || 10);
+      settings.goalMinutes = Math.max(1, parseInt(document.getElementById("set-goal-mins").value, 10) || 20);
+      settings.goalMode = document.getElementById("set-goal-mode").value;
+      saveAll();
+      renderDashboard();
+      document.getElementById("settings-modal").classList.remove("open");
+    });
+
+    function downloadFile(content, filename, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      downloadFile(
+        JSON.stringify({ settings, sessions }, null, 2),
+        `readlog-backup-${toLocalDateStr(new Date())}.json`,
+        "application/json"
+      );
+    });
+
+    document.getElementById("btn-export-csv").addEventListener("click", () => {
+      const headers = ["Date", "StartTime", "DurationMins", "Pages", "Book", "Context", "Format", "Focus"];
+      const rows = sessions.map(s => [
+        s.date, s.startTime, s.duration, s.pages,
+        `"${(s.book || "").replace(/"/g, '""')}"`,
+        `"${(s.context || "").replace(/"/g, '""')}"`,
+        `"${(s.format || "").replace(/"/g, '""')}"`,
+        s.focus || ""
+      ].join(","));
+      downloadFile([headers.join(","), ...rows].join("\n"), `readlog-${toLocalDateStr(new Date())}.csv`, "text/csv");
+    });
+
+    document.getElementById("inp-import-json").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (Array.isArray(parsed.sessions)) {
+            sessions = parsed.sessions;
+            if (parsed.settings) settings = Object.assign(settings, parsed.settings);
+            saveAll();
+            renderDashboard();
+            alert(`Restored ${sessions.length} reading sessions.`);
+          } else {
+            alert("Invalid backup file format.");
+          }
+        } catch {
+          alert("Could not parse JSON backup.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Initial Render
+    updateTimerUI();
+    renderDashboard();
+  </script>
+</body>
+</html>
