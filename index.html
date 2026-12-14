@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+html_code = """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#1e3f2d" />
+  <meta name="theme-color" content="#1B3C53" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -11,20 +11,20 @@
   <link id="manifest-link" rel="manifest" />
   <style>
     :root {
-      --bg: #f6f4ec;
-      --surface: #fffdf7;
-      --surface-2: #ebe7da;
-      --border: #c5d1c8;
-      --text: #163022;
-      --text-muted: #4b6556;
-      --accent: #2d6a4f;
-      --accent-dim: rgba(45, 106, 79, 0.14);
-      --green: #3b7a57;
-      --green-dim: rgba(59, 122, 87, 0.15);
-      --amber: #9a6b1f;
-      --amber-dim: rgba(154, 107, 31, 0.15);
-      --red: #9e2a2b;
-      --red-dim: rgba(158, 42, 43, 0.14);
+      --bg: #1B3C53;
+      --surface: #234964;
+      --surface-2: #153043;
+      --border: rgba(210, 193, 182, 0.24);
+      --text: #D2C1B6;
+      --text-muted: rgba(210, 193, 182, 0.72);
+      --accent: #D2C1B6;
+      --accent-dim: rgba(210, 193, 182, 0.16);
+      --green: #D2C1B6;
+      --green-dim: rgba(210, 193, 182, 0.16);
+      --amber: #D2C1B6;
+      --amber-dim: rgba(210, 193, 182, 0.16);
+      --red: #D2C1B6;
+      --red-dim: rgba(210, 193, 182, 0.16);
       --radius: 14px;
     }
 
@@ -62,12 +62,13 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #24573e, #4a8b68);
+      background: linear-gradient(135deg, #275372, #153043);
+      border: 1px solid var(--border);
       display: grid;
       place-items: center;
       font-weight: 800;
       font-size: 16px;
-      color: #fffdf7;
+      color: #D2C1B6;
     }
 
     h1 {
@@ -108,7 +109,7 @@
       border-radius: var(--radius);
       padding: 15px;
       margin-bottom: 12px;
-      box-shadow: 0 2px 6px rgba(22, 48, 34, 0.04);
+      box-shadow: 0 2px 6px rgba(10, 24, 34, 0.25);
     }
 
     .card-header {
@@ -135,7 +136,7 @@
     }
 
     .tree-stage-box {
-      background: radial-gradient(circle at 50% 82%, rgba(59, 122, 87, 0.2), rgba(235, 231, 218, 0.9));
+      background: radial-gradient(circle at 50% 82%, rgba(210, 193, 182, 0.2), rgba(21, 48, 67, 0.9));
       border: 1px solid var(--border);
       border-radius: 12px;
       height: 136px;
@@ -158,8 +159,8 @@
       letter-spacing: 0.04em;
       padding: 2px 6px;
       border-radius: 999px;
-      background: #fffdf7;
-      color: var(--accent);
+      background: #1B3C53;
+      color: #D2C1B6;
       border: 1px solid var(--border);
     }
 
@@ -179,7 +180,7 @@
       background: var(--surface-2);
       border-radius: 10px;
       padding: 8px 10px;
-      border: 1px solid rgba(45, 106, 79, 0.1);
+      border: 1px solid var(--border);
     }
 
     .stat-label {
@@ -198,7 +199,7 @@
       background: var(--surface-2);
       border-radius: 10px;
       padding: 9px 10px;
-      border: 1px solid rgba(45, 106, 79, 0.1);
+      border: 1px solid var(--border);
     }
 
     .daily-goal-top {
@@ -234,12 +235,12 @@
       height: 8px;
       border-radius: 999px;
       overflow: hidden;
-      border: 1px solid rgba(45, 106, 79, 0.16);
+      border: 1px solid var(--border);
     }
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, #3b7a57, #23533b);
+      background: linear-gradient(90deg, #D2C1B6, #b39e90);
       width: 0%;
       transition: width 0.3s ease;
     }
@@ -255,6 +256,7 @@
       border-radius: 10px;
       margin-bottom: 10px;
       font-size: 0.76rem;
+      border: 1px solid var(--border);
     }
 
     .session-goal-inputs {
@@ -339,17 +341,18 @@
 
     .btn-primary {
       background: var(--accent);
-      color: #fffdf7;
+      color: #1B3C53;
     }
 
     .btn-pause {
       background: var(--amber);
-      color: #fffdf7;
+      color: #1B3C53;
     }
 
     .btn-stop {
-      background: #1f4d36;
-      color: #fffdf7;
+      background: var(--surface-2);
+      color: #D2C1B6;
+      border: 1px solid var(--border);
     }
 
     .btn-secondary {
@@ -361,7 +364,7 @@
     .btn-danger {
       background: var(--red-dim);
       color: var(--red);
-      border: 1px solid rgba(158, 42, 43, 0.35);
+      border: 1px solid rgba(210, 193, 182, 0.4);
     }
 
     .btn:disabled {
@@ -378,7 +381,7 @@
 
     .book-card {
       background: var(--surface-2);
-      border: 1px solid rgba(45, 106, 79, 0.14);
+      border: 1px solid var(--border);
       border-radius: 11px;
       padding: 11px 12px;
     }
@@ -437,7 +440,7 @@
     }
 
     .status-havent_read {
-      background: rgba(75, 101, 86, 0.16);
+      background: rgba(210, 193, 182, 0.12);
       color: var(--text-muted);
     }
 
@@ -452,12 +455,12 @@
       border-radius: 999px;
       overflow: hidden;
       margin: 8px 0 6px;
-      border: 1px solid rgba(45, 106, 79, 0.14);
+      border: 1px solid var(--border);
     }
 
     .book-prog-fill {
       height: 100%;
-      background: linear-gradient(90deg, #3b7a57, #1f4d36);
+      background: linear-gradient(90deg, #D2C1B6, #b39e90);
       transition: width 0.25s ease;
     }
 
@@ -499,6 +502,7 @@
       border-radius: 10px;
       gap: 4px;
       margin-bottom: 12px;
+      border: 1px solid var(--border);
     }
 
     .tf-btn {
@@ -515,7 +519,7 @@
     .tf-btn.active {
       background: var(--surface);
       color: var(--accent);
-      box-shadow: 0 1px 3px rgba(22, 48, 34, 0.12);
+      box-shadow: 0 1px 3px rgba(10, 24, 34, 0.25);
     }
 
     .chart-card-box {
@@ -523,7 +527,7 @@
       border-radius: 11px;
       padding: 10px 10px 8px;
       margin-bottom: 10px;
-      border: 1px solid rgba(45, 106, 79, 0.1);
+      border: 1px solid var(--border);
     }
 
     .chart-top-bar {
@@ -581,6 +585,7 @@
       background: var(--surface-2);
       border-radius: 10px;
       padding: 11px;
+      border: 1px solid var(--border);
     }
 
     .tally-box .k {
@@ -614,6 +619,7 @@
       border-radius: 9px;
       padding: 7px 6px;
       text-align: center;
+      border: 1px solid var(--border);
     }
 
     .dist-chip .lbl {
@@ -699,7 +705,7 @@
 
     .session-item {
       background: var(--surface-2);
-      border: 1px solid rgba(45, 106, 79, 0.12);
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
       display: flex;
@@ -785,7 +791,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(22, 48, 34, 0.55);
+      background: rgba(10, 24, 34, 0.72);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -1158,28 +1164,29 @@
         short_name: "ReadLog",
         start_url: "./",
         display: "standalone",
-        background_color: "#f6f4ec",
-        theme_color: "#2d6a4f",
+        background_color: "#1B3C53",
+        theme_color: "#1B3C53",
         icons: [{
-          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%232d6a4f'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='104' fill='%23fffdf7'%3ER%3C/text%3E%3C/svg%3E",
+          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%231B3C53'/%3E%3Ctext x='96' y='124' font-size='104' text-anchor='middle' fill='%23D2C1B6' font-family='sans-serif' font-weight='bold'%3ER%3C/text%3E%3C/svg%3E",
           sizes: "192x192",
           type: "image/svg+xml"
         }]
       };
-      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-      document.getElementById("manifest-link").setAttribute("href", URL.createObjectURL(blob));
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
+      document.getElementById("manifest-link").href = URL.createObjectURL(blob);
 
-      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      if ("serviceWorker" in navigator) {
         const swCode = `
-          const CACHE = 'readlog-v4';
-          self.addEventListener('install', e => {
-            e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])));
+          const CACHE = "readlog-cache-v1";
+          self.addEventListener("install", e => {
+            e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./"])));
             self.skipWaiting();
           });
-          self.addEventListener('activate', e => {
+          self.addEventListener("activate", e => {
             e.waitUntil(self.clients.claim());
           });
-          self.addEventListener('fetch', e => {
+          self.addEventListener("fetch", e => {
+            if (e.request.method !== "GET") return;
             e.respondWith(
               caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
                 const copy = res.clone();
@@ -1193,412 +1200,6 @@
         navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
       }
     })();
-
-    // --- State Management ---
-    const STORAGE_KEY = "readlog_sessions_v1";
-    const BOOKS_KEY = "readlog_books_v1";
-    const SETTINGS_KEY = "readlog_settings_v2";
-    const TIMER_KEY = "readlog_active_timer_v2";
-
-    let sessions = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    let books = JSON.parse(localStorage.getItem(BOOKS_KEY) || "[]");
-    let settings = Object.assign({
-      goalPages: 10,
-      goalMinutes: 60,
-      sessionGoalMinutes: 20
-    }, JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}"));
-
-    let timerState = JSON.parse(localStorage.getItem(TIMER_KEY) || "null") || {
-      running: false,
-      accumulatedMs: 0,
-      lastResumeTs: null,
-      initialStartTs: null,
-      sessionTargetMins: settings.sessionGoalMinutes
-    };
-
-    if (typeof timerState.sessionTargetMins !== "number") {
-      timerState.sessionTargetMins = settings.sessionGoalMinutes;
-    }
-
-    let activeTimeframe = "day";
-    let chartMetric = "minutes";
-    let timerInterval = null;
-    let isTimerCompletion = false;
-
-    // --- Date & Formatting Helpers ---
-    function toLocalDateStr(dateObj) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
-      const d = String(dateObj.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
-    }
-
-    function toLocalTimeStr(dateObj) {
-      const h = String(dateObj.getHours()).padStart(2, "0");
-      const m = String(dateObj.getMinutes()).padStart(2, "0");
-      return `${h}:${m}`;
-    }
-
-    function formatDuration(totalMins) {
-      totalMins = Math.round(totalMins);
-      if (totalMins < 60) return `${totalMins}m`;
-      const h = Math.floor(totalMins / 60);
-      const m = totalMins % 60;
-      return m === 0 ? `${h}h` : `${h}h ${m}m`;
-    }
-
-    function formatClock(ms) {
-      const totalSec = Math.floor(ms / 1000);
-      const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
-      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
-      const s = String(totalSec % 60).padStart(2, "0");
-      return `${h}:${m}:${s}`;
-    }
-
-    function getStartOfWeek(dateObj) {
-      const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
-      const day = d.getDay();
-      const diff = (day === 0 ? -6 : 1) - day;
-      d.setDate(d.getDate() + diff);
-      return d;
-    }
-
-    function getTimeOfDayBucket(timeStr) {
-      const hour = parseInt((timeStr || "12:00").split(":")[0], 10);
-      if (hour >= 5 && hour < 12) return "morning";
-      if (hour >= 12 && hour < 17) return "afternoon";
-      if (hour >= 17 && hour < 21) return "evening";
-      return "night";
-    }
-
-    function saveAll() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions));
-      localStorage.setItem(BOOKS_KEY, JSON.stringify(books));
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-    }
-
-    function saveTimerState() {
-      localStorage.setItem(TIMER_KEY, JSON.stringify(timerState));
-    }
-
-    // --- Books & Most-Recent Ordering ---
-    function getMostRecentBookTitle() {
-      const sorted = [...sessions].sort((a, b) => `${b.date} ${b.startTime}`.localeCompare(`${a.date} ${a.startTime}`));
-      const latestSessionWithBook = sorted.find(s => s.book);
-      if (latestSessionWithBook) return latestSessionWithBook.book;
-      const readingBook = books.find(b => b.status === "reading");
-      if (readingBook) return readingBook.title;
-      return books[0] ? books[0].title : "";
-    }
-
-    function getOrderedBookOptions() {
-      const sortedSessions = [...sessions].sort((a, b) => `${b.date} ${b.startTime}`.localeCompare(`${a.date} ${a.startTime}`));
-      const recencyRank = new Map();
-      sortedSessions.forEach((s, idx) => {
-        if (s.book && !recencyRank.has(s.book)) {
-          recencyRank.set(s.book, idx);
-        }
-      });
-
-      const titleSet = new Set([
-        ...books.map(b => b.title),
-        ...sessions.map(s => s.book).filter(Boolean)
-      ]);
-
-      return Array.from(titleSet).sort((a, b) => {
-        const ra = recencyRank.has(a) ? recencyRank.get(a) : 999999;
-        const rb = recencyRank.has(b) ? recencyRank.get(b) : 999999;
-        if (ra !== rb) return ra - rb;
-        return a.localeCompare(b);
-      });
-    }
-
-    // --- Grand Oak Tree Growth Renderer ---
-    function renderGrandOakTree(progressRatio) {
-      const p = Math.max(0, Math.min(1, progressRatio));
-      const svg = document.getElementById("tree-svg");
-      const stageLabel = document.getElementById("tree-stage-label");
-
-      let stageName = "Acorn";
-      if (p >= 1) stageName = "Ancient Oak";
-      else if (p >= 0.7) stageName = "Mighty Oak";
-      else if (p >= 0.4) stageName = "Young Oak";
-      else if (p >= 0.15) stageName = "Oak Sapling";
-      else if (p > 0) stageName = "Oak Sprout";
-      stageLabel.textContent = stageName;
-
-      let markup = `
-        <ellipse cx="65" cy="109" rx="52" ry="7.5" fill="#d7dfd9" />
-        <path d="M18 109 Q65 99 112 109 Z" fill="#6b4423" />
-      `;
-
-      if (p === 0) {
-        markup += `
-          <ellipse cx="65" cy="102.5" rx="6.5" ry="8" fill="#8b5a2b" stroke="#533214" stroke-width="1.3" />
-          <path d="M58 97 Q65 93 72 97 L71 100 Q65 97 59 100 Z" fill="#4f3218" />
-          <line x1="65" y1="90" x2="65" y2="95" stroke="#533214" stroke-width="1.6" stroke-linecap="round" />
-        `;
-      } else if (p < 0.15) {
-        const h = 10 + (p / 0.15) * 16;
-        markup += `
-          <ellipse cx="65" cy="105" rx="5" ry="5.5" fill="#7c4d25" />
-          <path d="M65 104 Q63 ${104 - h * 0.55} 65 ${104 - h}" stroke="#3b7a57" stroke-width="2.8" stroke-linecap="round" fill="none" />
-          <path d="M64 ${104 - h + 4} Q54 ${104 - h - 2} 52 ${104 - h + 5} Q58 ${104 - h + 8} 64 ${104 - h + 4} Z" fill="#4a8b68" />
-          <path d="M66 ${104 - h + 2} Q76 ${104 - h - 4} 78 ${104 - h + 3} Q72 ${104 - h + 7} 66 ${104 - h + 2} Z" fill="#2d6a4f" />
-        `;
-      } else {
-        const t = (p - 0.15) / 0.85;
-        const trunkTopY = 82 - t * 34;
-        const baseHalfW = 5 + t * 9.5;
-        const topHalfW = 3 + t * 5.2;
-
-        // Flared buttress roots + thick gnarled oak trunk
-        markup += `
-          <path d="M${65 - baseHalfW * 1.35} 106
-                   Q${65 - baseHalfW * 0.75} 96 ${65 - topHalfW} ${trunkTopY}
-                   L${65 + topHalfW} ${trunkTopY}
-                   Q${65 + baseHalfW * 0.75} 96 ${65 + baseHalfW * 1.35} 106
-                   Q${65 + baseHalfW * 0.65} 103 ${65} 105
-                   Q${65 - baseHalfW * 0.65} 103 ${65 - baseHalfW * 1.35} 106 Z"
-                fill="#5c3a21" stroke="#432814" stroke-width="0.9" />
-          <path d="M65 102 L65 ${trunkTopY + 5}" stroke="#432814" stroke-width="1.2" opacity="0.55" stroke-linecap="round" />
-        `;
-
-        // Spreading oak limbs
-        if (t > 0.2) {
-          const reach = 12 + t * 24;
-          markup += `
-            <path d="M${65 - topHalfW * 0.6} ${trunkTopY + 12} Q${65 - reach * 0.65} ${trunkTopY + 4} ${65 - reach} ${trunkTopY - 2}"
-                  stroke="#5c3a21" stroke-width="${2 + t * 2.6}" stroke-linecap="round" fill="none" />
-            <path d="M${65 + topHalfW * 0.6} ${trunkTopY + 10} Q${65 + reach * 0.65} ${trunkTopY + 2} ${65 + reach} ${trunkTopY - 4}"
-                  stroke="#5c3a21" stroke-width="${2 + t * 2.6}" stroke-linecap="round" fill="none" />
-          `;
-        }
-
-        // Broad horizontal oak crown clusters (Dark Sea Green palette)
-        const wScale = 0.65 + t * 0.75;
-        const hScale = 0.65 + t * 0.65;
-        markup += `
-          <ellipse cx="${65 - 22 * wScale}" cy="${trunkTopY - 2 * hScale}" rx="${16 * wScale}" ry="${11 * hScale}" fill="#23533b" />
-          <ellipse cx="${65 + 22 * wScale}" cy="${trunkTopY - 3 * hScale}" rx="${16 * wScale}" ry="${11 * hScale}" fill="#285e43" />
-          <ellipse cx="${65 - 12 * wScale}" cy="${trunkTopY - 12 * hScale}" rx="${18 * wScale}" ry="${12 * hScale}" fill="#2d6a4f" />
-          <ellipse cx="${65 + 13 * wScale}" cy="${trunkTopY - 11 * hScale}" rx="${17 * wScale}" ry="${12 * hScale}" fill="#3b7a57" />
-          <ellipse cx="65" cy="${trunkTopY - 6 * hScale}" rx="${22 * wScale}" ry="${14 * hScale}" fill="#356e4e" />
-          <ellipse cx="65" cy="${trunkTopY - 18 * hScale}" rx="${16 * wScale}" ry="${11 * hScale}" fill="#4a8b68" />
-        `;
-
-        // Mature acorns resting in the oak canopy at 100%
-        if (p >= 1) {
-          markup += `
-            <ellipse cx="44" cy="${trunkTopY - 4}" rx="2.6" ry="3.4" fill="#8b5a2b" stroke="#432814" stroke-width="0.7" />
-            <path d="M41 -8 Q44 -10 47 -8" stroke="#432814" stroke-width="1.3" fill="none" />
-            <ellipse cx="86" cy="${trunkTopY - 5}" rx="2.6" ry="3.4" fill="#8b5a2b" stroke="#432814" stroke-width="0.7" />
-            <path d="M83 -9 Q86 -11 89 -9" stroke="#432814" stroke-width="1.3" fill="none" />
-            <ellipse cx="65" cy="${trunkTopY - 25}" rx="2.6" ry="3.4" fill="#8b5a2b" stroke="#432814" stroke-width="0.7" />
-            <path d="M62 -29 Q65 -31 68 -29" stroke="#432814" stroke-width="1.3" fill="none" />
-          `;
-        }
-      }
-
-      svg.innerHTML = markup;
-    }
-
-    // --- Timer Logic ---
-    function getElapsedMs() {
-      if (!timerState.running) return timerState.accumulatedMs;
-      return timerState.accumulatedMs + (Date.now() - timerState.lastResumeTs);
-    }
-
-    function updateTimerUI() {
-      const ms = getElapsedMs();
-      const clockEl = document.getElementById("timer-clock");
-      const startPauseBtn = document.getElementById("btn-start-pause");
-      const finishBtn = document.getElementById("btn-finish");
-      const badge = document.getElementById("timer-status-badge");
-      const startedLbl = document.getElementById("timer-started-label");
-      const goalStatusEl = document.getElementById("session-goal-status");
-      const sessionFillEl = document.getElementById("session-prog-fill");
-
-      clockEl.textContent = formatClock(ms);
-
-      const targetMins = Math.max(0, Number(timerState.sessionTargetMins) || 0);
-      const elapsedMins = ms / 60000;
-
-      if (targetMins > 0) {
-        const pct = Math.min(100, (elapsedMins / targetMins) * 100);
-        sessionFillEl.style.width = `${pct}%`;
-        if (elapsedMins >= targetMins) {
-          goalStatusEl.textContent = "Goal reached!";
-          goalStatusEl.style.color = "var(--amber)";
-          sessionFillEl.style.background = "var(--amber)";
-        } else {
-          const remSecs = Math.max(0, Math.ceil(targetMins * 60 - ms / 1000));
-          const rm = Math.floor(remSecs / 60);
-          const rs = String(remSecs % 60).padStart(2, "0");
-          goalStatusEl.textContent = `${rm}:${rs} left`;
-          goalStatusEl.style.color = "var(--accent)";
-          sessionFillEl.style.background = "var(--accent)";
-        }
-      } else {
-        sessionFillEl.style.width = "0%";
-        goalStatusEl.textContent = "No limit";
-        goalStatusEl.style.color = "var(--text-muted)";
-      }
-
-      if (timerState.running) {
-        clockEl.classList.toggle("goal-hit", targetMins > 0 && elapsedMins >= targetMins);
-        clockEl.classList.toggle("running", !(targetMins > 0 && elapsedMins >= targetMins));
-        startPauseBtn.textContent = "Pause";
-        startPauseBtn.className = "btn btn-pause";
-        finishBtn.disabled = false;
-        badge.textContent = "Reading in progress";
-        badge.style.color = "var(--green)";
-      } else if (ms > 0) {
-        clockEl.classList.remove("running", "goal-hit");
-        startPauseBtn.textContent = "Resume";
-        startPauseBtn.className = "btn btn-primary";
-        finishBtn.disabled = false;
-        badge.textContent = "Paused";
-        badge.style.color = "var(--amber)";
-      } else {
-        clockEl.classList.remove("running", "goal-hit");
-        startPauseBtn.textContent = "Start Reading";
-        startPauseBtn.className = "btn btn-primary";
-        finishBtn.disabled = true;
-        badge.textContent = "Ready";
-        badge.style.color = "var(--text-muted)";
-      }
-
-      if (timerState.initialStartTs) {
-        const d = new Date(timerState.initialStartTs);
-        startedLbl.textContent = `Started at ${toLocalTimeStr(d)}`;
-      } else {
-        startedLbl.textContent = "Tap Start when you open your book";
-      }
-
-      updateDailyTreeAndGoal();
-    }
-
-    document.getElementById("session-target-mins").value = timerState.sessionTargetMins;
-    document.getElementById("session-target-mins").addEventListener("input", e => {
-      const val = Math.max(0, parseInt(e.target.value, 10) || 0);
-      timerState.sessionTargetMins = val;
-      settings.sessionGoalMinutes = val;
-      saveTimerState();
-      saveAll();
-      updateTimerUI();
-    });
-
-    document.getElementById("quick-daily-mins").value = settings.goalMinutes;
-    document.getElementById("quick-daily-mins").addEventListener("input", e => {
-      const val = Math.max(1, parseInt(e.target.value, 10) || 60);
-      settings.goalMinutes = val;
-      saveAll();
-      renderDashboard();
-    });
-
-    document.getElementById("btn-start-pause").addEventListener("click", () => {
-      if (timerState.running) {
-        timerState.accumulatedMs += Date.now() - timerState.lastResumeTs;
-        timerState.running = false;
-        timerState.lastResumeTs = null;
-      } else {
-        if (!timerState.initialStartTs) {
-          timerState.initialStartTs = Date.now();
-        }
-        timerState.running = true;
-        timerState.lastResumeTs = Date.now();
-      }
-      saveTimerState();
-      updateTimerUI();
-    });
-
-    document.getElementById("btn-finish").addEventListener("click", () => {
-      if (timerState.running) {
-        timerState.accumulatedMs += Date.now() - timerState.lastResumeTs;
-        timerState.running = false;
-        timerState.lastResumeTs = null;
-        saveTimerState();
-        updateTimerUI();
-      }
-      const mins = Math.max(1, Math.round(timerState.accumulatedMs / 60000));
-      const startDt = timerState.initialStartTs ? new Date(timerState.initialStartTs) : new Date();
-      openLogModal({
-        fromTimer: true,
-        date: toLocalDateStr(startDt),
-        startTime: toLocalTimeStr(startDt),
-        duration: mins
-      });
-    });
-
-    document.getElementById("btn-discard-timer").addEventListener("click", () => {
-      timerState = {
-        running: false,
-        accumulatedMs: 0,
-        lastResumeTs: null,
-        initialStartTs: null,
-        sessionTargetMins: settings.sessionGoalMinutes
-      };
-      saveTimerState();
-      updateTimerUI();
-      closeLogModal();
-    });
-
-    timerInterval = setInterval(() => {
-      if (timerState.running) updateTimerUI();
-    }, 500);
-
-    // --- Streaks & Daily Target ---
-    function computeStreaks() {
-      const byDate = {};
-      sessions.forEach(s => {
-        if (!byDate[s.date]) byDate[s.date] = { mins: 0, pages: 0 };
-        byDate[s.date].mins += Number(s.duration) || 0;
-        byDate[s.date].pages += Number(s.pages) || 0;
-      });
-
-      const qualifiedDates = new Set(
-        Object.keys(byDate).filter(d =>
-          byDate[d].mins >= settings.goalMinutes || byDate[d].pages >= settings.goalPages
-        )
-      );
-
-      let current = 0;
-      const cursor = new Date();
-      const todayStr = toLocalDateStr(cursor);
-      if (!qualifiedDates.has(todayStr)) {
-        cursor.setDate(cursor.getDate() - 1);
-      }
-      while (qualifiedDates.has(toLocalDateStr(cursor))) {
-        current++;
-        cursor.setDate(cursor.getDate() - 1);
-      }
-
-      const sortedDates = Array.from(qualifiedDates).sort();
-      let best = 0;
-      let run = 0;
-      let prevTime = null;
-      sortedDates.forEach(dStr => {
-        const [y, m, d] = dStr.split("-").map(Number);
-        const ts = new Date(y, m - 1, d).getTime();
-        if (prevTime !== null && Math.round((ts - prevTime) / 86400000) === 1) {
-          run++;
-        } else {
-          run = 1;
-        }
-        if (run > best) best = run;
-        prevTime = ts;
-      });
-
-      const todayStats = byDate[todayStr] || { mins: 0, pages: 0 };
-      return { current, best, todayStats };
-    }
-
-    function updateDailyTreeAndGoal() {
-      const { current, best, todayStats } = computeStreaks();
-      document.getElementById("current-streak").textContent = `${current}d`;
-      document.getElementById("best-streak").textContent = `${best}d`;
-
-      const liveExtraMins = getElapsedMs() / 60000;
-      const totalTodayMins = todayStats.mins + liveExtraMins;
-      const targetMins = Math.max(1, Number(settings.goalMinutes) || 60);
+  </script>
+</body>
+</html>"""
