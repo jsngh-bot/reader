@@ -266,8 +266,8 @@
     }
 
     .tree-stage-box.farm-mode {
-      background: radial-gradient(circle at 50% 82%, rgba(245, 158, 11, 0.16), rgba(15, 23, 42, 0.92));
-      border-color: rgba(245, 158, 11, 0.3);
+      background: radial-gradient(circle at 50% 82%, #fef08a, #fde047);
+      border-color: #eab308;
     }
 
     .tree-stage-box.aqua-mode {
@@ -458,9 +458,12 @@
     }
 
     .grove-count-pill.insect-pill { background: rgba(217, 119, 6, 0.16); color: #fbbf24; }
-    .tree-stage-box.insect-mode { background: radial-gradient(circle at 50% 75%, rgba(217,119,6,.18), rgba(15,23,42,.94)); border-color: rgba(217,119,6,.38); }
+    .tree-stage-box.insect-mode { background: radial-gradient(circle at 50% 75%, #fce7f3, #fbcfe8); border-color: #f472b6; }
     .tree-stage-box.insect-mode .tree-stage-tag { color: #fbbf24; border-color: rgba(217,119,6,.4); }
-    .grove-trees-strip.insect-strip { background: radial-gradient(circle at 50% 85%, rgba(217,119,6,.14), rgba(15,23,42,.88)); border-color: rgba(217,119,6,.28); }
+    .grove-trees-strip.insect-strip { background: radial-gradient(circle at 50% 85%, rgba(252, 231, 243, 0.28), rgba(251, 207, 232, 0.14)); border-color: rgba(244, 114, 182, 0.45); }
+    .grove-trees-strip.insect-strip .mini-tree-item { background: #fce7f3; border-color: #f472b6; }
+    .grove-trees-strip.insect-strip .mini-tree-goal { color: #9d174d; }
+    .grove-trees-strip.insect-strip .mini-tree-date { color: #831843; }
 
     .grove-trees-strip {
       display: flex;
@@ -480,8 +483,18 @@
     }
 
     .grove-trees-strip.pasture-strip {
-      background: radial-gradient(circle at 50% 88%, rgba(245, 158, 11, 0.14), rgba(15, 23, 42, 0.85));
-      border-color: rgba(245, 158, 11, 0.24);
+      background: radial-gradient(circle at 50% 88%, rgba(254, 240, 138, 0.28), rgba(253, 224, 71, 0.14));
+      border-color: rgba(234, 179, 8, 0.45);
+    }
+    .grove-trees-strip.pasture-strip .mini-tree-item {
+      background: #fef08a;
+      border-color: #eab308;
+    }
+    .grove-trees-strip.pasture-strip .mini-tree-goal {
+      color: #854d0e;
+    }
+    .grove-trees-strip.pasture-strip .mini-tree-date {
+      color: #713f12;
     }
 
     .grove-trees-strip.marine-strip {
@@ -514,7 +527,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .bookshelf-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 8px;margin-bottom:8px;scrollbar-width:thin}.bookshelf-tab{flex:0 0 auto;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);border-radius:8px;padding:7px 10px;font-size:.74rem;font-weight:700;cursor:pointer}.bookshelf-tab.active{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}.shelf-tools{display:flex;gap:7px;align-items:center;margin-bottom:8px}.book-card[draggable=true],.wishlist-card[draggable=true]{cursor:grab}.book-card.dragging,.wishlist-card.dragging{opacity:.45}.book-card.drag-over,.wishlist-card.drag-over{outline:2px dashed var(--accent);outline-offset:2px}.drag-handle{color:var(--text-muted);font-size:.72rem;margin-right:5px;user-select:none;touch-action:none;padding:2px 4px;display:inline-block}.wishlist-card{background:var(--surface-2);border:1px solid rgba(255,255,255,.05);border-radius:11px;padding:11px 12px;margin-bottom:8px}.wishlist-title{font-size:.88rem;font-weight:700}.wishlist-meta{color:var(--text-muted);font-size:.74rem;margin-top:2px}.rest-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:10px}.rest-display{width:100%;text-align:center;color:var(--text-muted);font-size:.76rem;min-height:18px}
+    .bookshelf-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 8px;margin-bottom:8px;scrollbar-width:thin}.bookshelf-tab{flex:0 0 auto;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);border-radius:8px;padding:7px 10px;font-size:.74rem;font-weight:700;cursor:pointer}.bookshelf-tab.active{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}.shelf-tools{display:flex;gap:7px;align-items:center;margin-bottom:8px}.book-card[draggable=true],.wishlist-card[draggable=true]{cursor:grab}.book-card.dragging,.wishlist-card.dragging{opacity:.45}.book-card.drag-over,.wishlist-card.drag-over{outline:2px dashed var(--accent);outline-offset:2px}.drag-handle{color:var(--text-muted);font-size:.72rem;margin-right:5px;user-select:none}.wishlist-card{background:var(--surface-2);border:1px solid rgba(255,255,255,.05);border-radius:11px;padding:11px 12px;margin-bottom:8px}.wishlist-title{font-size:.88rem;font-weight:700}.wishlist-meta{color:var(--text-muted);font-size:.74rem;margin-top:2px}.rest-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:10px}.rest-display{width:100%;text-align:center;color:var(--text-muted);font-size:.76rem;min-height:18px}
     /* Timer Section */
     .session-goal-bar {
       display: flex;
@@ -582,14 +595,6 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-    }
-
-    .untimed-bar {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: center;
     }
 
     .btn {
@@ -692,13 +697,6 @@
       gap: 4px;
     }
 
-    .book-velocity {
-      font-size: 0.69rem;
-      color: var(--accent);
-      margin-top: 4px;
-      font-weight: 600;
-    }
-
     .book-pct {
       font-size: 0.88rem;
       font-weight: 800;
@@ -720,11 +718,6 @@
     .status-reading {
       background: var(--accent-dim);
       color: var(--accent);
-    }
-
-    .status-finished {
-      background: var(--green-dim);
-      color: var(--green);
     }
 
     .status-havent_read {
@@ -939,7 +932,7 @@
       font-weight: 600;
     }
 
-    input, select, textarea {
+    input, select {
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
@@ -950,12 +943,7 @@
       font-family: inherit;
     }
 
-    textarea {
-      resize: vertical;
-      min-height: 60px;
-    }
-
-    input:focus, select:focus, textarea:focus {
+    input:focus, select:focus {
       outline: none;
       border-color: var(--accent);
     }
@@ -983,18 +971,7 @@
       color: var(--accent);
     }
 
-    /* Session History & Search */
-    .session-search-bar {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .session-search-bar input {
-      padding: 7px 10px;
-      font-size: 0.8rem;
-    }
-
+    /* Session History */
     .session-list {
       display: flex;
       flex-direction: column;
@@ -1027,18 +1004,6 @@
       font-size: 0.74rem;
       color: var(--text-muted);
       margin-top: 2px;
-    }
-
-    .session-note {
-      font-size: 0.75rem;
-      color: #cbd5e1;
-      background: rgba(15, 23, 42, 0.55);
-      border-left: 2px solid var(--accent);
-      padding: 4px 8px;
-      border-radius: 4px;
-      margin-top: 6px;
-      white-space: pre-wrap;
-      word-break: break-word;
     }
 
     .session-badges {
@@ -1135,9 +1100,19 @@
       font-size: 0.82rem;
       padding: 18px 8px;
     }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
   </style>
 </head>
 <body>
+  <canvas id="confetti-canvas"></canvas>
 
   <header>
     <div class="brand">
@@ -1215,7 +1190,7 @@
 
           <div class="daily-goal-box">
             <div class="daily-goal-top">
-              <span class="stat-label" id="daily-goal-title" style="font-weight:700; color:var(--text);">Daily Oak Goal</span>
+              <span class="stat-label" id="daily-goal-title" style="font-weight:700; color:var(--text);">Daily Goal</span>
               <span class="stat-val" id="today-goal-pct" style="font-size:0.95rem; color: var(--green);">0%</span>
             </div>
             <div class="progress-wrap">
@@ -1260,9 +1235,6 @@
 
       <div class="timer-controls"><button class="btn btn-primary" id="btn-start-pause">Start Reading</button><button class="btn btn-stop" id="btn-finish" disabled>Finish & Log</button></div>
       <div class="rest-controls"><label for="rest-time-mins">Rest time</label><input type="number" id="rest-time-mins" class="inline-num-input" min="1" max="180" value="5" aria-label="Rest time in minutes"/><span class="subtitle">min</span><button type="button" class="btn btn-secondary btn-sm" id="btn-start-rest">Start Rest</button><button type="button" class="btn btn-secondary btn-sm" id="btn-stop-rest">Reset</button><div class="rest-display" id="rest-display">Rest timer not running</div></div>
-      <div class="untimed-bar">
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-add-untimed" style="width:100%;">add untimed reading</button>
-      </div>
     </section>
 
     <!-- My Bookshelf / Library -->
@@ -1331,9 +1303,6 @@
       <div class="card-header">
         <span class="card-title">Recent Sessions</span>
         <span class="subtitle" id="total-logged-count">0 total</span>
-      </div>
-      <div class="session-search-bar">
-        <input type="search" id="session-search-input" placeholder="Search sessions, books, chapters, or notes..." aria-label="Search reading sessions" />
       </div>
       <div class="session-list" id="session-list"></div>
     </section>
@@ -1486,7 +1455,7 @@
     </section>
   </div>
 
-  <!-- Finish / Manual / Untimed Log Modal -->
+  <!-- Finish / Manual Log Modal -->
   <div class="modal-backdrop" id="log-modal">
     <div class="modal">
       <div class="modal-title">
@@ -1547,10 +1516,6 @@
             <option value="1">1 — Distracted</option>
           </select>
         </div>
-        <div class="form-group full">
-          <label for="inp-notes">Notes / Key Takeaways (optional)</label>
-          <textarea id="inp-notes" rows="2" placeholder="Favorite quote, insight, or summary from this session..."></textarea>
-        </div>
         <div class="form-group full" style="margin-top: 6px; display: flex; gap: 8px;">
           <button type="button" class="btn btn-danger" id="btn-discard-timer" style="display:none; flex:1;">Discard</button>
           <button type="submit" class="btn btn-primary" style="flex:2;">Save Session</button>
@@ -1592,7 +1557,6 @@
         <div class="form-group"><label for="book-status">Status</label>
           <select id="book-status">
             <option value="reading">Reading</option>
-            <option value="finished">Finished</option>
             <option value="havent_read">Haven't Read</option>
             <option value="dnf">DNF</option>
           </select>
@@ -1783,19 +1747,7 @@
         dayCompanions: {},
         customShelves: [],
         wishlist: [],
-        books: [
-          {
-            id: "b_default_1",
-            title: "Atomic Habits",
-            author: "James Clear",
-            genre: "Psychology",
-            status: "reading",
-            totalChapters: 20,
-            totalPages: 288,
-            pagesRead: 42,
-            lastReadAt: Date.now()
-          }
-        ],
+        books: [],
         sessions: [],
         timer: {
           status: "idle",
@@ -1804,7 +1756,8 @@
           accumulatedMs: 0,
           lastTickAt: null,
           restUntil: null,
-          restAlarmPlayedFor: null
+          restAlarmPlayedFor: null,
+          dailyGoalCelebratedDate: null
         }
       };
     }
@@ -1866,7 +1819,6 @@
     let modalMode = "manual";
     let pendingTimerMinutes = 0;
     let pendingTimerStartTime = "";
-    let sessionSearchQuery = "";
 
     function saveState() {
       try {
@@ -1964,35 +1916,8 @@
 
     function statusLabel(st) {
       if (st === "reading") return "Reading";
-      if (st === "finished") return "Finished";
       if (st === "dnf") return "DNF";
       return "Haven't Read";
-    }
-
-    function getReadingPacePagesPerHr(bookId) {
-      const bookSessions = state.sessions.filter(s => s.bookId === bookId && Number(s.pages) > 0 && Number(s.durationMins) > 0);
-      if (bookSessions.length) {
-        const mins = bookSessions.reduce((sum, s) => sum + Number(s.durationMins), 0);
-        const pages = bookSessions.reduce((sum, s) => sum + Number(s.pages), 0);
-        if (mins > 0 && pages > 0) return (pages / mins) * 60;
-      }
-      const timedSessions = state.sessions.filter(s => Number(s.pages) > 0 && Number(s.durationMins) > 0);
-      const totalMins = timedSessions.reduce((sum, s) => sum + Number(s.durationMins), 0);
-      const totalPages = timedSessions.reduce((sum, s) => sum + Number(s.pages), 0);
-      return (totalMins > 0 && totalPages > 0) ? (totalPages / totalMins) * 60 : 0;
-    }
-
-    function getBookVelocityLabel(book) {
-      const total = Math.max(1, Number(book.totalPages) || 1);
-      const read = Math.max(0, Math.min(total, Number(book.pagesRead) || 0));
-      const remaining = Math.max(0, total - read);
-      if (book.status === "finished" || remaining === 0) return "Completed";
-      const pace = getReadingPacePagesPerHr(book.id);
-      if (pace <= 0) return "";
-      const minsLeft = Math.round((remaining / pace) * 60);
-      const dailyGoal = Math.max(1, Number(state.settings.dailyGoalMins) || 60);
-      const daysLeft = Math.max(1, Math.ceil(minsLeft / dailyGoal));
-      return `Est. ${fmtDuration(minsLeft)} left (~${daysLeft} ${daysLeft === 1 ? "day" : "days"} at ${pace.toFixed(1)} p/hr)`;
     }
 
     let activeBookshelf = "recent", draggedBookId = null, draggedWishlistId = null;
@@ -2695,7 +2620,7 @@
         };
         box.classList.add("bird-mode");
         label.textContent = birdStageNames[stage];
-        document.getElementById("daily-goal-title").textContent = `Daily ${spName} Goal`;
+        document.getElementById("daily-goal-title").textContent = "Daily Goal";
         svg.innerHTML = buildBirdArtwork(companion.species, stage);
       } else if (companion.kind === "farm") {
         const meta = getFarmSpeciesMeta(companion.species);
@@ -2703,14 +2628,14 @@
         const stageSub = meta.stages[stage - 1] || "";
         box.classList.add("farm-mode");
         label.textContent = `${stage}. ${stageSub}`;
-        document.getElementById("daily-goal-title").textContent = `Daily ${meta.name} Goal`;
+        document.getElementById("daily-goal-title").textContent = "Daily Goal";
         svg.innerHTML = buildFarmArtwork(meta.id, stage);
       } else if (companion.kind === "insect") {
         const meta = INSECT_SPECIES.find(sp => sp.id === companion.species) || INSECT_SPECIES[0];
         const stage = getInsectStageIndex(ratio);
         box.classList.add("insect-mode");
         label.textContent = `${stage}. ${meta.stages[stage - 1]}`;
-        document.getElementById("daily-goal-title").textContent = `Daily ${meta.name} Goal`;
+        document.getElementById("daily-goal-title").textContent = "Daily Goal";
         svg.innerHTML = buildInsectArtwork(meta.id, stage);
       } else if (companion.kind === "aqua") {
         const meta = getAquaSpeciesMeta(companion.species);
@@ -2718,7 +2643,7 @@
         const stageSub = meta.stages[stage - 1] || "";
         box.classList.add("aqua-mode");
         label.textContent = `${stage}. ${stageSub}`;
-        document.getElementById("daily-goal-title").textContent = `Daily ${meta.name} Goal`;
+        document.getElementById("daily-goal-title").textContent = "Daily Goal";
         svg.innerHTML = buildAquaArtwork(meta.id, stage);
       } else {
         const stage = getTreeStageIndex(ratio);
@@ -2731,7 +2656,7 @@
           5: `5. Mature ${spName}`
         };
         label.textContent = treeStageNames[stage];
-        document.getElementById("daily-goal-title").textContent = `Daily ${spName} Goal`;
+        document.getElementById("daily-goal-title").textContent = "Daily Goal";
         svg.innerHTML = buildTreeArtwork(companion.species, stage);
       }
     }
@@ -3006,6 +2931,136 @@
       }).join("");
     }
 
+
+    // --- Daily Goal Celebration (Confetti + 5s Beat) ---
+    let celebrationAudioCtx = null;
+    function prepareCelebrationAudio() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx && !celebrationAudioCtx) celebrationAudioCtx = new AudioCtx();
+        if (celebrationAudioCtx && celebrationAudioCtx.state === "suspended") celebrationAudioCtx.resume();
+      } catch (e) {}
+    }
+
+    function playFiveSecondGoalBeat() {
+      try {
+        prepareCelebrationAudio();
+        const ctx = celebrationAudioCtx;
+        if (!ctx) return;
+        const start = ctx.currentTime + 0.03;
+        const duration = 5.0;
+        const step = 0.25; // 120 BPM sixteenth/eighth groove over 5.0s (20 steps)
+        const totalSteps = Math.floor(duration / step);
+        const melody = [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 587.33, 739.99, 880.0, 1174.66];
+
+        for (let i = 0; i < totalSteps; i++) {
+          const t = start + i * step;
+
+          // Kick punch on every 2nd step
+          if (i % 2 === 0) {
+            const kickOsc = ctx.createOscillator();
+            const kickGain = ctx.createGain();
+            kickOsc.type = "sine";
+            kickOsc.frequency.setValueAtTime(140, t);
+            kickOsc.frequency.exponentialRampToValueAtTime(42, t + 0.14);
+            kickGain.gain.setValueAtTime(0.26, t);
+            kickGain.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+            kickOsc.connect(kickGain);
+            kickGain.connect(ctx.destination);
+            kickOsc.start(t);
+            kickOsc.stop(t + 0.17);
+          }
+
+          // Snare/clap noise burst on off-beats
+          if (i % 2 === 1) {
+            const bufSize = Math.floor(ctx.sampleRate * 0.11);
+            const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let s = 0; s < bufSize; s++) data[s] = (Math.random() * 2 - 1) * (1 - s / bufSize);
+            const noise = ctx.createBufferSource();
+            noise.buffer = buffer;
+            const filter = ctx.createBiquadFilter();
+            filter.type = "highpass";
+            filter.frequency.value = 900;
+            const nGain = ctx.createGain();
+            nGain.gain.setValueAtTime(0.13, t);
+            nGain.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+            noise.connect(filter);
+            filter.connect(nGain);
+            nGain.connect(ctx.destination);
+            noise.start(t);
+          }
+
+          // Bright synth arpeggio chime
+          const noteOsc = ctx.createOscillator();
+          const noteGain = ctx.createGain();
+          noteOsc.type = "triangle";
+          noteOsc.frequency.setValueAtTime(melody[i % melody.length], t);
+          noteGain.gain.setValueAtTime(0.001, t);
+          noteGain.gain.linearRampToValueAtTime(0.11, t + 0.02);
+          noteGain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+          noteOsc.connect(noteGain);
+          noteGain.connect(ctx.destination);
+          noteOsc.start(t);
+          noteOsc.stop(t + 0.23);
+        }
+      } catch (e) {}
+    }
+
+    let confettiAnimId = null;
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+      const colors = ["#38bdf8", "#10b981", "#f59e0b", "#f472b6", "#a78bfa", "#fde047", "#fb7185"];
+      const pieces = Array.from({ length: 140 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.4,
+        w: 6 + Math.random() * 6,
+        h: 8 + Math.random() * 8,
+        vx: -2.2 + Math.random() * 4.4,
+        vy: 2.6 + Math.random() * 4.2,
+        rot: Math.random() * Math.PI * 2,
+        vrot: -0.12 + Math.random() * 0.24,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      const endTime = performance.now() + 5200;
+      function frame(now) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+        for (const p of pieces) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.045;
+          p.rot += p.vrot;
+          if (p.y < canvas.height + 30) active = true;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+        if (now < endTime && active) {
+          confettiAnimId = requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiAnimId = null;
+        }
+      }
+      confettiAnimId = requestAnimationFrame(frame);
+    }
+
+    function triggerDailyGoalCelebration() {
+      launchConfetti();
+      playFiveSecondGoalBeat();
+    }
+
     // --- Streaks & Daily Goal ---
     function computeStreaks(effectiveTodayMins) {
       const minsByDay = {};
@@ -3061,7 +3116,7 @@
       const goalMins = Math.max(1, Number(state.settings.dailyGoalMins) || 60);
       const effectiveTodayMins = getEffectiveTodayMinutes();
       const rawPct = (effectiveTodayMins / goalMins) * 100;
-      const pctDisplay = Math.min(100, Math.round(rawPct));
+      const pctDisplay = Math.round(rawPct);
       const barWidth = Math.min(100, rawPct);
       const companion = getActiveTodayCompanion();
 
@@ -3074,6 +3129,18 @@
 
       const shownMins = Math.floor(effectiveTodayMins);
       document.getElementById("today-goal-text").textContent = `${shownMins}m / ${goalMins}m`;
+
+      const todayKey = todayStr(0);
+      if (effectiveTodayMins >= goalMins) {
+        if (state.timer.dailyGoalCelebratedDate !== todayKey) {
+          state.timer.dailyGoalCelebratedDate = todayKey;
+          saveState();
+          triggerDailyGoalCelebration();
+        }
+      } else if (state.timer.dailyGoalCelebratedDate === todayKey) {
+        state.timer.dailyGoalCelebratedDate = null;
+        saveState();
+      }
 
       renderCompanion(effectiveTodayMins, goalMins, companion);
 
@@ -3286,74 +3353,41 @@
       document.getElementById("tod-night").textContent = fmtDuration(tod.night);
     }
 
-    // --- Touch-Friendly Drag & Drop Helper (Mobile + Desktop Support) ---
-    function attachTouchReorder(card, wrap, itemSelector, idAttr, onReorder) {
-      const handle = card.querySelector(".drag-handle") || card;
-      let draggingTouch = false;
-      let currentTargetId = null;
-
-      handle.addEventListener("touchstart", (e) => {
-        if (e.touches.length !== 1) return;
-        draggingTouch = true;
-        currentTargetId = null;
-        card.classList.add("dragging");
-      }, { passive: true });
-
-      handle.addEventListener("touchmove", (e) => {
-        if (!draggingTouch || e.touches.length !== 1) return;
-        e.preventDefault();
-        const touch = e.touches[0];
-        const elUnder = document.elementFromPoint(touch.clientX, touch.clientY);
-        const targetCard = elUnder ? elUnder.closest(itemSelector) : null;
-        wrap.querySelectorAll(itemSelector).forEach(x => x.classList.remove("drag-over"));
-        if (targetCard && targetCard !== card) {
-          targetCard.classList.add("drag-over");
-          currentTargetId = targetCard.getAttribute(idAttr);
-        } else {
-          currentTargetId = null;
-        }
-      }, { passive: false });
-
-      const finishTouch = () => {
-        if (!draggingTouch) return;
-        draggingTouch = false;
-        const fromId = card.getAttribute(idAttr);
-        wrap.querySelectorAll(itemSelector).forEach(x => x.classList.remove("dragging", "drag-over"));
-        if (fromId && currentTargetId && fromId !== currentTargetId) {
-          onReorder(fromId, currentTargetId);
-        }
-        currentTargetId = null;
-      };
-
-      handle.addEventListener("touchend", finishTouch);
-      handle.addEventListener("touchcancel", finishTouch);
-    }
-
     // --- Bookshelf ---
     function renderShelfTabs(){
-      const tabs=[{id:"recent",name:"Recent"},{id:"all",name:"All Books"},{id:"finished",name:"Finished"},...state.customShelves];
+      const tabs=[{id:"recent",name:"Recent"},{id:"all",name:"All Books"},...state.customShelves];
       const el=document.getElementById("bookshelf-tabs");
       el.innerHTML=tabs.map(t=>`<button type="button" class="bookshelf-tab ${activeBookshelf===t.id?"active":""}" data-shelf-tab="${escapeHtml(t.id)}">${escapeHtml(t.name)}</button>`).join("");
       el.querySelectorAll("[data-shelf-tab]").forEach(b=>b.addEventListener("click",()=>{activeBookshelf=b.dataset.shelfTab;renderBookshelf();}));
     }
+    function getBookPaceEstimateText(book, remainingPages) {
+      if (remainingPages <= 0) return "Completed";
+      const bookSessions = state.sessions.filter(s => s.bookId === book.id && Number(s.durationMins) > 0 && Number(s.pages) > 0);
+      const sourceSessions = bookSessions.length
+        ? bookSessions
+        : state.sessions.filter(s => Number(s.durationMins) > 0 && Number(s.pages) > 0);
+      const totalMins = sourceSessions.reduce((sum, s) => sum + Number(s.durationMins), 0);
+      const totalPages = sourceSessions.reduce((sum, s) => sum + Number(s.pages), 0);
+      if (totalMins <= 0 || totalPages <= 0) return "";
+      const pagesPerHourExact = (totalPages / totalMins) * 60;
+      const pagesPerHourWhole = Math.max(1, Math.round(pagesPerHourExact));
+      const dailyGoalHours = Math.max(1, Number(state.settings.dailyGoalMins) || 60) / 60;
+      const pagesPerDay = pagesPerHourWhole * dailyGoalHours;
+      const estDays = Math.max(1, Math.ceil(remainingPages / pagesPerDay));
+      const dayWord = estDays === 1 ? "day" : "days";
+      return `~ ${estDays} ${dayWord} at ${pagesPerHourWhole} pages /hour`;
+    }
+
     function renderBookshelf(){
       renderShelfTabs(); const wrap=document.getElementById("bookshelf-list"); let ordered=getOrderedBooks();
       if(activeBookshelf==="recent") ordered=ordered.filter(b=>Number(b.lastReadAt)>0).sort((a,b)=>{const ar=Number.isFinite(a.recentOrder),br=Number.isFinite(b.recentOrder);if(ar&&br)return a.recentOrder-b.recentOrder;if(ar!==br)return ar?1:-1;return (b.lastReadAt||0)-(a.lastReadAt||0);});
-      else if(activeBookshelf==="finished") ordered=ordered.filter(b=>b.status==="finished");
       else if(activeBookshelf!=="all") ordered=ordered.filter(b=>b.customShelfId===activeBookshelf);
-      if(!ordered.length){wrap.innerHTML=`<div class="empty-state">${activeBookshelf==="recent"?"No recently opened books yet.":activeBookshelf==="finished"?"No finished books yet. Mark a book as Finished or reach 100% of its pages.":"No books on this shelf yet. Add or assign books to this shelf."}</div>`;return;}
-      wrap.innerHTML=ordered.map(b=>{const total=Math.max(1,Number(b.totalPages)||1),read=Math.max(0,Math.min(total,Number(b.pagesRead)||0)),pct=Math.min(100,Math.round(read/total*100)),chapters=Number(b.totalChapters)>0?` • ${b.totalChapters} ch`:"",author=b.author?`<div class="book-author">${escapeHtml(b.author)}</div>`:"",vel=getBookVelocityLabel(b),velHtml=vel?`<div class="book-velocity">${escapeHtml(vel)}</div>`:"";return `<div class="book-card" draggable="true" data-book-id="${escapeHtml(b.id)}"><div class="book-top"><div><div class="book-name"><span class="drag-handle">⠿</span>${escapeHtml(b.title)}</div>${author}<div class="book-meta"><span class="status-pill status-${b.status||"reading"}">${statusLabel(b.status)}</span><span>${escapeHtml(b.genre||"General")}${chapters}</span></div>${velHtml}</div><div class="book-pct">${pct}%</div></div><div class="book-prog-wrap"><div class="book-prog-fill" style="width:${pct}%"></div></div><div class="book-footer"><span>${read} / ${total} pages</span><div class="book-actions"><button class="link-btn" onclick="quickAddPage('${b.id}')">+1p</button><button class="link-btn" onclick="openEditBookModal('${b.id}')">Edit</button><button class="link-btn danger" onclick="deleteBook('${b.id}')">Remove</button></div></div></div>`;}).join("");
-      wrap.querySelectorAll(".book-card").forEach(c=>{
-        c.addEventListener("dragstart",e=>{draggedBookId=c.dataset.bookId;c.classList.add("dragging");e.dataTransfer.effectAllowed="move";});
-        c.addEventListener("dragend",()=>{draggedBookId=null;wrap.querySelectorAll(".book-card").forEach(x=>x.classList.remove("dragging","drag-over"));});
-        c.addEventListener("dragover",e=>{e.preventDefault();if(c.dataset.bookId!==draggedBookId)c.classList.add("drag-over");});
-        c.addEventListener("dragleave",()=>c.classList.remove("drag-over"));
-        c.addEventListener("drop",e=>{e.preventDefault();c.classList.remove("drag-over");reorderBook(draggedBookId,c.dataset.bookId);});
-        attachTouchReorder(c,wrap,".book-card","data-book-id",reorderBook);
-      });
+      if(!ordered.length){wrap.innerHTML=`<div class="empty-state">${activeBookshelf==="recent"?"No recently opened books yet.":"No books on this shelf yet. Add or assign books to this shelf."}</div>`;return;}
+      wrap.innerHTML=ordered.map(b=>{const total=Math.max(1,Number(b.totalPages)||1),read=Math.max(0,Math.min(total,Number(b.pagesRead)||0)),remaining=Math.max(0,total-read),pct=Math.min(100,Math.round(read/total*100)),chapters=Number(b.totalChapters)>0?` • ${b.totalChapters} ch`:"",author=b.author?`<div class="book-author">${escapeHtml(b.author)}</div>`:"",paceEst=getBookPaceEstimateText(b,remaining),paceHtml=paceEst?`<div style="font-size:0.7rem;color:var(--accent);margin-top:2px;">${escapeHtml(paceEst)}</div>`:"";return `<div class="book-card" draggable="true" data-book-id="${escapeHtml(b.id)}"><div class="book-top"><div><div class="book-name"><span class="drag-handle">⠿</span>${escapeHtml(b.title)}</div>${author}<div class="book-meta"><span class="status-pill status-${b.status||"reading"}">${statusLabel(b.status)}</span><span>${escapeHtml(b.genre||"General")}${chapters}</span></div></div><div class="book-pct">${pct}%</div></div><div class="book-prog-wrap"><div class="book-prog-fill" style="width:${pct}%"></div></div><div class="book-footer"><div><span>${read} / ${total} pages</span>${paceHtml}</div><div class="book-actions"><button class="link-btn" onclick="quickAddPage('${b.id}')">+1p</button><button class="link-btn" onclick="openEditBookModal('${b.id}')">Edit</button><button class="link-btn danger" onclick="deleteBook('${b.id}')">Remove</button></div></div></div>`;}).join("");
+      wrap.querySelectorAll(".book-card").forEach(c=>{c.addEventListener("dragstart",e=>{draggedBookId=c.dataset.bookId;c.classList.add("dragging");e.dataTransfer.effectAllowed="move";});c.addEventListener("dragend",()=>{draggedBookId=null;wrap.querySelectorAll(".book-card").forEach(x=>x.classList.remove("dragging","drag-over"));});c.addEventListener("dragover",e=>{e.preventDefault();if(c.dataset.bookId!==draggedBookId)c.classList.add("drag-over");});c.addEventListener("dragleave",()=>c.classList.remove("drag-over"));c.addEventListener("drop",e=>{e.preventDefault();c.classList.remove("drag-over");reorderBook(draggedBookId,c.dataset.bookId);});});
     }
     function reorderBook(from,to){if(!from||!to||from===to)return;let a=activeBookshelf==="recent"?getOrderedBooks().filter(b=>Number(b.lastReadAt)>0).sort((x,y)=>{const xr=Number.isFinite(x.recentOrder),yr=Number.isFinite(y.recentOrder);if(xr&&yr)return x.recentOrder-y.recentOrder;if(xr!==yr)return xr?1:-1;return (y.lastReadAt||0)-(x.lastReadAt||0);}):getOrderedBooks();const i=a.findIndex(x=>x.id===from),j=a.findIndex(x=>x.id===to);if(i<0||j<0)return;const [m]=a.splice(i,1);a.splice(j,0,m);a.forEach((b,k)=>{if(activeBookshelf==="recent")b.recentOrder=k;else b.sortOrder=k;});saveState();renderBookshelf();}
-    function renderWishlist(){const wrap=document.getElementById("wishlist-list");if(!state.wishlist.length){wrap.innerHTML=`<div class="empty-state">Your dream library is empty. Add books you hope to own or read.</div>`;return;}wrap.innerHTML=state.wishlist.map(w=>`<div class="wishlist-card" draggable="true" data-wishlist-id="${escapeHtml(w.id)}"><div class="book-top"><div><div class="wishlist-title"><span class="drag-handle">⠿</span>${escapeHtml(w.title)}</div><div class="wishlist-meta">${escapeHtml(w.author||"Author unknown")}${w.genre?" • "+escapeHtml(w.genre):""}</div>${w.notes?`<div class="wishlist-meta">${escapeHtml(w.notes)}</div>`:""}</div><button class="link-btn danger" onclick="removeWishlistBook('${w.id}')">Remove</button></div></div>`).join("");wrap.querySelectorAll(".wishlist-card").forEach(c=>{c.addEventListener("dragstart",e=>{draggedWishlistId=c.dataset.wishlistId;c.classList.add("dragging");e.dataTransfer.effectAllowed="move";});c.addEventListener("dragend",()=>{draggedWishlistId=null;wrap.querySelectorAll(".wishlist-card").forEach(x=>x.classList.remove("dragging","drag-over"));});c.addEventListener("dragover",e=>{e.preventDefault();if(c.dataset.wishlistId!==draggedWishlistId)c.classList.add("drag-over");});c.addEventListener("dragleave",()=>c.classList.remove("drag-over"));c.addEventListener("drop",e=>{e.preventDefault();c.classList.remove("drag-over");reorderWishlist(draggedWishlistId,c.dataset.wishlistId);});attachTouchReorder(c,wrap,".wishlist-card","data-wishlist-id",reorderWishlist);});}
+    function renderWishlist(){const wrap=document.getElementById("wishlist-list");if(!state.wishlist.length){wrap.innerHTML=`<div class="empty-state">Your dream library is empty. Add books you hope to own or read.</div>`;return;}wrap.innerHTML=state.wishlist.map(w=>`<div class="wishlist-card" draggable="true" data-wishlist-id="${escapeHtml(w.id)}"><div class="book-top"><div><div class="wishlist-title"><span class="drag-handle">⠿</span>${escapeHtml(w.title)}</div><div class="wishlist-meta">${escapeHtml(w.author||"Author unknown")}${w.genre?" • "+escapeHtml(w.genre):""}</div>${w.notes?`<div class="wishlist-meta">${escapeHtml(w.notes)}</div>`:""}</div><button class="link-btn danger" onclick="removeWishlistBook('${w.id}')">Remove</button></div></div>`).join("");wrap.querySelectorAll(".wishlist-card").forEach(c=>{c.addEventListener("dragstart",e=>{draggedWishlistId=c.dataset.wishlistId;c.classList.add("dragging");e.dataTransfer.effectAllowed="move";});c.addEventListener("dragend",()=>{draggedWishlistId=null;wrap.querySelectorAll(".wishlist-card").forEach(x=>x.classList.remove("dragging","drag-over"));});c.addEventListener("dragover",e=>{e.preventDefault();if(c.dataset.wishlistId!==draggedWishlistId)c.classList.add("drag-over");});c.addEventListener("dragleave",()=>c.classList.remove("drag-over"));c.addEventListener("drop",e=>{e.preventDefault();c.classList.remove("drag-over");reorderWishlist(draggedWishlistId,c.dataset.wishlistId);});});}
     function reorderWishlist(from,to){const i=state.wishlist.findIndex(w=>w.id===from),j=state.wishlist.findIndex(w=>w.id===to);if(i<0||j<0||i===j)return;const [x]=state.wishlist.splice(i,1);state.wishlist.splice(j,0,x);saveState();renderWishlist();}
     window.removeWishlistBook=id=>{state.wishlist=state.wishlist.filter(w=>w.id!==id);saveState();renderWishlist();};
     document.getElementById("add-custom-shelf-btn").addEventListener("click",()=>{document.getElementById("shelf-form").reset();document.getElementById("shelf-modal").classList.add("open");document.getElementById("shelf-name-input").focus();});
@@ -3370,11 +3404,7 @@
     window.quickAddPage = function(bookId) {
       const book = state.books.find(b => b.id === bookId);
       if (!book) return;
-      const total = Number(book.totalPages) || 9999;
-      book.pagesRead = Math.min(total, (Number(book.pagesRead) || 0) + 1);
-      if (Number(book.totalPages) > 0 && book.pagesRead >= Number(book.totalPages)) {
-        book.status = "finished";
-      }
+      book.pagesRead = Math.min(Number(book.totalPages) || 9999, (Number(book.pagesRead) || 0) + 1);
       book.lastReadAt = Date.now();
       book.recentOrder = null;
       saveState();
@@ -3390,7 +3420,12 @@
     // --- Recent Sessions ---
     function renderSessions() {
       const listEl = document.getElementById("session-list");
-      const q = sessionSearchQuery.trim().toLowerCase();
+      document.getElementById("total-logged-count").textContent = `${state.sessions.length} total`;
+
+      if (!state.sessions.length) {
+        listEl.innerHTML = `<div class="empty-state">No reading sessions logged yet. Use the timer above or tap "+ Manual".</div>`;
+        return;
+      }
 
       const sorted = [...state.sessions].sort((a, b) => {
         const da = `${a.date || ""}T${a.startTime || "00:00"}`;
@@ -3398,36 +3433,11 @@
         return db.localeCompare(da);
       });
 
-      const filtered = q
-        ? sorted.filter(s => {
-            const hay = [
-              s.bookTitle,
-              s.bookAuthor,
-              s.chapter,
-              s.context,
-              s.format,
-              s.date,
-              s.notes
-            ].filter(Boolean).join(" ").toLowerCase();
-            return hay.includes(q);
-          })
-        : sorted;
-
-      document.getElementById("total-logged-count").textContent = q
-        ? `${filtered.length} of ${state.sessions.length}`
-        : `${state.sessions.length} total`;
-
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="empty-state">${q ? "No sessions match your search." : "No reading sessions logged yet. Use the timer above or tap \"+ Manual\"."}</div>`;
-        return;
-      }
-
-      listEl.innerHTML = filtered.slice(0, q ? 100 : 25).map(s => {
+      listEl.innerHTML = sorted.slice(0, 25).map(s => {
         const chapBadge = s.chapter ? `<span class="badge blue">Ch. ${escapeHtml(s.chapter)}</span>` : "";
         const ctxBadge = s.context ? `<span class="badge">${escapeHtml(s.context)}</span>` : "";
         const pagesBadge = Number(s.pages) > 0 ? `<span class="badge green">+${s.pages}p</span>` : "";
         const authorSub = s.bookAuthor ? ` (${escapeHtml(s.bookAuthor)})` : "";
-        const noteHtml = s.notes ? `<div class="session-note">${escapeHtml(s.notes)}</div>` : "";
         return `
           <div class="session-item">
             <div class="session-main">
@@ -3438,7 +3448,6 @@
                 ${chapBadge}
                 ${ctxBadge}
               </div>
-              ${noteHtml}
             </div>
             <div class="session-right">
               <div class="session-dur">${fmtDuration(s.durationMins)}</div>
@@ -3448,11 +3457,6 @@
         `;
       }).join("");
     }
-
-    document.getElementById("session-search-input").addEventListener("input", (e) => {
-      sessionSearchQuery = e.target.value || "";
-      renderSessions();
-    });
 
     window.deleteSession = function(id) {
       state.sessions = state.sessions.filter(s => s.id !== id);
@@ -3569,6 +3573,7 @@
     }
 
     document.getElementById("btn-start-pause").addEventListener("click", () => {
+      prepareCelebrationAudio();
       if (state.timer.status === "idle") {
         const cur = getActiveTodayCompanion();
         state.timer.status = "running";
@@ -3603,10 +3608,6 @@
       updateTimerUI();
 
       openLogModal("timer", mins, pendingTimerStartTime);
-    });
-
-    document.getElementById("btn-add-untimed").addEventListener("click", () => {
-      openLogModal("untimed", state.settings.sessionGoalMins || 20, nowTimeStr());
     });
 
     document.getElementById("rest-time-mins").addEventListener("change",e=>{state.settings.restTimeMins=Math.max(1,Math.min(180,parseInt(e.target.value,10)||5));e.target.value=state.settings.restTimeMins;saveState();});
@@ -3697,24 +3698,19 @@
     function openLogModal(mode, durationMins = 20, startTime = nowTimeStr()) {
       modalMode = mode;
       document.getElementById("log-modal-heading").textContent =
-        mode === "timer"
-          ? "Finish & Log Session"
-          : mode === "untimed"
-            ? "Add Untimed Reading"
-            : "Log Manual Session";
+        mode === "timer" ? "Finish & Log Session" : "Log Manual Session";
       document.getElementById("inp-date").value = todayStr(0);
       document.getElementById("inp-start").value = startTime;
       document.getElementById("inp-duration").value = durationMins;
       document.getElementById("inp-pages").value = "";
       document.getElementById("inp-chapter").value = "";
-      document.getElementById("inp-notes").value = "";
       document.getElementById("btn-discard-timer").style.display = mode === "timer" ? "inline-flex" : "none";
       populateBookSelect();
       document.getElementById("log-modal").classList.add("open");
     }
 
     function resetTimerToIdle() {
-      state.timer = { status: "idle", startedAt: null, startedDate: null, accumulatedMs: 0, lastTickAt: null, restUntil: state.timer.restUntil || null };
+      state.timer = { status: "idle", startedAt: null, startedDate: null, accumulatedMs: 0, lastTickAt: null, restUntil: state.timer.restUntil || null, restAlarmPlayedFor: state.timer.restAlarmPlayedFor || null, dailyGoalCelebratedDate: state.timer.dailyGoalCelebratedDate || null };
       saveState();
       updateTimerUI();
     }
@@ -3740,6 +3736,7 @@
     });
 
     document.getElementById("session-form").addEventListener("submit", (e) => {
+      prepareCelebrationAudio();
       e.preventDefault();
       const date = document.getElementById("inp-date").value || todayStr(0);
       const startTime = document.getElementById("inp-start").value || nowTimeStr();
@@ -3747,7 +3744,6 @@
       const pages = Math.max(0, parseInt(document.getElementById("inp-pages").value, 10) || 0);
       const bookId = document.getElementById("inp-book-select").value;
       const chapter = document.getElementById("inp-chapter").value.trim();
-      const notes = document.getElementById("inp-notes").value.trim();
       const selectedChip = document.querySelector("#context-chips .choice-chip.selected");
       const context = selectedChip ? selectedChip.dataset.val : "";
       const format = document.getElementById("inp-format").value;
@@ -3763,11 +3759,7 @@
           bk.lastReadAt = Date.now();
           bk.recentOrder = null;
           if (pages > 0) {
-            const totalPg = Number(bk.totalPages) || 99999;
-            bk.pagesRead = Math.min(totalPg, (Number(bk.pagesRead) || 0) + pages);
-            if (Number(bk.totalPages) > 0 && bk.pagesRead >= Number(bk.totalPages)) {
-              bk.status = "finished";
-            }
+            bk.pagesRead = Math.min(Number(bk.totalPages) || 99999, (Number(bk.pagesRead) || 0) + pages);
           }
           if (bk.status === "havent_read") bk.status = "reading";
         }
@@ -3790,8 +3782,7 @@
         chapter,
         context,
         format,
-        focus,
-        notes
+        focus
       });
 
       if (modalMode === "timer") {
@@ -3847,15 +3838,10 @@
       const editId = document.getElementById("book-edit-id").value;
       const author = document.getElementById("book-author").value.trim();
       const genre = document.getElementById("book-genre").value.trim() || "General";
-      let status = document.getElementById("book-status").value;
+      const status = document.getElementById("book-status").value;
       const totalChapters = Math.max(0, parseInt(document.getElementById("book-total-chapters").value, 10) || 0);
       const totalPages = Math.max(1, parseInt(document.getElementById("book-total-pages").value, 10) || 1);
       const pagesRead = Math.max(0, Math.min(totalPages, parseInt(document.getElementById("book-pages-read").value, 10) || 0));
-      if (status === "finished" && pagesRead === 0 && totalPages > 0) {
-        // Keep user's explicit finished status; if pagesRead already equals totalPages, auto-mark finished
-      } else if (totalPages > 0 && pagesRead >= totalPages && status === "reading") {
-        status = "finished";
-      }
       const customShelfId = document.getElementById("book-custom-shelf").value;
       if (editId) {
         const bk = state.books.find(b => b.id === editId);
@@ -3940,7 +3926,7 @@
     });
 
     document.getElementById("btn-export-csv").addEventListener("click", () => {
-      const headers = ["id", "date", "startTime", "durationMins", "pages", "bookTitle", "bookAuthor", "chapter", "context", "format", "focus", "notes"];
+      const headers = ["id", "date", "startTime", "durationMins", "pages", "bookTitle", "bookAuthor", "chapter", "context", "format", "focus"];
       const rows = state.sessions.map(s => headers.map(h => `"${String(s[h] ?? "").replace(/"/g, '""')}"`).join(","));
       downloadFile(`readlog-sessions-${todayStr(0)}.csv`, [headers.join(","), ...rows].join("\n"), "text/csv");
     });
