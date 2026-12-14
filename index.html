@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>Leafmark — Offline Reading Habit Tracker</title>
+  <title>ReadLog — Offline Reading Habit Tracker</title>
   <link id="manifest-link" rel="manifest" />
   <style>
     :root {
@@ -1478,238 +1478,6 @@
       color: var(--red);
     }
 
-
-    :root[data-theme="sepia"] {
-      --bg: #f4ecd8;
-      --surface: #fbf7ec;
-      --surface-2: #efe7d2;
-      --border: #d8ccb2;
-      --text: #3b3228;
-      --text-muted: #6e6050;
-      --accent: #b45309;
-      --accent-dim: rgba(180, 83, 9, 0.14);
-      --green: #2e6f40;
-      --green-dim: rgba(46, 111, 64, 0.14);
-      --amber: #b45309;
-      --amber-dim: rgba(180, 83, 9, 0.14);
-      --red: #b91c1c;
-      --red-dim: rgba(185, 28, 28, 0.14);
-      --cyan: #0f766e;
-      --cyan-dim: rgba(15, 118, 110, 0.14);
-    }
-
-    :root[data-theme="botanical"] {
-      --bg: #eef3ee;
-      --surface: #f9fbf9;
-      --surface-2: #e2ebe2;
-      --border: #c5d4c5;
-      --text: #1e2d24;
-      --text-muted: #4c6355;
-      --accent: #2e6f40;
-      --accent-dim: rgba(46, 111, 64, 0.14);
-      --green: #2e6f40;
-      --green-dim: rgba(46, 111, 64, 0.14);
-      --amber: #b45309;
-      --amber-dim: rgba(180, 83, 9, 0.14);
-      --red: #b91c1c;
-      --red-dim: rgba(185, 28, 28, 0.14);
-      --cyan: #0e7490;
-      --cyan-dim: rgba(14, 116, 144, 0.14);
-    }
-
-    :root[data-theme="solarized_light"] {
-      --bg: #fdf6e3;
-      --surface: #eee8d5;
-      --surface-2: #e4ddc6;
-      --border: #cfc6aa;
-      --text: #586e75;
-      --text-muted: #7b8f96;
-      --accent: #2aa198;
-      --accent-dim: rgba(42, 161, 152, 0.15);
-      --green: #2aa198;
-      --green-dim: rgba(42, 161, 152, 0.15);
-      --amber: #b58900;
-      --amber-dim: rgba(181, 137, 0, 0.15);
-      --red: #dc322f;
-      --red-dim: rgba(220, 50, 47, 0.15);
-      --cyan: #2aa198;
-      --cyan-dim: rgba(42, 161, 152, 0.15);
-    }
-
-    :root[data-theme="solarized_dark"] {
-      --bg: #002b36;
-      --surface: #073642;
-      --surface-2: #0d4352;
-      --border: #175464;
-      --text: #93a1a1;
-      --text-muted: #657b83;
-      --accent: #b58900;
-      --accent-dim: rgba(181, 137, 0, 0.18);
-      --green: #2aa198;
-      --green-dim: rgba(42, 161, 152, 0.18);
-      --amber: #b58900;
-      --amber-dim: rgba(181, 137, 0, 0.18);
-      --red: #dc322f;
-      --red-dim: rgba(220, 50, 47, 0.18);
-      --cyan: #2aa198;
-      --cyan-dim: rgba(42, 161, 152, 0.18);
-    }
-
-    :root[data-theme="nord"] {
-      --bg: #2e3440;
-      --surface: #3b4252;
-      --surface-2: #434c5e;
-      --border: #4c566a;
-      --text: #eceff4;
-      --text-muted: #b8c2d1;
-      --accent: #88c0d0;
-      --accent-dim: rgba(136, 192, 208, 0.16);
-      --green: #a3be8c;
-      --green-dim: rgba(163, 190, 140, 0.16);
-      --amber: #ebcb8b;
-      --amber-dim: rgba(235, 203, 139, 0.16);
-      --red: #bf616a;
-      --red-dim: rgba(191, 97, 106, 0.16);
-      --cyan: #88c0d0;
-      --cyan-dim: rgba(136, 192, 208, 0.16);
-    }
-
-    :root[data-theme="mocha"] {
-      --bg: #26211e;
-      --surface: #322c28;
-      --surface-2: #3f3732;
-      --border: #524841;
-      --text: #ede6df;
-      --text-muted: #b5a99e;
-      --accent: #d98a5f;
-      --accent-dim: rgba(217, 138, 95, 0.18);
-      --green: #8ab886;
-      --green-dim: rgba(138, 184, 134, 0.16);
-      --amber: #d98a5f;
-      --amber-dim: rgba(217, 138, 95, 0.18);
-      --red: #d46a6a;
-      --red-dim: rgba(212, 106, 106, 0.16);
-      --cyan: #88c0d0;
-      --cyan-dim: rgba(136, 192, 208, 0.16);
-    }
-
-    :root[data-theme="sepia"] .session-note,
-    :root[data-theme="botanical"] .session-note,
-    :root[data-theme="solarized_light"] .session-note {
-      background: rgba(0, 0, 0, 0.05);
-      color: var(--text);
-    }
-
-    :root[data-theme="sepia"] .status-havent_read,
-    :root[data-theme="botanical"] .status-havent_read,
-    :root[data-theme="solarized_light"] .status-havent_read {
-      background: rgba(0, 0, 0, 0.08);
-      color: var(--text);
-    }
-
-    :root[data-theme="sepia"] .mini-tree-item,
-    :root[data-theme="botanical"] .mini-tree-item,
-    :root[data-theme="solarized_light"] .mini-tree-item {
-      background: rgba(255, 255, 255, 0.65);
-      border-color: var(--border);
-    }
-
-    :root[data-theme="sepia"] .tree-stage-box,
-    :root[data-theme="botanical"] .tree-stage-box,
-    :root[data-theme="solarized_light"] .tree-stage-box {
-      background: var(--surface-2);
-    }
-
-    :root[data-theme="sepia"] .tree-stage-tag,
-    :root[data-theme="botanical"] .tree-stage-tag,
-    :root[data-theme="solarized_light"] .tree-stage-tag {
-      background: var(--surface);
-    }
-
-    :root[data-theme="sepia"] .grove-trees-strip,
-    :root[data-theme="botanical"] .grove-trees-strip,
-    :root[data-theme="solarized_light"] .grove-trees-strip {
-      background: var(--surface);
-    }
-
-    .win-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .win-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 4px 7px;
-      border-radius: 7px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-    }
-
-    .win-btn:hover {
-      color: var(--text);
-      border-color: var(--accent);
-    }
-
-    .card.is-maximized {
-      position: fixed;
-      inset: 10px;
-      z-index: 45;
-      max-width: 540px;
-      margin: 0 auto;
-      overflow-y: auto;
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
-    }
-
-    .theme-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-      margin-top: 6px;
-    }
-
-    .theme-option-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      text-align: left;
-    }
-
-    .theme-option-btn.active {
-      border-color: var(--accent);
-      background: var(--accent-dim);
-      color: var(--accent);
-    }
-
-    .theme-swatches {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      flex-shrink: 0;
-    }
-
-    .theme-swatch {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      border: 1px solid rgba(128, 128, 128, 0.45);
-    }
-
     /* Modal */
     .modal-backdrop {
       position: fixed;
@@ -1772,9 +1540,9 @@
 
   <header>
     <div class="brand">
-      <div class="brand-badge">L</div>
+      <div class="brand-badge">R</div>
       <div>
-        <h1>Leafmark</h1>
+        <h1>ReadLog</h1>
         <div class="subtitle" id="header-date">Offline Habit Tracker</div>
       </div>
     </div>
@@ -1906,133 +1674,74 @@
     </section>
 
     <!-- My Bookshelf / Library -->
-    <section class="card" id="bookshelf-card">
-      <div class="card-header" id="bookshelf-card-header">
-        <span class="card-title">My Bookshelf</span>
-        <div class="win-controls">
-          <button class="btn btn-secondary btn-sm" id="open-add-book-btn">+ Add Book</button>
-          <button type="button" class="win-btn" id="min-bookshelf-btn" title="Minimize/Expand">Min ▾</button>
-          <button type="button" class="win-btn" id="max-bookshelf-btn" title="Maximize/Restore">Max ⤢</button>
-        </div>
-      </div>
-      <div class="collapsible-body" id="bookshelf-body">
-        <div class="shelf-tools"><button type="button" class="btn btn-secondary btn-sm" id="add-custom-shelf-btn">+ Add Shelf</button><span class="subtitle">Drag books to reorder</span></div>
-        <div class="bookshelf-tabs" id="bookshelf-tabs"></div>
-        <div class="bookshelf-list" id="bookshelf-list"></div>
-      </div>
-    </section>
-
-    <!-- Wish List -->
-    <section class="card" id="wishlist-section">
-      <div class="card-header" id="wishlist-card-header">
-        <span class="card-title">Wish List</span>
-        <div class="win-controls">
-          <button class="btn btn-secondary btn-sm" id="open-add-wishlist-btn">+ Add Book</button>
-          <button type="button" class="win-btn" id="min-wishlist-btn" title="Minimize/Expand">Min ▾</button>
-          <button type="button" class="win-btn" id="max-wishlist-btn" title="Maximize/Restore">Max ⤢</button>
-        </div>
-      </div>
-      <div class="collapsible-body" id="wishlist-body">
-        <div class="subtitle" style="margin-bottom:9px;">Books you want to own or read in the future. Drag to arrange your list.</div>
-        <div id="wishlist-list"></div>
-      </div>
-    </section>
+    <section class="card"><div class="card-header"><span class="card-title">My Bookshelf</span><button class="btn btn-secondary btn-sm" id="open-add-book-btn">+ Add Book</button></div><div class="shelf-tools"><button type="button" class="btn btn-secondary btn-sm" id="add-custom-shelf-btn">+ Add Shelf</button><span class="subtitle">Drag books to reorder</span></div><div class="bookshelf-tabs" id="bookshelf-tabs"></div><div class="bookshelf-list" id="bookshelf-list"></div></section>
+    <section class="card" id="wishlist-section"><div class="card-header"><span class="card-title">My Dream Library (Wishlist)</span><button class="btn btn-secondary btn-sm" id="open-add-wishlist-btn">+ Add Book</button></div><div class="subtitle" style="margin-bottom:9px;">Books you want to own or read in the future. Drag to arrange your list.</div><div id="wishlist-list"></div></section>
 
     <!-- Multi-Timeframe Tallies + Line Graph -->
-    <section class="card" id="tallies-card">
-      <div class="card-header" id="tallies-card-header">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span class="card-title">Tallies</span>
-          <span class="subtitle" id="tally-range-label">Today</span>
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Reading Tallies</span>
+        <span class="subtitle" id="tally-range-label">Today</span>
+      </div>
+
+      <div class="timeframe-tabs" id="timeframe-tabs">
+        <button class="tf-btn active" data-tf="day">Day</button>
+        <button class="tf-btn" data-tf="week">Week</button>
+        <button class="tf-btn" data-tf="month">Month</button>
+        <button class="tf-btn" data-tf="year">Year</button>
+        <button class="tf-btn" data-tf="all">All-Time</button>
+      </div>
+
+      <div class="chart-card-box">
+        <div class="chart-top-bar">
+          <span class="subtitle" id="chart-caption" style="font-weight:600;">Cumulative Minutes Today</span>
+          <div class="chart-metric-toggle" id="chart-metric-toggle">
+            <button type="button" class="metric-btn active" data-metric="minutes">Minutes</button>
+            <button type="button" class="metric-btn" data-metric="pages">Pages</button>
+          </div>
         </div>
-        <div class="win-controls">
-          <button type="button" class="win-btn" id="min-tallies-btn" title="Minimize/Expand">Min ▾</button>
-          <button type="button" class="win-btn" id="max-tallies-btn" title="Maximize/Restore">Max ⤢</button>
+        <div class="chart-svg-wrap" id="tally-line-chart"></div>
+      </div>
+
+      <div class="tally-grid">
+        <div class="tally-box">
+          <div class="k">Total Time Read</div>
+          <div class="v" id="tally-time" style="color: var(--accent);">0m</div>
+          <div class="s" id="tally-sessions">0 sessions</div>
+        </div>
+        <div class="tally-box">
+          <div class="k">Pages Read</div>
+          <div class="v" id="tally-pages" style="color: var(--green);">0</div>
+          <div class="s" id="tally-pace">0.0 pages/hr</div>
+        </div>
+        <div class="tally-box">
+          <div class="k">Avg Session</div>
+          <div class="v" id="tally-avg">0m</div>
+          <div class="s" id="tally-focus">Avg focus: —</div>
+        </div>
+        <div class="tally-box">
+          <div class="k">Daily Average</div>
+          <div class="v" id="tally-daily-avg">0m</div>
+          <div class="s" id="tally-active-days">0 active days</div>
         </div>
       </div>
-      <div class="collapsible-body" id="tallies-body">
-        <div class="timeframe-tabs" id="timeframe-tabs">
-          <button class="tf-btn active" data-tf="day">Day</button>
-          <button class="tf-btn" data-tf="week">Week</button>
-          <button class="tf-btn" data-tf="month">Month</button>
-          <button class="tf-btn" data-tf="year">Year</button>
-          <button class="tf-btn" data-tf="all">All-Time</button>
-        </div>
 
-        <div class="chart-card-box">
-          <div class="chart-top-bar">
-            <span class="subtitle" id="chart-caption" style="font-weight:600;">Cumulative Minutes Today</span>
-            <div class="chart-metric-toggle" id="chart-metric-toggle">
-              <button type="button" class="metric-btn active" data-metric="minutes">Minutes</button>
-              <button type="button" class="metric-btn" data-metric="pages">Pages</button>
-            </div>
-          </div>
-          <div class="chart-svg-wrap" id="tally-line-chart"></div>
-        </div>
-
-        <div class="tally-grid">
-          <div class="tally-box">
-            <div class="k">Total Time Read</div>
-            <div class="v" id="tally-time" style="color: var(--accent);">0m</div>
-            <div class="s" id="tally-sessions">0 sessions</div>
-          </div>
-          <div class="tally-box">
-            <div class="k">Pages Read</div>
-            <div class="v" id="tally-pages" style="color: var(--green);">0</div>
-            <div class="s" id="tally-pace">0.0 pages/hr</div>
-          </div>
-          <div class="tally-box">
-            <div class="k">Avg Session</div>
-            <div class="v" id="tally-avg">0m</div>
-            <div class="s" id="tally-focus">Avg focus: —</div>
-          </div>
-          <div class="tally-box">
-            <div class="k">Daily Average</div>
-            <div class="v" id="tally-daily-avg">0m</div>
-            <div class="s" id="tally-active-days">0 active days</div>
-          </div>
-        </div>
-
-        <div class="dist-row" id="time-of-day-row">
-          <div class="dist-chip"><span class="lbl">Morning</span><span class="val" id="tod-morning">0m</span></div>
-          <div class="dist-chip"><span class="lbl">Afternoon</span><span class="val" id="tod-afternoon">0m</span></div>
-          <div class="dist-chip"><span class="lbl">Evening</span><span class="val" id="tod-evening">0m</span></div>
-          <div class="dist-chip"><span class="lbl">Night</span><span class="val" id="tod-night">0m</span></div>
-        </div>
+      <div class="dist-row" id="time-of-day-row">
+        <div class="dist-chip"><span class="lbl">Morning</span><span class="val" id="tod-morning">0m</span></div>
+        <div class="dist-chip"><span class="lbl">Afternoon</span><span class="val" id="tod-afternoon">0m</span></div>
+        <div class="dist-chip"><span class="lbl">Evening</span><span class="val" id="tod-evening">0m</span></div>
+        <div class="dist-chip"><span class="lbl">Night</span><span class="val" id="tod-night">0m</span></div>
       </div>
     </section>
 
-    <!-- Recents (Below Tallies, Minimized by Default) -->
-    <section class="card" id="recents-card">
-      <div class="card-header is-collapsed" id="recents-card-header">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span class="card-title">Recents</span>
-          <span class="subtitle" id="total-logged-count">0 total</span>
-        </div>
-        <div class="win-controls">
-          <button type="button" class="collapse-toggle-btn" id="toggle-recents-btn" aria-expanded="false">Expand ▾</button>
-          <button type="button" class="win-btn" id="max-recents-btn" title="Maximize/Restore">Max ⤢</button>
-        </div>
-      </div>
-      <div class="collapsible-body collapsed" id="recents-body">
-        <div class="session-search-bar">
-          <input type="search" id="session-search-input" placeholder="Search sessions, books, chapters, or notes..." aria-label="Search reading sessions" />
-        </div>
-        <div class="session-list" id="session-list"></div>
-      </div>
-    </section>
-
-    <!-- Achievements (Very Bottom Window, Minimized by Default) -->
+    <!-- Achievements (Minimized by Default) -->
     <section class="card" id="achievements-card">
       <div class="card-header is-collapsed" id="achievements-card-header">
         <div style="display:flex; align-items:center; gap:8px;">
           <span class="card-title">Achievements</span>
-          <span class="grove-count-pill" id="ach-summary-pill">0 / 28</span>
+          <span class="grove-count-pill" id="ach-summary-pill">0 / 24</span>
         </div>
-        <div class="win-controls">
-          <button type="button" class="collapse-toggle-btn" id="toggle-achievements-btn" aria-expanded="false">Expand ▾</button>
-          <button type="button" class="win-btn" id="max-achievements-btn" title="Maximize/Restore">Max ⤢</button>
-        </div>
+        <button type="button" class="collapse-toggle-btn" id="toggle-achievements-btn" aria-expanded="false">Expand ▾</button>
       </div>
       <div class="collapsible-body collapsed" id="achievements-body">
         <div class="ach-filter-bar">
@@ -2044,6 +1753,23 @@
           <span class="subtitle" id="ach-filter-subtitle">Keep reading at your own pace</span>
         </div>
         <div class="ach-list" id="ach-list"></div>
+      </div>
+    </section>
+
+    <!-- Recent Sessions (Minimized by Default) -->
+    <section class="card" id="recents-card">
+      <div class="card-header is-collapsed" id="recents-card-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="card-title">Recent Sessions</span>
+          <span class="subtitle" id="total-logged-count">0 total</span>
+        </div>
+        <button type="button" class="collapse-toggle-btn" id="toggle-recents-btn" aria-expanded="false">Expand ▾</button>
+      </div>
+      <div class="collapsible-body collapsed" id="recents-body">
+        <div class="session-search-bar">
+          <input type="search" id="session-search-input" placeholder="Search sessions, books, chapters, or notes..." aria-label="Search reading sessions" />
+        </div>
+        <div class="session-list" id="session-list"></div>
       </div>
     </section>
   </div>
@@ -2345,7 +2071,7 @@
         <button class="icon-btn" id="close-share-modal" type="button">✕</button>
       </div>
       <div class="share-card-preview" id="share-card-preview">
-        <div class="share-card-brand"><span>Leafmark</span><span>•</span><span>Reading Milestone</span></div>
+        <div class="share-card-brand"><span>ReadLog</span><span>•</span><span>Reading Milestone</span></div>
         <div class="share-card-icon" id="share-card-icon">🏆</div>
         <div class="share-card-title" id="share-card-title">First Page Logged</div>
         <div class="share-card-sub" id="share-card-desc">Completed my first reading session.</div>
@@ -2381,67 +2107,6 @@
         <button class="icon-btn" id="close-settings-modal">✕</button>
       </div>
       <div class="form-grid">
-        <div class="form-group full">
-          <label>Appearance / UI Color Scheme</label>
-          <div class="theme-grid" id="theme-selector-grid">
-            <button type="button" class="theme-option-btn active" data-theme-id="default">
-              <span>Default Slate</span>
-              <span class="theme-swatches">
-                <span class="theme-swatch" style="background:#0b1120;"></span>
-                <span class="theme-swatch" style="background:#111827;"></span>
-                <span class="theme-swatch" style="background:#38bdf8;"></span>
-              </span>
-            </button>
-            <button type="button" class="theme-option-btn" data-theme-id="sepia">
-              <span>Sepia / Warm Paper</span>
-              <span class="theme-swatches">
-                <span class="theme-swatch" style="background:#f4ecd8;"></span>
-                <span class="theme-swatch" style="background:#fbf7ec;"></span>
-                <span class="theme-swatch" style="background:#b45309;"></span>
-              </span>
-            </button>
-            <button type="button" class="theme-option-btn" data-theme-id="botanical">
-              <span>Botanical / Sage</span>
-              <span class="theme-swatches">
-                <span class="theme-swatch" style="background:#eef3ee;"></span>
-                <span class="theme-swatch" style="background:#f9fbf9;"></span>
-                <span class="theme-swatch" style="background:#2e6f40;"></span>
-              </span>
-            </button>
-            <button type="button" class="theme-option-btn" data-theme-id="solarized_light">
-              <span>Solarized Light</span>
-              <span class="theme-swatches">
-                <span class="theme-swatch" style="background:#fdf6e3;"></span>
-                <span class="theme-swatch" style="background:#eee8d5;"></span>
-                <span class="theme-swatch" style="background:#2aa198;"></span>
-              </span>
-            </button>
-            <button type="button" class="theme-option-btn" data-theme-id="solarized_dark">
-              <span>Solarized Dark</span>
-              <span class="theme-swatches">
-                <span class="theme-swatch" style="background:#002b36;"></span>
-                <span class="theme-swatch" style="background:#073642;"></span>
-                <span class="theme-swatch" style="background:#b58900;"></span>
-              </span>
-            </button>
-            <button type="button" class="theme-option-btn" data-theme-id="nord">
-              <span>Nord / Arctic Slate</span>
-              <span class="theme-swatches">
-                <span class="theme-swatch" style="background:#2e3440;"></span>
-                <span class="theme-swatch" style="background:#3b4252;"></span>
-                <span class="theme-swatch" style="background:#88c0d0;"></span>
-              </span>
-            </button>
-            <button type="button" class="theme-option-btn full" data-theme-id="mocha" style="grid-column: 1 / -1;">
-              <span>Warm Sand / Mocha</span>
-              <span class="theme-swatches">
-                <span class="theme-swatch" style="background:#26211e;"></span>
-                <span class="theme-swatch" style="background:#322c28;"></span>
-                <span class="theme-swatch" style="background:#d98a5f;"></span>
-              </span>
-            </button>
-          </div>
-        </div>
         <div class="form-group">
           <label for="set-goal-mins">Daily Goal (minutes)</label>
           <input type="number" id="set-goal-mins" min="1" max="720" />
@@ -2476,14 +2141,14 @@
     // --- PWA Manifest & Service Worker (Offline Support) ---
     (function setupOfflinePWA() {
       const manifest = {
-        name: "Leafmark Habit Tracker",
-        short_name: "Leafmark",
+        name: "ReadLog Habit Tracker",
+        short_name: "ReadLog",
         start_url: "./",
         display: "standalone",
         background_color: "#0b1120",
         theme_color: "#0f172a",
         icons: [{
-          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230284c7'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='104' fill='white'%3EL%3C/text%3E%3C/svg%3E",
+          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230284c7'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='104' fill='white'%3ER%3C/text%3E%3C/svg%3E",
           sizes: "192x192",
           type: "image/manifest+json"
         }]
@@ -2493,7 +2158,7 @@
 
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         const swCode = `
-          const CACHE = 'leafmark-v10';
+          const CACHE = 'readlog-v10';
           self.addEventListener('install', e => {
             e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])));
             self.skipWaiting();
@@ -2518,8 +2183,8 @@
     })();
 
     // --- Storage & State ---
-    const STORAGE_KEY = "leafmark_v10_data";
-    const LEGACY_KEYS = ["leafmark_v9_data", "leafmark_v8_data", "leafmark_v7_data", "leafmark_v6_data", "leafmark_v5_data", "leafmark_v4_data", "leafmark_v3_data", "leafmark_v2_data", "leafmark_v1_data"];
+    const STORAGE_KEY = "readlog_v10_data";
+    const LEGACY_KEYS = ["readlog_v9_data", "readlog_v8_data", "readlog_v7_data", "readlog_v6_data", "readlog_v5_data", "readlog_v4_data", "readlog_v3_data", "readlog_v2_data", "readlog_v1_data"];
 
     const TREE_SPECIES = [
       { id: "oak", name: "Oak" },
@@ -2554,11 +2219,11 @@
     ];
 
     const INSECT_SPECIES = [
-      { id: "monarch_butterfly", name: "Monarch Butterfly", stages: ["Egg", "Larva", "Pupa", "Adult"], groupWord: "Flutter" },
-      { id: "hercules_beetle", name: "Hercules Beetle", stages: ["Egg", "Larva", "Pupa", "Adult"], groupWord: "Colony" },
-      { id: "orchid_mantis", name: "Orchid Mantis", stages: ["Egg", "Nymph", "Sub-adult", "Adult"], groupWord: "Garden" },
-      { id: "periodical_cicada", name: "Periodical Cicada", stages: ["Egg", "Nymph", "Sub-adult", "Adult"], groupWord: "Brood" },
-      { id: "blue_morpho_butterfly", name: "Blue Morpho Butterfly", stages: ["Egg", "Larva", "Pupa", "Adult"], groupWord: "Flutter" }
+      { id: "monarch_butterfly", name: "Monarch Butterfly", stages: ["Egg", "Larva / Nymph", "Pupa / Sub-adult", "Adult"], groupWord: "Flutter" },
+      { id: "hercules_beetle", name: "Hercules Beetle", stages: ["Egg", "Larva / Nymph", "Pupa / Sub-adult", "Adult"], groupWord: "Colony" },
+      { id: "orchid_mantis", name: "Orchid Mantis", stages: ["Egg", "Larva / Nymph", "Pupa / Sub-adult", "Adult"], groupWord: "Garden" },
+      { id: "periodical_cicada", name: "Periodical Cicada", stages: ["Egg", "Larva / Nymph", "Pupa / Sub-adult", "Adult"], groupWord: "Brood" },
+      { id: "blue_morpho_butterfly", name: "Blue Morpho Butterfly", stages: ["Egg", "Larva / Nymph", "Pupa / Sub-adult", "Adult"], groupWord: "Flutter" }
     ];
 
     function todayStr(offsetDays = 0) {
@@ -2575,7 +2240,6 @@
     function defaultState() {
       return {
         settings: {
-          theme: "default",
           dailyGoalMins: 60,
           dailyGoalPages: 10,
           sessionGoalMins: 20,
@@ -2598,12 +2262,8 @@
           celebratedDays: {}
         },
         ui: {
-          achievementsExpanded: Boolean(parsedUi.achievementsExpanded),
-          recentsExpanded: Boolean(parsedUi.recentsExpanded),
-          bookshelfMinimized: Boolean(parsedUi.bookshelfMinimized),
-          wishlistMinimized: Boolean(parsedUi.wishlistMinimized),
-          talliesMinimized: Boolean(parsedUi.talliesMinimized),
-          maximizedCardId: parsedUi.maximizedCardId || null
+          achievementsExpanded: false,
+          recentsExpanded: false
         },
         timer: {
           status: "idle",
@@ -2696,7 +2356,7 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         return true;
       } catch (err) {
-        console.warn("Leafmark could not access browser storage; changes remain available for this session.", err);
+        console.warn("ReadLog could not access browser storage; changes remain available for this session.", err);
         return false;
       }
     }
@@ -3161,12 +2821,17 @@
       `;
     }
 
-    // --- 5-Phase Bird Growth: Egg (0%), Hatchling (25%), Fledgling (50%), Juvenile (75%), Adult (100%) ---
+    // --- 7-Stage Bird Growth (Every 16.67%, Adult at 100%) ---
+    const STEP_PCT = 100 / 6;
+
     function getBirdStageIndex(ratio) {
-      if (ratio >= 1.0) return 5;
-      if (ratio >= 0.75) return 4;
-      if (ratio >= 0.50) return 3;
-      if (ratio >= 0.25) return 2;
+      if (ratio >= 1.0) return 7;
+      const pct = ratio * 100;
+      if (pct >= STEP_PCT * 5) return 6;
+      if (pct >= STEP_PCT * 4) return 5;
+      if (pct >= STEP_PCT * 3) return 4;
+      if (pct >= STEP_PCT * 2) return 3;
+      if (pct >= STEP_PCT * 1) return 2;
       return 1;
     }
 
@@ -3230,7 +2895,21 @@
           <line x1="70" y1="99" x2="70" y2="105" stroke="${pal.beak}" stroke-width="2.5" stroke-linecap="round" />
         `;
       }
-      if (stage < 5) {
+      if (stage === 5) {
+        return perch + `
+          <polygon points="52,88 28,104 42,107 57,94" fill="${pal.dark}" />
+          <ellipse cx="64" cy="80" rx="17" ry="16" fill="${pal.body}" />
+          <ellipse cx="69" cy="82" rx="10.5" ry="11.5" fill="${pal.light}" />
+          <circle cx="74" cy="61" r="11.5" fill="${pal.body}" />
+          <path d="M65 56 Q58 51 55 55 Q60 59 65 60" fill="${pal.accent}" />
+          <circle cx="78" cy="59" r="2.1" fill="#0f172a" />
+          <polygon points="85,59 97,63 85,66" fill="${pal.beak}" />
+          <path d="M55 75 Q45 83 53 93" stroke="${pal.dark}" stroke-width="4" fill="none" stroke-linecap="round" />
+          <line x1="62" y1="96" x2="62" y2="105" stroke="${pal.beak}" stroke-width="2.6" stroke-linecap="round" />
+          <line x1="70" y1="96" x2="70" y2="105" stroke="${pal.beak}" stroke-width="2.6" stroke-linecap="round" />
+        `;
+      }
+      if (stage === 6) {
         return perch + `
           <polygon points="50,86 22,105 39,108 56,93" fill="${pal.dark}" />
           <ellipse cx="64" cy="76" rx="18" ry="18" fill="${pal.body}" />
@@ -3619,9 +3298,11 @@
         const spName = getBirdSpeciesName(companion.species);
         return [
           { name: "Egg", thresholdPct: 0 },
-          { name: "Hatchling", thresholdPct: 25 },
+          { name: "Hatchling", thresholdPct: 17 },
+          { name: "Nestling", thresholdPct: 33 },
           { name: "Fledgling", thresholdPct: 50 },
-          { name: "Juvenile", thresholdPct: 75 },
+          { name: "Juvenile", thresholdPct: 67 },
+          { name: "Sub-adult", thresholdPct: 83 },
           { name: `Adult ${spName}`, thresholdPct: 100 }
         ];
       }
@@ -3645,9 +3326,9 @@
       if (companion.kind === "insect") {
         const meta = INSECT_SPECIES.find(sp => sp.id === companion.species) || INSECT_SPECIES[0];
         return [
-          { name: meta.stages[0], thresholdPct: 0 },
-          { name: meta.stages[1], thresholdPct: 33 },
-          { name: meta.stages[2], thresholdPct: 67 },
+          { name: "Egg", thresholdPct: 0 },
+          { name: "Larva / Nymph", thresholdPct: 33 },
+          { name: "Pupa / Sub-adult", thresholdPct: 67 },
           { name: `Adult ${meta.name}`, thresholdPct: 100 }
         ];
       }
@@ -3712,9 +3393,11 @@
         const birdStageNames = {
           1: "1. Egg",
           2: "2. Hatchling",
-          3: "3. Fledgling",
-          4: "4. Juvenile",
-          5: `5. Adult ${spName}`
+          3: "3. Nestling",
+          4: "4. Fledgling",
+          5: "5. Juvenile",
+          6: "6. Sub-adult",
+          7: `7. Adult ${spName}`
         };
         box.classList.add("bird-mode");
         label.textContent = birdStageNames[stage];
@@ -3880,7 +3563,7 @@
         const birdsHtml = list.length
           ? list.map(b => `
               <div class="mini-tree-item" title="${sp.name} raised on ${b.date} • Goal: ${b.goalMins}m (Read: ${b.loggedMins}m)">
-                <svg viewBox="0 0 130 120" width="54" height="50">${buildBirdArtwork(sp.id, 5)}</svg>
+                <svg viewBox="0 0 130 120" width="54" height="50">${buildBirdArtwork(sp.id, 7)}</svg>
                 <span class="mini-tree-goal">${fmtDuration(b.goalMins)}</span>
                 <span class="mini-tree-date">${b.date.slice(5)}</span>
               </div>
@@ -4142,7 +3825,7 @@
       { id: "pages_1000", category: "Session & Routine Habits", icon: "📃", title: "Page Turner: 1,000 Pages", desc: "Read 1,000 total pages across your sessions.", target: 1000, unit: "pages", metric: m => m.totalPages },
       { id: "pages_5000", category: "Session & Routine Habits", icon: "📜", title: "Page Turner: 5,000 Pages", desc: "Read 5,000 total pages across your sessions.", target: 5000, unit: "pages", metric: m => m.totalPages },
       { id: "pages_10000", category: "Session & Routine Habits", icon: "🏅", title: "Page Turner: 10,000 Pages", desc: "Read 10,000 total pages across your sessions.", target: 10000, unit: "pages", metric: m => m.totalPages },
-      { id: "backup_pro", category: "Session & Routine Habits", icon: "💾", title: "Backup Pro", desc: "Export a JSON or CSV backup of your Leafmark data.", target: 1, unit: "backup", metric: m => (state.achievements.backupExported ? 1 : 0) }
+      { id: "backup_pro", category: "Session & Routine Habits", icon: "💾", title: "Backup Pro", desc: "Export a JSON or CSV backup of your ReadLog data.", target: 1, unit: "backup", metric: m => (state.achievements.backupExported ? 1 : 0) }
     ];
 
     function computeAchievementMetrics() {
@@ -4354,11 +4037,11 @@
       const def = ACHIEVEMENT_DEFS.find(d => d.id === currentSharedAchievementId);
       if (!def) return;
       const metrics = computeAchievementMetrics();
-      const text = `${def.icon} Leafmark Milestone Unlocked: ${def.title}\n"${def.desc}"\n• Best Streak: ${metrics.bestStreak}d | Books Finished: ${metrics.booksFinished} | Pages Read: ${metrics.totalPages.toLocaleString()}`;
+      const text = `${def.icon} ReadLog Milestone Unlocked: ${def.title}\n"${def.desc}"\n• Best Streak: ${metrics.bestStreak}d | Books Finished: ${metrics.booksFinished} | Pages Read: ${metrics.totalPages.toLocaleString()}`;
       const feedback = document.getElementById("share-feedback");
       try {
         if (navigator.share) {
-          await navigator.share({ title: `Leafmark — ${def.title}`, text });
+          await navigator.share({ title: `ReadLog — ${def.title}`, text });
           feedback.textContent = "Shared milestone!";
           return;
         }
@@ -4394,7 +4077,7 @@
       ctx.fillStyle = "#38bdf8";
       ctx.font = "bold 18px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("LEAFMARK • READING MILESTONE", 360, 66);
+      ctx.fillText("READLOG • READING MILESTONE", 360, 66);
 
       ctx.font = "54px sans-serif";
       ctx.fillText(def.icon, 360, 140);
@@ -4432,7 +4115,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `leafmark-milestone-${def.id}.png`;
+        a.download = `readlog-milestone-${def.id}.png`;
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 500);
         document.getElementById("share-feedback").textContent = "Milestone card downloaded!";
@@ -4448,157 +4131,38 @@
       });
     });
 
-    // --- Appearance / Theme ---
-    const VALID_THEMES = new Set(["default", "sepia", "botanical", "solarized_light", "solarized_dark", "nord", "mocha"]);
-    function applyTheme(themeId) {
-      const safe = VALID_THEMES.has(themeId) ? themeId : "default";
-      state.settings.theme = safe;
-      if (safe === "default") {
-        document.documentElement.removeAttribute("data-theme");
-      } else {
-        document.documentElement.setAttribute("data-theme", safe);
-      }
-      document.querySelectorAll("#theme-selector-grid .theme-option-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.themeId === safe);
-      });
-    }
-
-    document.querySelectorAll("#theme-selector-grid .theme-option-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        applyTheme(btn.dataset.themeId);
-        saveState();
-        renderTallies();
-      });
-    });
-
-    // --- Window Minimize & Maximize Controls ---
-    function setSectionMin(bodyId, headerId, isMin) {
-      const body = document.getElementById(bodyId);
-      const header = document.getElementById(headerId);
-      if (body) body.classList.toggle("collapsed", isMin);
-      if (header) header.classList.toggle("is-collapsed", isMin);
-    }
-
-    function toggleMaximizeCard(cardId, expandStateKey) {
-      const currentlyMax = state.ui.maximizedCardId === cardId;
-      if (!currentlyMax) {
-        state.ui.maximizedCardId = cardId;
-        if (expandStateKey) state.ui[expandStateKey] = true;
-        if (cardId === "bookshelf-card") state.ui.bookshelfMinimized = false;
-        if (cardId === "wishlist-section") state.ui.wishlistMinimized = false;
-        if (cardId === "tallies-card") state.ui.talliesMinimized = false;
-      } else {
-        state.ui.maximizedCardId = null;
-      }
-      saveState();
-      syncCollapsibleUI();
-    }
-
+    // --- Collapsible Sections (Achievements & Recents minimized by default) ---
     function syncCollapsibleUI() {
-      const bookMin = Boolean(state.ui.bookshelfMinimized);
-      const wishMin = Boolean(state.ui.wishlistMinimized);
-      const tallyMin = Boolean(state.ui.talliesMinimized);
       const achExp = Boolean(state.ui.achievementsExpanded);
       const recExp = Boolean(state.ui.recentsExpanded);
 
-      setSectionMin("bookshelf-body", "bookshelf-card-header", bookMin);
-      const minBookBtn = document.getElementById("min-bookshelf-btn");
-      if (minBookBtn) minBookBtn.textContent = bookMin ? "Expand ▾" : "Min ▴";
-
-      setSectionMin("wishlist-body", "wishlist-card-header", wishMin);
-      const minWishBtn = document.getElementById("min-wishlist-btn");
-      if (minWishBtn) minWishBtn.textContent = wishMin ? "Expand ▾" : "Min ▴";
-
-      setSectionMin("tallies-body", "tallies-card-header", tallyMin);
-      const minTallyBtn = document.getElementById("min-tallies-btn");
-      if (minTallyBtn) minTallyBtn.textContent = tallyMin ? "Expand ▾" : "Min ▴";
-
-      setSectionMin("recents-body", "recents-card-header", !recExp);
-      const recBtn = document.getElementById("toggle-recents-btn");
-      if (recBtn) {
-        recBtn.textContent = recExp ? "Minimize ▴" : "Expand ▾";
-        recBtn.setAttribute("aria-expanded", String(recExp));
-      }
-
-      setSectionMin("achievements-body", "achievements-card-header", !achExp);
+      const achBody = document.getElementById("achievements-body");
+      const achHeader = document.getElementById("achievements-card-header");
       const achBtn = document.getElementById("toggle-achievements-btn");
-      if (achBtn) {
-        achBtn.textContent = achExp ? "Minimize ▴" : "Expand ▾";
-        achBtn.setAttribute("aria-expanded", String(achExp));
-      }
+      achBody.classList.toggle("collapsed", !achExp);
+      achHeader.classList.toggle("is-collapsed", !achExp);
+      achBtn.textContent = achExp ? "Minimize ▴" : "Expand ▾";
+      achBtn.setAttribute("aria-expanded", String(achExp));
 
-      const maxId = state.ui.maximizedCardId;
-      const allWindowCards = ["bookshelf-card", "wishlist-section", "tallies-card", "recents-card", "achievements-card"];
-      allWindowCards.forEach(cid => {
-        const el = document.getElementById(cid);
-        if (el) el.classList.toggle("is-maximized", maxId === cid);
-      });
-      const maxMap = {
-        "max-bookshelf-btn": "bookshelf-card",
-        "max-wishlist-btn": "wishlist-section",
-        "max-tallies-btn": "tallies-card",
-        "max-recents-btn": "recents-card",
-        "max-achievements-btn": "achievements-card"
-      };
-      Object.entries(maxMap).forEach(([btnId, cid]) => {
-        const b = document.getElementById(btnId);
-        if (b) b.textContent = maxId === cid ? "Restore ⤢" : "Max ⤢";
-      });
+      const recBody = document.getElementById("recents-body");
+      const recHeader = document.getElementById("recents-card-header");
+      const recBtn = document.getElementById("toggle-recents-btn");
+      recBody.classList.toggle("collapsed", !recExp);
+      recHeader.classList.toggle("is-collapsed", !recExp);
+      recBtn.textContent = recExp ? "Minimize ▴" : "Expand ▾";
+      recBtn.setAttribute("aria-expanded", String(recExp));
     }
-
-    document.getElementById("min-bookshelf-btn").addEventListener("click", () => {
-      state.ui.bookshelfMinimized = !state.ui.bookshelfMinimized;
-      if (state.ui.bookshelfMinimized && state.ui.maximizedCardId === "bookshelf-card") state.ui.maximizedCardId = null;
-      saveState();
-      syncCollapsibleUI();
-    });
-
-    document.getElementById("max-bookshelf-btn").addEventListener("click", () => {
-      toggleMaximizeCard("bookshelf-card", null);
-    });
-
-    document.getElementById("min-wishlist-btn").addEventListener("click", () => {
-      state.ui.wishlistMinimized = !state.ui.wishlistMinimized;
-      if (state.ui.wishlistMinimized && state.ui.maximizedCardId === "wishlist-section") state.ui.maximizedCardId = null;
-      saveState();
-      syncCollapsibleUI();
-    });
-
-    document.getElementById("max-wishlist-btn").addEventListener("click", () => {
-      toggleMaximizeCard("wishlist-section", null);
-    });
-
-    document.getElementById("min-tallies-btn").addEventListener("click", () => {
-      state.ui.talliesMinimized = !state.ui.talliesMinimized;
-      if (state.ui.talliesMinimized && state.ui.maximizedCardId === "tallies-card") state.ui.maximizedCardId = null;
-      saveState();
-      syncCollapsibleUI();
-    });
-
-    document.getElementById("max-tallies-btn").addEventListener("click", () => {
-      toggleMaximizeCard("tallies-card", null);
-    });
 
     document.getElementById("toggle-achievements-btn").addEventListener("click", () => {
       state.ui.achievementsExpanded = !state.ui.achievementsExpanded;
-      if (!state.ui.achievementsExpanded && state.ui.maximizedCardId === "achievements-card") state.ui.maximizedCardId = null;
       saveState();
       syncCollapsibleUI();
-    });
-
-    document.getElementById("max-achievements-btn").addEventListener("click", () => {
-      toggleMaximizeCard("achievements-card", "achievementsExpanded");
     });
 
     document.getElementById("toggle-recents-btn").addEventListener("click", () => {
       state.ui.recentsExpanded = !state.ui.recentsExpanded;
-      if (!state.ui.recentsExpanded && state.ui.maximizedCardId === "recents-card") state.ui.maximizedCardId = null;
       saveState();
       syncCollapsibleUI();
-    });
-
-    document.getElementById("max-recents-btn").addEventListener("click", () => {
-      toggleMaximizeCard("recents-card", "recentsExpanded");
     });
 
     // --- Line Chart Renderer ---
@@ -4710,7 +4274,7 @@
       container.innerHTML = `
         <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
           <defs>
-            <linearGradient id="leafmarkAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id="readlogAreaGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
               <stop offset="100%" stop-color="#10b981" stop-opacity="0.02" />
             </linearGradient>
@@ -4720,7 +4284,7 @@
           <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="rgba(148,163,184,0.22)" />
           <text x="${padL - 6}" y="${padT + 4}" fill="#94a3b8" font-size="10" text-anchor="end">${maxVal}</text>
           <text x="${padL - 6}" y="${padT + plotH + 3}" fill="#94a3b8" font-size="10" text-anchor="end">0</text>
-          <path d="${areaPath}" fill="url(#leafmarkAreaGrad)" />
+          <path d="${areaPath}" fill="url(#readlogAreaGrad)" />
           <path d="${linePath}" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
           ${dots}
           ${xLabels}
@@ -5505,7 +5069,7 @@
     document.getElementById("btn-export-json").addEventListener("click", () => {
       state.achievements.backupExported = true;
       saveState();
-      downloadFile(`leafmark-backup-${todayStr(0)}.json`, JSON.stringify(state, null, 2), "application/json");
+      downloadFile(`readlog-backup-${todayStr(0)}.json`, JSON.stringify(state, null, 2), "application/json");
       renderAchievements();
     });
 
@@ -5517,7 +5081,7 @@
       for (const s of state.sessions) {
         rows.push(headers.map(h => `"${String(s[h] ?? "").replace(/"/g, '""')}"`).join(","));
       }
-      downloadFile(`leafmark-sessions-${todayStr(0)}.csv`, rows.join("\n"), "text/csv");
+      downloadFile(`readlog-sessions-${todayStr(0)}.csv`, rows.join("\n"), "text/csv");
       renderAchievements();
     });
 
@@ -5554,7 +5118,7 @@
           renderAll();
           alert(`Restored ${state.sessions.length} sessions and ${state.books.length} books!`);
         } catch {
-          alert("Could not restore backup. Please choose a valid Leafmark JSON file.");
+          alert("Could not restore backup. Please choose a valid ReadLog JSON file.");
         }
       };
       reader.readAsText(file);
@@ -5562,7 +5126,6 @@
 
     // --- Initial Render ---
     function renderAll() {
-      applyTheme(state.settings.theme || "default");
       const now = new Date();
       document.getElementById("header-date").textContent = now.toLocaleDateString(undefined, {
         weekday: "short", month: "short", day: "numeric"
