@@ -127,16 +127,16 @@
     /* Daily Tree Growth & Streak Section */
     .tree-hero {
       display: grid;
-      grid-template-columns: 124px 1fr;
+      grid-template-columns: 128px 1fr;
       gap: 12px;
       align-items: center;
     }
 
     .tree-stage-box {
-      background: radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.16), rgba(15, 23, 42, 0.9));
-      border: 1px solid rgba(16, 185, 129, 0.25);
+      background: radial-gradient(circle at 50% 82%, rgba(16, 185, 129, 0.18), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(16, 185, 129, 0.28);
       border-radius: 12px;
-      height: 132px;
+      height: 136px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -156,9 +156,9 @@
       letter-spacing: 0.04em;
       padding: 2px 6px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.88);
       color: var(--green);
-      border: 1px solid rgba(16, 185, 129, 0.25);
+      border: 1px solid rgba(16, 185, 129, 0.28);
     }
 
     .tree-info-col {
@@ -392,10 +392,21 @@
       color: var(--text);
     }
 
+    .book-author {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 1px;
+    }
+
     .book-meta {
       font-size: 0.72rem;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
     }
 
     .book-pct {
@@ -414,7 +425,6 @@
       letter-spacing: 0.04em;
       padding: 2px 6px;
       border-radius: 5px;
-      margin-right: 5px;
     }
 
     .status-reading {
@@ -452,11 +462,13 @@
       align-items: center;
       font-size: 0.72rem;
       color: var(--text-muted);
+      gap: 6px;
     }
 
     .book-actions {
       display: flex;
       gap: 6px;
+      flex-shrink: 0;
     }
 
     .link-btn {
@@ -818,12 +830,12 @@
     </div>
   </header>
 
-  <!-- Daily Tree Growth & Streaks -->
+  <!-- Grand Oak Tree Growth & Streaks -->
   <section class="card">
     <div class="tree-hero">
       <div class="tree-stage-box">
-        <span class="tree-stage-tag" id="tree-stage-label">Seed</span>
-        <svg id="tree-svg" viewBox="0 0 120 120" width="112" height="112" aria-label="Daily reading tree growth"></svg>
+        <span class="tree-stage-tag" id="tree-stage-label">Acorn</span>
+        <svg id="tree-svg" viewBox="0 0 130 120" width="118" height="114" aria-label="Grand oak tree reading growth"></svg>
       </div>
 
       <div class="tree-info-col">
@@ -840,7 +852,7 @@
 
         <div class="daily-goal-box">
           <div class="daily-goal-top">
-            <span class="stat-label" style="font-weight:700; color:var(--text);">Daily Tree Goal</span>
+            <span class="stat-label" style="font-weight:700; color:var(--text);">Daily Oak Goal</span>
             <span class="stat-val" id="today-goal-pct" style="font-size:0.95rem; color: var(--green);">0%</span>
           </div>
           <div class="progress-wrap">
@@ -1047,6 +1059,10 @@
           <input type="text" id="book-title" required placeholder="e.g. Deep Work" />
         </div>
         <div class="form-group">
+          <label for="book-author">Author Name</label>
+          <input type="text" id="book-author" placeholder="e.g. Cal Newport" />
+        </div>
+        <div class="form-group">
           <label for="book-genre">Genre</label>
           <input type="text" id="book-genre" list="genre-suggestions" placeholder="e.g. Non-Fiction" />
           <datalist id="genre-suggestions">
@@ -1065,6 +1081,10 @@
             <option value="havent_read">Haven't Read</option>
             <option value="dnf">DNF</option>
           </select>
+        </div>
+        <div class="form-group">
+          <label for="book-total-chapters">Total Chapters</label>
+          <input type="number" id="book-total-chapters" min="0" max="2000" placeholder="e.g. 16" />
         </div>
         <div class="form-group">
           <label for="book-total-pages">Total Pages in Book</label>
@@ -1090,7 +1110,7 @@
       </div>
       <div class="form-grid">
         <div class="form-group">
-          <label for="set-goal-mins">Daily Tree Goal (minutes)</label>
+          <label for="set-goal-mins">Daily Oak Goal (minutes)</label>
           <input type="number" id="set-goal-mins" min="1" max="720" />
         </div>
         <div class="form-group">
@@ -1132,7 +1152,7 @@
         icons: [{
           src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230284c7'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='104' fill='white'%3ER%3C/text%3E%3C/svg%3E",
           sizes: "192x192",
-          type: "image/svg+xml"
+          type: "image/manifest+json"
         }]
       };
       const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
@@ -1140,7 +1160,7 @@
 
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         const swCode = `
-          const CACHE = 'readlog-v3';
+          const CACHE = 'readlog-v4';
           self.addEventListener('install', e => {
             e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])));
             self.skipWaiting();
@@ -1149,6 +1169,7 @@
             e.waitUntil(self.clients.claim());
           });
           self.addEventListener('fetch', e => {
+            if (e.request.method !== 'GET') return;
             e.respondWith(
               caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
                 const copy = res.clone();
@@ -1163,448 +1184,513 @@
       }
     })();
 
-    // --- State Management ---
-    const STORAGE_KEY = "readlog_sessions_v1";
-    const BOOKS_KEY = "readlog_books_v1";
-    const SETTINGS_KEY = "readlog_settings_v2";
-    const TIMER_KEY = "readlog_active_timer_v2";
+    // --- Storage & State ---
+    const STORAGE_KEY = "readlog_v4_data";
+    const LEGACY_KEYS = ["readlog_v3_data", "readlog_v2_data", "readlog_v1_data"];
 
-    let sessions = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    let books = JSON.parse(localStorage.getItem(BOOKS_KEY) || "[]");
-    let settings = Object.assign({
-      goalPages: 10,
-      goalMinutes: 60,
-      sessionGoalMinutes: 20
-    }, JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}"));
-
-    let timerState = JSON.parse(localStorage.getItem(TIMER_KEY) || "null") || {
-      running: false,
-      accumulatedMs: 0,
-      lastResumeTs: null,
-      initialStartTs: null,
-      sessionTargetMins: settings.sessionGoalMinutes
-    };
-
-    if (typeof timerState.sessionTargetMins !== "number") {
-      timerState.sessionTargetMins = settings.sessionGoalMinutes;
+    function todayStr(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
-    let activeTimeframe = "day";
-    let chartMetric = "minutes";
-    let timerInterval = null;
-    let isTimerCompletion = false;
-
-    // --- Date & Formatting Helpers ---
-    function toLocalDateStr(dateObj) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
-      const d = String(dateObj.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
+    function nowTimeStr() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
     }
 
-    function toLocalTimeStr(dateObj) {
-      const h = String(dateObj.getHours()).padStart(2, "0");
-      const m = String(dateObj.getMinutes()).padStart(2, "0");
-      return `${h}:${m}`;
-    }
-
-    function formatDuration(totalMins) {
-      totalMins = Math.round(totalMins);
-      if (totalMins < 60) return `${totalMins}m`;
-      const h = Math.floor(totalMins / 60);
-      const m = totalMins % 60;
-      return m === 0 ? `${h}h` : `${h}h ${m}m`;
-    }
-
-    function formatClock(ms) {
-      const totalSec = Math.floor(ms / 1000);
-      const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
-      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
-      const s = String(totalSec % 60).padStart(2, "0");
-      return `${h}:${m}:${s}`;
-    }
-
-    function getStartOfWeek(dateObj) {
-      const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
-      const day = d.getDay();
-      const diff = (day === 0 ? -6 : 1) - day;
-      d.setDate(d.getDate() + diff);
-      return d;
-    }
-
-    function getTimeOfDayBucket(timeStr) {
-      const hour = parseInt((timeStr || "12:00").split(":")[0], 10);
-      if (hour >= 5 && hour < 12) return "morning";
-      if (hour >= 12 && hour < 17) return "afternoon";
-      if (hour >= 17 && hour < 21) return "evening";
-      return "night";
-    }
-
-    function saveAll() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions));
-      localStorage.setItem(BOOKS_KEY, JSON.stringify(books));
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-    }
-
-    function saveTimerState() {
-      localStorage.setItem(TIMER_KEY, JSON.stringify(timerState));
-    }
-
-    // --- Books & Most-Recent Ordering ---
-    function getMostRecentBookTitle() {
-      const sorted = [...sessions].sort((a, b) => `${b.date} ${b.startTime}`.localeCompare(`${a.date} ${a.startTime}`));
-      const latestSessionWithBook = sorted.find(s => s.book);
-      if (latestSessionWithBook) return latestSessionWithBook.book;
-      const readingBook = books.find(b => b.status === "reading");
-      if (readingBook) return readingBook.title;
-      return books[0] ? books[0].title : "";
-    }
-
-    function getOrderedBookOptions() {
-      const sortedSessions = [...sessions].sort((a, b) => `${b.date} ${b.startTime}`.localeCompare(`${a.date} ${a.startTime}`));
-      const recencyRank = new Map();
-      sortedSessions.forEach((s, idx) => {
-        if (s.book && !recencyRank.has(s.book)) {
-          recencyRank.set(s.book, idx);
+    function defaultState() {
+      return {
+        settings: {
+          dailyGoalMins: 60,
+          dailyGoalPages: 10,
+          sessionGoalMins: 20
+        },
+        books: [
+          {
+            id: "b_default_1",
+            title: "Atomic Habits",
+            author: "James Clear",
+            genre: "Psychology",
+            status: "reading",
+            totalChapters: 20,
+            totalPages: 288,
+            pagesRead: 42,
+            lastReadAt: Date.now()
+          }
+        ],
+        sessions: [],
+        timer: {
+          status: "idle", // idle | running | paused
+          startedAt: null,
+          accumulatedMs: 0,
+          lastTickAt: null
         }
-      });
-
-      const titleSet = new Set([
-        ...books.map(b => b.title),
-        ...sessions.map(s => s.book).filter(Boolean)
-      ]);
-
-      return Array.from(titleSet).sort((a, b) => {
-        const ra = recencyRank.has(a) ? recencyRank.get(a) : 999999;
-        const rb = recencyRank.has(b) ? recencyRank.get(b) : 999999;
-        if (ra !== rb) return ra - rb;
-        return a.localeCompare(b);
-      });
+      };
     }
 
-    // --- Dynamic Tree Growth Renderer ---
-    function renderGrowthTree(progressRatio) {
-      const p = Math.max(0, Math.min(1, progressRatio));
+    function loadState() {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const k of LEGACY_KEYS) {
+            const old = localStorage.getItem(k);
+            if (old) { raw = old; break; }
+          }
+        }
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const def = defaultState();
+        return {
+          settings: { ...def.settings, ...(parsed.settings || {}) },
+          books: Array.isArray(parsed.books) ? parsed.books.map(b => ({
+            ...b,
+            author: b.author || "",
+            totalChapters: Number(b.totalChapters) || 0,
+            lastReadAt: b.lastReadAt || 0
+          })) : def.books,
+          sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+          timer: { ...def.timer, ...(parsed.timer || {}) }
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    let activeTimeframe = "day";
+    let activeChartMetric = "minutes";
+    let modalMode = "manual"; // manual | timer
+    let pendingTimerMinutes = 0;
+    let pendingTimerStartTime = "";
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // --- Helpers ---
+    function fmtDuration(mins) {
+      const m = Math.round(mins || 0);
+      if (m < 60) return `${m}m`;
+      const h = Math.floor(m / 60);
+      const rem = m % 60;
+      return rem ? `${h}h ${rem}m` : `${h}h`;
+    }
+
+    function fmtClock(totalSeconds) {
+      const s = Math.max(0, Math.floor(totalSeconds));
+      const hrs = Math.floor(s / 3600);
+      const mins = Math.floor((s % 3600) / 60);
+      const secs = s % 60;
+      return [hrs, mins, secs].map(n => String(n).padStart(2, "0")).join(":");
+    }
+
+    function getElapsedMs() {
+      if (state.timer.status === "running" && state.timer.lastTickAt) {
+        return state.timer.accumulatedMs + Math.max(0, Date.now() - state.timer.lastTickAt);
+      }
+      return state.timer.accumulatedMs || 0;
+    }
+
+    function statusLabel(st) {
+      if (st === "reading") return "Reading";
+      if (st === "dnf") return "DNF";
+      return "Haven't Read";
+    }
+
+    function getOrderedBooks() {
+      return [...state.books].sort((a, b) => (b.lastReadAt || 0) - (a.lastReadAt || 0));
+    }
+
+    // --- Grand Oak Tree SVG Renderer ---
+    function renderTree(todayMins, goalMins) {
+      const ratio = goalMins > 0 ? todayMins / goalMins : 0;
       const svg = document.getElementById("tree-svg");
-      const stageLabel = document.getElementById("tree-stage-label");
+      const label = document.getElementById("tree-stage-label");
 
-      let stageName = "Seed";
-      if (p >= 1) stageName = "Full Tree";
-      else if (p >= 0.7) stageName = "Lush Tree";
-      else if (p >= 0.4) stageName = "Young Tree";
-      else if (p >= 0.15) stageName = "Sapling";
-      else if (p > 0) stageName = "Sprout";
-      stageLabel.textContent = stageName;
+      let stageName = "Acorn";
+      if (ratio >= 1) stageName = "Grand Oak";
+      else if (ratio >= 0.75) stageName = "Mighty Crown";
+      else if (ratio >= 0.5) stageName = "Broad Boughs";
+      else if (ratio >= 0.25) stageName = "Young Oak";
+      else if (todayMins > 0) stageName = "Sprout";
 
-      let markup = `
-        <ellipse cx="60" cy="108" rx="46" ry="7" fill="#334155" />
-        <path d="M22 108 Q60 99 98 108 Z" fill="#78350f" />
+      label.textContent = stageName;
+
+      const c1 = "#10b981";
+      const c2 = "#059669";
+      const c3 = "#34d399";
+      const cLight = "#6ee7b7";
+      const trunkColor = "#92400e";
+      const trunkDark = "#78350f";
+
+      let art = `
+        <ellipse cx="65" cy="111" rx="44" ry="5.5" fill="rgba(16,185,129,0.22)" />
+        <path d="M54 111 Q62 106 65 108 Q68 106 76 111 Z" fill="${trunkDark}" opacity="0.7" />
       `;
 
-      if (p === 0) {
-        markup += `
-          <ellipse cx="60" cy="103" rx="7" ry="4.5" fill="#d97706" stroke="#92400e" stroke-width="1.2" />
-          <path d="M56 102 Q60 99 64 102" stroke="#fef3c7" stroke-width="1" fill="none" opacity="0.7" />
+      if (todayMins <= 0) {
+        // Acorn resting on moss
+        art += `
+          <path d="M59 94 C59 88, 71 88, 71 94 L72 97 L58 97 Z" fill="${trunkColor}" />
+          <path d="M65 89 L66 85" stroke="#a16207" stroke-width="2" stroke-linecap="round" />
+          <path d="M57 96 C57 107, 73 107, 73 96 Z" fill="#b45309" />
+          <path d="M62 98 C62 103, 64 105, 65 105" stroke="#d97706" stroke-width="1.3" fill="none" stroke-linecap="round" />
         `;
-      } else if (p < 0.15) {
-        const h = 8 + (p / 0.15) * 14;
-        markup += `
-          <ellipse cx="60" cy="104" rx="6" ry="3.8" fill="#b45309" />
-          <path d="M60 103 Q58 ${103 - h * 0.6} 60 ${103 - h}" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round" fill="none" />
-          <ellipse cx="54" cy="${103 - h + 2}" rx="6" ry="3" transform="rotate(-25 54 ${103 - h + 2})" fill="#22c55e" />
-          <ellipse cx="66" cy="${103 - h + 2}" rx="6" ry="3" transform="rotate(25 66 ${103 - h + 2})" fill="#4ade80" />
+      } else if (ratio < 0.25) {
+        // Sprout with first oak-lobed leaves
+        art += `
+          <path d="M65 110 Q64 94 65 80" stroke="${trunkColor}" stroke-width="4" fill="none" stroke-linecap="round" />
+          <path d="M65 86 C56 84, 51 77, 56 72 C59 69, 63 72, 65 76 Z" fill="${c1}" />
+          <path d="M65 82 C74 80, 79 73, 74 68 C71 65, 67 68, 65 73 Z" fill="${c3}" />
+        `;
+      } else if (ratio < 0.5) {
+        // Young oak sapling with flared base & forked limbs
+        art += `
+          <path d="M58 110 Q63 102 63 64 L67 64 Q67 102 72 110 Z" fill="${trunkColor}" />
+          <path d="M64 82 L50 70" stroke="${trunkDark}" stroke-width="3" stroke-linecap="round" />
+          <path d="M66 78 L80 67" stroke="${trunkDark}" stroke-width="3" stroke-linecap="round" />
+          <circle cx="48" cy="67" r="12" fill="${c2}" />
+          <circle cx="82" cy="64" r="12" fill="${c1}" />
+          <circle cx="65" cy="54" r="16" fill="${c1}" />
+          <circle cx="61" cy="50" r="8" fill="${c3}" opacity="0.65" />
+        `;
+      } else if (ratio < 0.75) {
+        // Broad boughs forming classic oak dome
+        art += `
+          <path d="M55 110 Q62 100 62 54 L68 54 Q68 100 75 110 Z" fill="${trunkColor}" />
+          <path d="M63 78 L42 63" stroke="${trunkDark}" stroke-width="3.6" stroke-linecap="round" />
+          <path d="M67 74 L88 60" stroke="${trunkDark}" stroke-width="3.6" stroke-linecap="round" />
+          <path d="M65 62 L52 45" stroke="${trunkDark}" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M65 60 L78 44" stroke="${trunkDark}" stroke-width="2.8" stroke-linecap="round" />
+          <circle cx="39" cy="61" r="15" fill="${c2}" />
+          <circle cx="91" cy="58" r="15" fill="${c2}" />
+          <circle cx="48" cy="44" r="16" fill="${c1}" />
+          <circle cx="82" cy="43" r="16" fill="${c1}" />
+          <circle cx="65" cy="36" r="20" fill="${c1}" />
+          <circle cx="59" cy="30" r="10" fill="${c3}" opacity="0.65" />
+        `;
+      } else if (ratio < 1) {
+        // Mighty crown
+        art += `
+          <path d="M52 110 Q61 98 61 48 L69 48 Q69 98 78 110 Z" fill="${trunkColor}" />
+          <path d="M62 76 L37 58" stroke="${trunkDark}" stroke-width="4.2" stroke-linecap="round" />
+          <path d="M68 72 L93 55" stroke="${trunkDark}" stroke-width="4.2" stroke-linecap="round" />
+          <path d="M64 58 L46 38" stroke="${trunkDark}" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M66 55 L84 37" stroke="${trunkDark}" stroke-width="3.2" stroke-linecap="round" />
+          <circle cx="33" cy="57" r="16" fill="${c2}" />
+          <circle cx="97" cy="54" r="16" fill="${c2}" />
+          <circle cx="43" cy="39" r="18" fill="${c1}" />
+          <circle cx="87" cy="38" r="18" fill="${c1}" />
+          <circle cx="65" cy="29" r="23" fill="${c1}" />
+          <circle cx="55" cy="24" r="11" fill="${c3}" opacity="0.7" />
+          <circle cx="75" cy="26" r="9" fill="${c3}" opacity="0.55" />
         `;
       } else {
-        const t = (p - 0.15) / 0.85;
-        const trunkTopY = 82 - t * 34;
-        const trunkWidth = 4 + t * 7;
-
-        markup += `
-          <path d="M${60 - trunkWidth * 0.65} 105
-                   Q${60 - trunkWidth * 0.35} ${(105 + trunkTopY) / 2} ${60 - trunkWidth * 0.28} ${trunkTopY}
-                   L${60 + trunkWidth * 0.28} ${trunkTopY}
-                   Q${60 + trunkWidth * 0.35} ${(105 + trunkTopY) / 2} ${60 + trunkWidth * 0.65} 105 Z"
-                fill="#92400e" />
+        // Grand Oak at 100%+ daily goal
+        art += `
+          <path d="M49 111 Q56 106 60 94 L60 44 L70 44 L70 94 Q74 106 81 111 L73 111 Q68 105 65 105 Q62 105 57 111 Z" fill="${trunkColor}" />
+          <path d="M61 74 L33 54" stroke="${trunkDark}" stroke-width="4.6" stroke-linecap="round" />
+          <path d="M69 70 L97 51" stroke="${trunkDark}" stroke-width="4.6" stroke-linecap="round" />
+          <path d="M63 55 L43 34" stroke="${trunkDark}" stroke-width="3.4" stroke-linecap="round" />
+          <path d="M67 52 L87 33" stroke="${trunkDark}" stroke-width="3.4" stroke-linecap="round" />
+          <circle cx="29" cy="54" r="17" fill="${c2}" />
+          <circle cx="101" cy="51" r="17" fill="${c2}" />
+          <circle cx="39" cy="35" r="19" fill="${c1}" />
+          <circle cx="91" cy="34" r="19" fill="${c1}" />
+          <circle cx="65" cy="25" r="25" fill="${c1}" />
+          <circle cx="52" cy="20" r="12" fill="${c3}" opacity="0.75" />
+          <circle cx="77" cy="21" r="11" fill="${c3}" opacity="0.65" />
+          <circle cx="45" cy="47" r="4" fill="${cLight}" opacity="0.85" />
+          <circle cx="85" cy="45" r="4" fill="${cLight}" opacity="0.85" />
+          <circle cx="65" cy="14" r="4.5" fill="${cLight}" opacity="0.9" />
         `;
-
-        if (t > 0.3) {
-          markup += `
-            <path d="M60 ${trunkTopY + 14} L${60 - 14 * t} ${trunkTopY + 4}" stroke="#78350f" stroke-width="${1.5 + t * 2}" stroke-linecap="round" />
-            <path d="M60 ${trunkTopY + 10} L${60 + 15 * t} ${trunkTopY + 1}" stroke="#78350f" stroke-width="${1.5 + t * 2}" stroke-linecap="round" />
-          `;
-        }
-
-        const mainR = 13 + t * 18;
-        const sideR = 9 + t * 14;
-        markup += `
-          <circle cx="${60 - sideR * 0.9}" cy="${trunkTopY + 4}" r="${sideR}" fill="#15803d" />
-          <circle cx="${60 + sideR * 0.9}" cy="${trunkTopY + 4}" r="${sideR}" fill="#16a34a" />
-          <circle cx="60" cy="${trunkTopY - 4}" r="${mainR}" fill="#22c55e" />
-        `;
-
-        if (t > 0.55) {
-          const topR = 8 + (t - 0.55) * 16;
-          markup += `<circle cx="60" cy="${trunkTopY - 13 * t}" r="${topR}" fill="#4ade80" opacity="0.92" />`;
-        }
-
-        if (p >= 1) {
-          markup += `
-            <circle cx="46" cy="46" r="2.7" fill="#fbbf24" />
-            <circle cx="72" cy="43" r="2.7" fill="#fbbf24" />
-            <circle cx="58" cy="31" r="2.7" fill="#fbbf24" />
-            <circle cx="65" cy="54" r="2.5" fill="#f59e0b" />
-            <circle cx="49" cy="56" r="2.5" fill="#f59e0b" />
-          `;
-        }
       }
 
-      svg.innerHTML = markup;
+      svg.innerHTML = art;
     }
 
-    // --- Timer Logic ---
-    function getElapsedMs() {
-      if (!timerState.running) return timerState.accumulatedMs;
-      return timerState.accumulatedMs + (Date.now() - timerState.lastResumeTs);
-    }
-
-    function updateTimerUI() {
-      const ms = getElapsedMs();
-      const clockEl = document.getElementById("timer-clock");
-      const startPauseBtn = document.getElementById("btn-start-pause");
-      const finishBtn = document.getElementById("btn-finish");
-      const badge = document.getElementById("timer-status-badge");
-      const startedLbl = document.getElementById("timer-started-label");
-      const goalStatusEl = document.getElementById("session-goal-status");
-      const sessionFillEl = document.getElementById("session-prog-fill");
-
-      clockEl.textContent = formatClock(ms);
-
-      const targetMins = Math.max(0, Number(timerState.sessionTargetMins) || 0);
-      const elapsedMins = ms / 60000;
-
-      if (targetMins > 0) {
-        const pct = Math.min(100, (elapsedMins / targetMins) * 100);
-        sessionFillEl.style.width = `${pct}%`;
-        if (elapsedMins >= targetMins) {
-          goalStatusEl.textContent = "Goal reached!";
-          goalStatusEl.style.color = "var(--amber)";
-          sessionFillEl.style.background = "var(--amber)";
-        } else {
-          const remSecs = Math.max(0, Math.ceil(targetMins * 60 - ms / 1000));
-          const rm = Math.floor(remSecs / 60);
-          const rs = String(remSecs % 60).padStart(2, "0");
-          goalStatusEl.textContent = `${rm}:${rs} left`;
-          goalStatusEl.style.color = "var(--accent)";
-          sessionFillEl.style.background = "var(--accent)";
-        }
-      } else {
-        sessionFillEl.style.width = "0%";
-        goalStatusEl.textContent = "No limit";
-        goalStatusEl.style.color = "var(--text-muted)";
-      }
-
-      if (timerState.running) {
-        clockEl.classList.toggle("goal-hit", targetMins > 0 && elapsedMins >= targetMins);
-        clockEl.classList.toggle("running", !(targetMins > 0 && elapsedMins >= targetMins));
-        startPauseBtn.textContent = "Pause";
-        startPauseBtn.className = "btn btn-pause";
-        finishBtn.disabled = false;
-        badge.textContent = "Reading in progress";
-        badge.style.color = "var(--green)";
-      } else if (ms > 0) {
-        clockEl.classList.remove("running", "goal-hit");
-        startPauseBtn.textContent = "Resume";
-        startPauseBtn.className = "btn btn-primary";
-        finishBtn.disabled = false;
-        badge.textContent = "Paused";
-        badge.style.color = "var(--amber)";
-      } else {
-        clockEl.classList.remove("running", "goal-hit");
-        startPauseBtn.textContent = "Start Reading";
-        startPauseBtn.className = "btn btn-primary";
-        finishBtn.disabled = true;
-        badge.textContent = "Ready";
-        badge.style.color = "var(--text-muted)";
-      }
-
-      if (timerState.initialStartTs) {
-        const d = new Date(timerState.initialStartTs);
-        startedLbl.textContent = `Started at ${toLocalTimeStr(d)}`;
-      } else {
-        startedLbl.textContent = "Tap Start when you open your book";
-      }
-
-      updateDailyTreeAndGoal();
-    }
-
-    document.getElementById("session-target-mins").value = timerState.sessionTargetMins;
-    document.getElementById("session-target-mins").addEventListener("input", e => {
-      const val = Math.max(0, parseInt(e.target.value, 10) || 0);
-      timerState.sessionTargetMins = val;
-      settings.sessionGoalMinutes = val;
-      saveTimerState();
-      saveAll();
-      updateTimerUI();
-    });
-
-    document.getElementById("quick-daily-mins").value = settings.goalMinutes;
-    document.getElementById("quick-daily-mins").addEventListener("input", e => {
-      const val = Math.max(1, parseInt(e.target.value, 10) || 60);
-      settings.goalMinutes = val;
-      saveAll();
-      renderDashboard();
-    });
-
-    document.getElementById("btn-start-pause").addEventListener("click", () => {
-      if (timerState.running) {
-        timerState.accumulatedMs += Date.now() - timerState.lastResumeTs;
-        timerState.running = false;
-        timerState.lastResumeTs = null;
-      } else {
-        if (!timerState.initialStartTs) {
-          timerState.initialStartTs = Date.now();
-        }
-        timerState.running = true;
-        timerState.lastResumeTs = Date.now();
-      }
-      saveTimerState();
-      updateTimerUI();
-    });
-
-    document.getElementById("btn-finish").addEventListener("click", () => {
-      if (timerState.running) {
-        timerState.accumulatedMs += Date.now() - timerState.lastResumeTs;
-        timerState.running = false;
-        timerState.lastResumeTs = null;
-        saveTimerState();
-        updateTimerUI();
-      }
-      const mins = Math.max(1, Math.round(timerState.accumulatedMs / 60000));
-      const startDt = timerState.initialStartTs ? new Date(timerState.initialStartTs) : new Date();
-      openLogModal({
-        fromTimer: true,
-        date: toLocalDateStr(startDt),
-        startTime: toLocalTimeStr(startDt),
-        duration: mins
-      });
-    });
-
-    document.getElementById("btn-discard-timer").addEventListener("click", () => {
-      timerState = {
-        running: false,
-        accumulatedMs: 0,
-        lastResumeTs: null,
-        initialStartTs: null,
-        sessionTargetMins: settings.sessionGoalMinutes
-      };
-      saveTimerState();
-      updateTimerUI();
-      closeLogModal();
-    });
-
-    timerInterval = setInterval(() => {
-      if (timerState.running) updateTimerUI();
-    }, 500);
-
-    // --- Streaks & Daily Target ---
+    // --- Streaks & Daily Goal ---
     function computeStreaks() {
-      const byDate = {};
-      sessions.forEach(s => {
-        if (!byDate[s.date]) byDate[s.date] = { mins: 0, pages: 0 };
-        byDate[s.date].mins += Number(s.duration) || 0;
-        byDate[s.date].pages += Number(s.pages) || 0;
-      });
+      const minsByDay = {};
+      const pagesByDay = {};
+      for (const s of state.sessions) {
+        minsByDay[s.date] = (minsByDay[s.date] || 0) + (Number(s.durationMins) || 0);
+        pagesByDay[s.date] = (pagesByDay[s.date] || 0) + (Number(s.pages) || 0);
+      }
 
-      const qualifiedDates = new Set(
-        Object.keys(byDate).filter(d =>
-          byDate[d].mins >= settings.goalMinutes || byDate[d].pages >= settings.goalPages
-        )
-      );
+      const qualifies = (day) => {
+        const m = minsByDay[day] || 0;
+        const p = pagesByDay[day] || 0;
+        return m >= state.settings.dailyGoalMins || p >= state.settings.dailyGoalPages;
+      };
 
+      const today = todayStr(0);
+      const yesterday = todayStr(-1);
       let current = 0;
-      const cursor = new Date();
-      const todayStr = toLocalDateStr(cursor);
-      if (!qualifiedDates.has(todayStr)) {
-        cursor.setDate(cursor.getDate() - 1);
-      }
-      while (qualifiedDates.has(toLocalDateStr(cursor))) {
-        current++;
-        cursor.setDate(cursor.getDate() - 1);
+      let cursor = qualifies(today) ? today : (qualifies(yesterday) ? yesterday : null);
+
+      if (cursor) {
+        let offset = cursor === today ? 0 : -1;
+        while (qualifies(todayStr(offset))) {
+          current++;
+          offset--;
+        }
       }
 
-      const sortedDates = Array.from(qualifiedDates).sort();
+      const qualifyingDays = Object.keys(minsByDay).filter(qualifies).sort();
       let best = 0;
       let run = 0;
-      let prevTime = null;
-      sortedDates.forEach(dStr => {
-        const [y, m, d] = dStr.split("-").map(Number);
-        const ts = new Date(y, m - 1, d).getTime();
-        if (prevTime !== null && Math.round((ts - prevTime) / 86400000) === 1) {
-          run++;
-        } else {
+      let prevDate = null;
+
+      for (const ds of qualifyingDays) {
+        if (!prevDate) {
           run = 1;
+        } else {
+          const d1 = new Date(prevDate + "T00:00:00");
+          const d2 = new Date(ds + "T00:00:00");
+          const diffDays = Math.round((d2 - d1) / 86400000);
+          run = diffDays === 1 ? run + 1 : 1;
         }
         if (run > best) best = run;
-        prevTime = ts;
+        prevDate = ds;
+      }
+
+      return { current, best: Math.max(best, current), todayMins: minsByDay[today] || 0 };
+    }
+
+    // --- Line Chart Renderer ---
+    function renderLineChart(filteredSessions, tf) {
+      const container = document.getElementById("tally-line-chart");
+      const caption = document.getElementById("chart-caption");
+      const metricLabel = activeChartMetric === "pages" ? "Pages" : "Minutes";
+      const tfNames = { day: "Today", week: "This Week", month: "This Month", year: "This Year", all: "All-Time" };
+      caption.textContent = `Cumulative ${metricLabel} (${tfNames[tf]})`;
+
+      const getVal = (s) => activeChartMetric === "pages" ? (Number(s.pages) || 0) : (Number(s.durationMins) || 0);
+
+      let points = [];
+      const now = new Date();
+
+      if (tf === "day") {
+        const sorted = [...filteredSessions].sort((a, b) => (a.startTime || "00:00").localeCompare(b.startTime || "00:00"));
+        let cum = 0;
+        points.push({ label: "Start", val: 0 });
+        for (const s of sorted) {
+          cum += getVal(s);
+          points.push({ label: s.startTime || "", val: cum });
+        }
+        if (points.length === 1) points.push({ label: "Now", val: 0 });
+      } else if (tf === "week") {
+        const map = {};
+        for (const s of filteredSessions) map[s.date] = (map[s.date] || 0) + getVal(s);
+        let cum = 0;
+        const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date(now);
+          d.setDate(now.getDate() - i);
+          const ds = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+          cum += (map[ds] || 0);
+          points.push({ label: dayNames[d.getDay()], val: cum });
+        }
+      } else if (tf === "month") {
+        const map = {};
+        for (const s of filteredSessions) map[s.date] = (map[s.date] || 0) + getVal(s);
+        const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+        let cum = 0;
+        for (let day = 1; day <= daysInMonth; day++) {
+          const ds = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          cum += (map[ds] || 0);
+          points.push({ label: String(day), val: cum });
+        }
+      } else if (tf === "year") {
+        const map = {};
+        for (const s of filteredSessions) {
+          const m = (s.date || "").slice(0, 7);
+          map[m] = (map[m] || 0) + getVal(s);
+        }
+        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        let cum = 0;
+        for (let mIdx = 0; mIdx < 12; mIdx++) {
+          const key = `${now.getFullYear()}-${String(mIdx + 1).padStart(2, "0")}`;
+          cum += (map[key] || 0);
+          points.push({ label: months[mIdx], val: cum });
+        }
+      } else {
+        const map = {};
+        for (const s of filteredSessions) {
+          if (s.date) map[s.date] = (map[s.date] || 0) + getVal(s);
+        }
+        const dates = Object.keys(map).sort();
+        let cum = 0;
+        if (!dates.length) {
+          points = [{ label: "Start", val: 0 }, { label: "Now", val: 0 }];
+        } else {
+          for (const ds of dates) {
+            cum += map[ds];
+            points.push({ label: ds.slice(5), val: cum });
+          }
+        }
+      }
+
+      const W = 460;
+      const H = 135;
+      const padL = 34;
+      const padR = 12;
+      const padT = 12;
+      const padB = 22;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const maxVal = Math.max(1, ...points.map(p => p.val));
+      const coords = points.map((p, idx) => {
+        const x = padL + (points.length === 1 ? plotW / 2 : (idx / (points.length - 1)) * plotW);
+        const y = padT + plotH - (p.val / maxVal) * plotH;
+        return { ...p, x, y };
       });
 
-      const todayStats = byDate[todayStr] || { mins: 0, pages: 0 };
-      return { current, best, todayStats };
+      const linePath = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+      const areaPath = `${linePath} L${coords[coords.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)} L${coords[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+
+      const labelIndices = new Set([0, Math.floor((coords.length - 1) / 2), coords.length - 1]);
+      const xLabels = coords.filter((_, i) => labelIndices.has(i)).map(c =>
+        `<text x="${c.x.toFixed(1)}" y="${H - 4}" fill="#94a3b8" font-size="10" text-anchor="middle">${c.label}</text>`
+      ).join("");
+
+      const dots = coords.length <= 15
+        ? coords.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3" fill="#38bdf8" />`).join("")
+        : `<circle cx="${coords[coords.length - 1].x.toFixed(1)}" cy="${coords[coords.length - 1].y.toFixed(1)}" r="3.5" fill="#10b981" />`;
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="readlogAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+          <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="rgba(148,163,184,0.14)" stroke-dasharray="3,3" />
+          <line x1="${padL}" y1="${padT + plotH / 2}" x2="${W - padR}" y2="${padT + plotH / 2}" stroke="rgba(148,163,184,0.14)" stroke-dasharray="3,3" />
+          <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="rgba(148,163,184,0.22)" />
+          <text x="${padL - 6}" y="${padT + 4}" fill="#94a3b8" font-size="10" text-anchor="end">${maxVal}</text>
+          <text x="${padL - 6}" y="${padT + plotH + 3}" fill="#94a3b8" font-size="10" text-anchor="end">0</text>
+          <path d="${areaPath}" fill="url(#readlogAreaGrad)" />
+          <path d="${linePath}" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          ${dots}
+          ${xLabels}
+        </svg>
+      `;
     }
 
-    function updateDailyTreeAndGoal() {
-      const { current, best, todayStats } = computeStreaks();
-      document.getElementById("current-streak").textContent = `${current}d`;
-      document.getElementById("best-streak").textContent = `${best}d`;
+    // --- Tallies ---
+    function filterSessionsByTimeframe(tf) {
+      const now = new Date();
+      const today = todayStr(0);
 
-      const liveExtraMins = getElapsedMs() / 60000;
-      const totalTodayMins = todayStats.mins + liveExtraMins;
-      const targetMins = Math.max(1, Number(settings.goalMinutes) || 60);
-      const ratio = totalTodayMins / targetMins;
-      const pct = Math.min(100, Math.round(ratio * 100));
-
-      document.getElementById("today-goal-pct").textContent = `${pct}%`;
-      document.getElementById("today-goal-text").textContent = `${Math.floor(totalTodayMins)}m / ${targetMins}m`;
-      document.getElementById("today-progress-bar").style.width = `${pct}%`;
-
-      renderGrowthTree(ratio);
+      if (tf === "day") {
+        return { list: state.sessions.filter(s => s.date === today), label: "Today", spanDays: 1 };
+      }
+      if (tf === "week") {
+        const start = new Date(now);
+        start.setDate(now.getDate() - 6);
+        const startStr = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, "0")}-${String(start.getDate()).padStart(2, "0")}`;
+        return { list: state.sessions.filter(s => s.date >= startStr && s.date <= today), label: "Last 7 Days", spanDays: 7 };
+      }
+      if (tf === "month") {
+        const prefix = today.slice(0, 7);
+        const daysElapsed = now.getDate();
+        return { list: state.sessions.filter(s => (s.date || "").startsWith(prefix)), label: "This Month", spanDays: daysElapsed };
+      }
+      if (tf === "year") {
+        const prefix = today.slice(0, 4);
+        const startOfYear = new Date(now.getFullYear(), 0, 1);
+        const daysElapsed = Math.max(1, Math.floor((now - startOfYear) / 86400000) + 1);
+        return { list: state.sessions.filter(s => (s.date || "").startsWith(prefix)), label: "This Year", spanDays: daysElapsed };
+      }
+      const uniqueDays = new Set(state.sessions.map(s => s.date)).size || 1;
+      return { list: [...state.sessions], label: "All-Time", spanDays: uniqueDays };
     }
 
-    // --- Bookshelf Rendering & Management ---
+    function renderTallies() {
+      const { list, label, spanDays } = filterSessionsByTimeframe(activeTimeframe);
+      document.getElementById("tally-range-label").textContent = label;
+
+      renderLineChart(list, activeTimeframe);
+
+      const totalMins = list.reduce((sum, s) => sum + (Number(s.durationMins) || 0), 0);
+      const totalPages = list.reduce((sum, s) => sum + (Number(s.pages) || 0), 0);
+      const count = list.length;
+      const avgMins = count ? Math.round(totalMins / count) : 0;
+      const pace = totalMins > 0 ? ((totalPages / totalMins) * 60).toFixed(1) : "0.0";
+
+      const focusVals = list.map(s => Number(s.focus)).filter(n => n >= 1 && n <= 3);
+      const avgFocus = focusVals.length
+        ? (focusVals.reduce((a, b) => a + b, 0) / focusVals.length).toFixed(1) + " / 3"
+        : "—";
+
+      const activeDays = new Set(list.map(s => s.date)).size;
+      const dailyAvg = Math.round(totalMins / Math.max(1, spanDays));
+
+      const tod = { morning: 0, afternoon: 0, evening: 0, night: 0 };
+      for (const s of list) {
+        const hr = parseInt((s.startTime || "12:00").split(":")[0], 10);
+        const m = Number(s.durationMins) || 0;
+        if (hr >= 5 && hr < 12) tod.morning += m;
+        else if (hr >= 12 && hr < 17) tod.afternoon += m;
+        else if (hr >= 17 && hr < 21) tod.evening += m;
+        else tod.night += m;
+      }
+
+      document.getElementById("tally-time").textContent = fmtDuration(totalMins);
+      document.getElementById("tally-sessions").textContent = `${count} ${count === 1 ? "session" : "sessions"}`;
+      document.getElementById("tally-pages").textContent = String(totalPages);
+      document.getElementById("tally-pace").textContent = `${pace} pages/hr`;
+      document.getElementById("tally-avg").textContent = fmtDuration(avgMins);
+      document.getElementById("tally-focus").textContent = `Avg focus: ${avgFocus}`;
+      document.getElementById("tally-daily-avg").textContent = fmtDuration(dailyAvg);
+      document.getElementById("tally-active-days").textContent = `${activeDays} active ${activeDays === 1 ? "day" : "days"}`;
+
+      document.getElementById("tod-morning").textContent = fmtDuration(tod.morning);
+      document.getElementById("tod-afternoon").textContent = fmtDuration(tod.afternoon);
+      document.getElementById("tod-evening").textContent = fmtDuration(tod.evening);
+      document.getElementById("tod-night").textContent = fmtDuration(tod.night);
+    }
+
+    // --- Bookshelf ---
     function renderBookshelf() {
-      const container = document.getElementById("bookshelf-list");
-      if (books.length === 0) {
-        container.innerHTML = `<div class="empty-state">No books on your shelf yet. Tap <b>+ Add Book</b> to set genres, statuses (Reading, Haven't Read, DNF), and page counts.</div>`;
+      const wrap = document.getElementById("bookshelf-list");
+      const ordered = getOrderedBooks();
+      if (!ordered.length) {
+        wrap.innerHTML = `<div class="empty-state">No books on your shelf yet. Tap "+ Add Book" to start tracking.</div>`;
         return;
       }
 
-      const statusOrder = { reading: 0, havent_read: 1, dnf: 2 };
-      const statusLabels = { reading: "Reading", havent_read: "Haven't Read", dnf: "DNF" };
-      const sortedBooks = [...books].sort((a, b) => (statusOrder[a.status] ?? 9) - (statusOrder[b.status] ?? 9));
-
-      container.innerHTML = sortedBooks.map(b => {
+      wrap.innerHTML = ordered.map(b => {
         const totalPages = Math.max(1, Number(b.totalPages) || 1);
         const pagesRead = Math.max(0, Math.min(totalPages, Number(b.pagesRead) || 0));
-        const pct = Math.round((pagesRead / totalPages) * 100);
-        const stKey = b.status || "reading";
+        const pct = Math.min(100, Math.round((pagesRead / totalPages) * 100));
+        const chaptersText = Number(b.totalChapters) > 0 ? ` • ${b.totalChapters} ch` : "";
+        const authorLine = b.author ? `<div class="book-author">${escapeHtml(b.author)}</div>` : "";
         return `
           <div class="book-card">
             <div class="book-top">
               <div>
                 <div class="book-name">${escapeHtml(b.title)}</div>
+                ${authorLine}
                 <div class="book-meta">
-                  <span class="status-pill status-${stKey}">${statusLabels[stKey] || "Reading"}</span>
-                  ${b.genre ? `<span>${escapeHtml(b.genre)}</span>` : "<span>Uncategorized</span>"}
+                  <span class="status-pill status-${b.status || "reading"}">${statusLabel(b.status)}</span>
+                  <span>${escapeHtml(b.genre || "General")}${chaptersText}</span>
                 </div>
               </div>
               <div class="book-pct">${pct}%</div>
             </div>
             <div class="book-prog-wrap">
-              <div class="book-prog-fill" style="width: ${pct}%;"></div>
+              <div class="book-prog-fill" style="width:${pct}%"></div>
             </div>
             <div class="book-footer">
-              <span>${pagesRead} / ${totalPages} pages (${Math.max(0, totalPages - pagesRead)} left)</span>
+              <span>${pagesRead} / ${totalPages} pages</span>
               <div class="book-actions">
+                <button class="link-btn" onclick="quickAddPage('${b.id}')">+1p</button>
                 <button class="link-btn" onclick="openEditBookModal('${b.id}')">Edit</button>
                 <button class="link-btn danger" onclick="deleteBook('${b.id}')">Remove</button>
               </div>
@@ -1614,318 +1700,61 @@
       }).join("");
     }
 
-    window.openAddBookModal = function() {
-      document.getElementById("book-modal-heading").textContent = "Add Book to Bookshelf";
-      document.getElementById("book-edit-id").value = "";
-      document.getElementById("book-title").value = "";
-      document.getElementById("book-genre").value = "";
-      document.getElementById("book-status").value = "reading";
-      document.getElementById("book-total-pages").value = "";
-      document.getElementById("book-pages-read").value = "0";
-      document.getElementById("book-modal").classList.add("open");
-    };
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
 
-    window.openEditBookModal = function(id) {
-      const book = books.find(b => b.id === id);
+    window.quickAddPage = function(bookId) {
+      const book = state.books.find(b => b.id === bookId);
       if (!book) return;
-      document.getElementById("book-modal-heading").textContent = "Edit Book";
-      document.getElementById("book-edit-id").value = book.id;
-      document.getElementById("book-title").value = book.title;
-      document.getElementById("book-genre").value = book.genre || "";
-      document.getElementById("book-status").value = book.status || "reading";
-      document.getElementById("book-total-pages").value = book.totalPages || 100;
-      document.getElementById("book-pages-read").value = book.pagesRead || 0;
-      document.getElementById("book-modal").classList.add("open");
+      book.pagesRead = Math.min(Number(book.totalPages) || 9999, (Number(book.pagesRead) || 0) + 1);
+      book.lastReadAt = Date.now();
+      saveState();
+      renderAll();
     };
 
-    window.deleteBook = function(id) {
-      if (!confirm("Remove this book from your bookshelf?")) return;
-      books = books.filter(b => b.id !== id);
-      saveAll();
-      renderBookshelf();
+    window.deleteBook = function(bookId) {
+      state.books = state.books.filter(b => b.id !== bookId);
+      saveState();
+      renderAll();
     };
 
-    document.getElementById("open-add-book-btn").addEventListener("click", () => window.openAddBookModal());
-    document.getElementById("close-book-modal").addEventListener("click", () => {
-      document.getElementById("book-modal").classList.remove("open");
-    });
-
-    document.getElementById("book-form").addEventListener("submit", e => {
-      e.preventDefault();
-      const editId = document.getElementById("book-edit-id").value;
-      const title = document.getElementById("book-title").value.trim();
-      if (!title) return;
-      const totalPages = Math.max(1, parseInt(document.getElementById("book-total-pages").value, 10) || 1);
-      const pagesRead = Math.max(0, Math.min(totalPages, parseInt(document.getElementById("book-pages-read").value, 10) || 0));
-      const genre = document.getElementById("book-genre").value.trim();
-      const status = document.getElementById("book-status").value;
-
-      if (editId) {
-        const idx = books.findIndex(b => b.id === editId);
-        if (idx !== -1) {
-          books[idx] = Object.assign({}, books[idx], { title, genre, status, totalPages, pagesRead });
-        }
-      } else {
-        books.push({
-          id: "bk_" + Date.now() + Math.random().toString(36).slice(2, 5),
-          title,
-          genre,
-          status,
-          totalPages,
-          pagesRead
-        });
-      }
-
-      saveAll();
-      document.getElementById("book-modal").classList.remove("open");
-      renderBookshelf();
-    });
-
-    // --- Line Chart Builder ---
-    function buildChartSeries(tf, filteredSessions, metric) {
-      const now = new Date();
-      const valOf = s => metric === "pages" ? (Number(s.pages) || 0) : (Number(s.duration) || 0);
-
-      if (tf === "day") {
-        const sorted = [...filteredSessions].sort((a, b) => (a.startTime || "").localeCompare(b.startTime || ""));
-        const points = [{ label: "Start", value: 0 }];
-        let running = 0;
-        sorted.forEach(s => {
-          running += valOf(s);
-          points.push({ label: s.startTime || "", value: running });
-        });
-        if (points.length === 1) points.push({ label: "Now", value: 0 });
-        return { points, caption: `Cumulative ${metric === "pages" ? "Pages" : "Minutes"} Today` };
-      }
-
-      if (tf === "week") {
-        const start = getStartOfWeek(now);
-        const dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-        const points = [];
-        for (let i = 0; i < 7; i++) {
-          const d = new Date(start);
-          d.setDate(start.getDate() + i);
-          const dStr = toLocalDateStr(d);
-          const sum = filteredSessions.filter(s => s.date === dStr).reduce((a, s) => a + valOf(s), 0);
-          points.push({ label: dayNames[i], value: sum });
-        }
-        return { points, caption: `Daily ${metric === "pages" ? "Pages" : "Minutes"} (Mon–Sun)` };
-      }
-
-      if (tf === "month") {
-        const year = now.getFullYear();
-        const month = now.getMonth();
-        const daysInMonth = new Date(year, month + 1, 0).getDate();
-        const points = [];
-        for (let day = 1; day <= daysInMonth; day++) {
-          const dStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-          const sum = filteredSessions.filter(s => s.date === dStr).reduce((a, s) => a + valOf(s), 0);
-          points.push({ label: day === 1 || day % 5 === 0 || day === daysInMonth ? String(day) : "", value: sum });
-        }
-        return { points, caption: `Daily ${metric === "pages" ? "Pages" : "Minutes"} This Month` };
-      }
-
-      if (tf === "year") {
-        const year = now.getFullYear();
-        const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-        const points = monthNames.map((mName, idx) => {
-          const prefix = `${year}-${String(idx + 1).padStart(2, "0")}`;
-          const sum = filteredSessions.filter(s => s.date.startsWith(prefix)).reduce((a, s) => a + valOf(s), 0);
-          return { label: mName, value: sum };
-        });
-        return { points, caption: `Monthly ${metric === "pages" ? "Pages" : "Minutes"} (${year})` };
-      }
-
-      const byMonth = {};
-      filteredSessions.forEach(s => {
-        const ym = s.date.slice(0, 7);
-        byMonth[ym] = (byMonth[ym] || 0) + valOf(s);
-      });
-      const keys = Object.keys(byMonth).sort();
-      if (keys.length === 0) {
-        return { points: [{ label: "Start", value: 0 }, { label: "Now", value: 0 }], caption: "All-Time Trend" };
-      }
-      if (keys.length === 1) {
-        return {
-          points: [{ label: "Start", value: 0 }, { label: keys[0], value: byMonth[keys[0]] }],
-          caption: `All-Time Monthly ${metric === "pages" ? "Pages" : "Minutes"}`
-        };
-      }
-      const points = keys.map((k, idx) => ({
-        label: idx === 0 || idx === keys.length - 1 || idx % Math.ceil(keys.length / 5) === 0 ? k : "",
-        value: byMonth[k]
-      }));
-      return { points, caption: `All-Time Monthly ${metric === "pages" ? "Pages" : "Minutes"}` };
-    }
-
-    function renderLineChart(tf, filteredSessions) {
-      const container = document.getElementById("tally-line-chart");
-      const { points, caption } = buildChartSeries(tf, filteredSessions, chartMetric);
-      document.getElementById("chart-caption").textContent = caption;
-
-      const W = 440;
-      const H = 135;
-      const padL = 32;
-      const padR = 12;
-      const padT = 14;
-      const padB = 22;
-      const plotW = W - padL - padR;
-      const plotH = H - padT - padB;
-
-      const maxVal = Math.max(1, ...points.map(p => p.value));
-      const strokeColor = chartMetric === "pages" ? "#10b981" : "#38bdf8";
-      const fillId = chartMetric === "pages" ? "gradPages" : "gradMins";
-
-      const coords = points.map((pt, i) => {
-        const x = padL + (points.length === 1 ? plotW / 2 : (i / (points.length - 1)) * plotW);
-        const y = padT + plotH - (pt.value / maxVal) * plotH;
-        return { x, y, label: pt.label, value: pt.value };
-      });
-
-      const linePath = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ");
-      const areaPath = `${linePath} L${coords[coords.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L${coords[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
-
-      const midVal = Math.round(maxVal / 2);
-      const yTicks = [
-        { val: maxVal, y: padT },
-        { val: midVal, y: padT + plotH / 2 },
-        { val: 0, y: padT + plotH }
-      ];
-
-      const gridLines = yTicks.map(t => `
-        <line x1="${padL}" y1="${t.y}" x2="${W - padR}" y2="${t.y}" stroke="#334155" stroke-width="0.8" stroke-dasharray="3 3" />
-        <text x="${padL - 5}" y="${t.y + 3}" text-anchor="end" fill="#94a3b8" font-size="9" font-family="sans-serif">${t.val}</text>
-      `).join("");
-
-      const xLabels = coords.map(c => c.label ? `
-        <text x="${c.x}" y="${H - 5}" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="sans-serif">${c.label}</text>
-      ` : "").join("");
-
-      const dots = coords.length <= 32 ? coords.map(c => `
-        <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${coords.length > 15 ? 2.2 : 3.2}" fill="${strokeColor}" stroke="#0f172a" stroke-width="1.2">
-          <title>${c.label || ""}: ${c.value} ${chartMetric}</title>
-        </circle>
-      `).join("") : "";
-
-      container.innerHTML = `
-        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="gradMins" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
-              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0" />
-            </linearGradient>
-            <linearGradient id="gradPages" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#10b981" stop-opacity="0.32" />
-              <stop offset="100%" stop-color="#10b981" stop-opacity="0.0" />
-            </linearGradient>
-          </defs>
-          ${gridLines}
-          <path d="${areaPath}" fill="url(#${fillId})" />
-          <path d="${linePath}" fill="none" stroke="${strokeColor}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-          ${dots}
-          ${xLabels}
-        </svg>
-      `;
-    }
-
-    // --- Tallies & Filtering ---
-    function filterSessionsByTimeframe(tf) {
-      const now = new Date();
-      const todayStr = toLocalDateStr(now);
-      const weekStart = getStartOfWeek(now);
-      const year = now.getFullYear();
-      const month = now.getMonth();
-
-      return sessions.filter(s => {
-        if (tf === "all") return true;
-        if (tf === "day") return s.date === todayStr;
-        const [sy, sm, sd] = s.date.split("-").map(Number);
-        const sDate = new Date(sy, sm - 1, sd);
-        if (tf === "week") return sDate >= weekStart && sDate <= now;
-        if (tf === "month") return sy === year && (sm - 1) === month;
-        if (tf === "year") return sy === year;
-        return true;
-      });
-    }
-
-    function renderDashboard() {
-      const now = new Date();
-      document.getElementById("header-date").textContent = now.toLocaleDateString(undefined, {
-        weekday: "short", month: "short", day: "numeric"
-      });
-
-      document.getElementById("quick-daily-mins").value = settings.goalMinutes;
-      updateDailyTreeAndGoal();
-      renderBookshelf();
-
-      const filtered = filterSessionsByTimeframe(activeTimeframe);
-      const rangeNames = {
-        day: "Today",
-        week: "This Week (Mon–Sun)",
-        month: now.toLocaleDateString(undefined, { month: "long", year: "numeric" }),
-        year: String(now.getFullYear()),
-        all: "All-Time History"
-      };
-      document.getElementById("tally-range-label").textContent = rangeNames[activeTimeframe];
-
-      renderLineChart(activeTimeframe, filtered);
-
-      const totalMins = filtered.reduce((acc, s) => acc + (Number(s.duration) || 0), 0);
-      const totalPages = filtered.reduce((acc, s) => acc + (Number(s.pages) || 0), 0);
-      const count = filtered.length;
-      const activeDays = new Set(filtered.map(s => s.date)).size;
-      const pagesPerHr = totalMins > 0 ? ((totalPages / totalMins) * 60).toFixed(1) : "0.0";
-      const avgSession = count > 0 ? Math.round(totalMins / count) : 0;
-      const dailyAvg = activeDays > 0 ? Math.round(totalMins / activeDays) : 0;
-
-      const ratedSessions = filtered.filter(s => s.focus);
-      const avgFocus = ratedSessions.length > 0
-        ? (ratedSessions.reduce((a, s) => a + Number(s.focus), 0) / ratedSessions.length).toFixed(1) + "/3"
-        : "—";
-
-      document.getElementById("tally-time").textContent = formatDuration(totalMins);
-      document.getElementById("tally-sessions").textContent = `${count} session${count === 1 ? "" : "s"}`;
-      document.getElementById("tally-pages").textContent = totalPages.toLocaleString();
-      document.getElementById("tally-pace").textContent = `${pagesPerHr} pages/hr`;
-      document.getElementById("tally-avg").textContent = formatDuration(avgSession);
-      document.getElementById("tally-focus").textContent = `Avg focus: ${avgFocus}`;
-      document.getElementById("tally-daily-avg").textContent = formatDuration(dailyAvg);
-      document.getElementById("tally-active-days").textContent = `${activeDays} active day${activeDays === 1 ? "" : "s"}`;
-
-      const tod = { morning: 0, afternoon: 0, evening: 0, night: 0 };
-      filtered.forEach(s => {
-        tod[getTimeOfDayBucket(s.startTime)] += Number(s.duration) || 0;
-      });
-      document.getElementById("tod-morning").textContent = formatDuration(tod.morning);
-      document.getElementById("tod-afternoon").textContent = formatDuration(tod.afternoon);
-      document.getElementById("tod-evening").textContent = formatDuration(tod.evening);
-      document.getElementById("tod-night").textContent = formatDuration(tod.night);
-
-      document.getElementById("total-logged-count").textContent = `${sessions.length} total`;
+    // --- Recent Sessions ---
+    function renderSessions() {
       const listEl = document.getElementById("session-list");
-      const sorted = [...sessions].sort((a, b) => `${b.date} ${b.startTime}`.localeCompare(`${a.date} ${a.startTime}`));
+      document.getElementById("total-logged-count").textContent = `${state.sessions.length} total`;
 
-      if (sorted.length === 0) {
-        listEl.innerHTML = `<div class="empty-state">No sessions logged yet. Start the timer or tap <b>+ Manual</b> to log your first read.</div>`;
+      if (!state.sessions.length) {
+        listEl.innerHTML = `<div class="empty-state">No reading sessions logged yet. Use the timer above or tap "+ Manual".</div>`;
         return;
       }
 
+      const sorted = [...state.sessions].sort((a, b) => {
+        const da = `${a.date || ""}T${a.startTime || "00:00"}`;
+        const db = `${b.date || ""}T${b.startTime || "00:00"}`;
+        return db.localeCompare(da);
+      });
+
       listEl.innerHTML = sorted.slice(0, 25).map(s => {
-        const focusMap = { "3": "Deep Focus", "2": "Normal", "1": "Distracted" };
+        const chapBadge = s.chapter ? `<span class="badge blue">Ch. ${escapeHtml(s.chapter)}</span>` : "";
+        const ctxBadge = s.context ? `<span class="badge">${escapeHtml(s.context)}</span>` : "";
+        const pagesBadge = Number(s.pages) > 0 ? `<span class="badge green">+${s.pages}p</span>` : "";
+        const authorSub = s.bookAuthor ? ` (${escapeHtml(s.bookAuthor)})` : "";
         return `
           <div class="session-item">
             <div class="session-main">
-              <div class="session-title">${escapeHtml(s.book || "Reading Session")}</div>
-              <div class="session-sub">${s.date} at ${s.startTime} • ${escapeHtml(s.format || "Physical")}</div>
+              <div class="session-title">${escapeHtml(s.bookTitle || "General Reading")}${authorSub}</div>
+              <div class="session-sub">${s.date} • ${s.startTime || ""} • ${escapeHtml(s.format || "Physical")}</div>
               <div class="session-badges">
-                ${s.chapter ? `<span class="badge blue">${escapeHtml(s.chapter)}</span>` : ""}
-                ${s.pages > 0 ? `<span class="badge green">${s.pages} pages</span>` : ""}
-                ${s.context ? `<span class="badge">${escapeHtml(s.context)}</span>` : ""}
-                ${s.focus ? `<span class="badge">${focusMap[s.focus] || ""}</span>` : ""}
+                ${pagesBadge}
+                ${chapBadge}
+                ${ctxBadge}
               </div>
             </div>
             <div class="session-right">
-              <div class="session-dur">${formatDuration(s.duration)}</div>
+              <div class="session-dur">${fmtDuration(s.durationMins)}</div>
               <button class="del-btn" onclick="deleteSession('${s.id}')">Delete</button>
             </div>
           </div>
@@ -1933,153 +1762,299 @@
       }).join("");
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
     window.deleteSession = function(id) {
-      if (!confirm("Delete this reading session?")) return;
-      sessions = sessions.filter(s => s.id !== id);
-      saveAll();
-      renderDashboard();
+      state.sessions = state.sessions.filter(s => s.id !== id);
+      saveState();
+      renderAll();
     };
 
-    // --- Timeframe & Chart Metric Toggles ---
-    document.getElementById("timeframe-tabs").addEventListener("click", e => {
-      if (!e.target.classList.contains("tf-btn")) return;
-      document.querySelectorAll(".tf-btn").forEach(b => b.classList.remove("active"));
-      e.target.classList.add("active");
-      activeTimeframe = e.target.dataset.tf;
-      renderDashboard();
-    });
+    // --- Timer Logic ---
+    function updateTimerUI() {
+      const elapsedMs = getElapsedMs();
+      const elapsedSecs = Math.floor(elapsedMs / 1000);
+      const elapsedMinsFloat = elapsedMs / 60000;
+      const targetMins = Math.max(0, Number(state.settings.sessionGoalMins) || 0);
 
-    document.getElementById("chart-metric-toggle").addEventListener("click", e => {
-      if (!e.target.classList.contains("metric-btn")) return;
-      document.querySelectorAll(".metric-btn").forEach(b => b.classList.remove("active"));
-      e.target.classList.add("active");
-      chartMetric = e.target.dataset.metric;
-      renderDashboard();
-    });
+      const clockEl = document.getElementById("timer-clock");
+      const badgeEl = document.getElementById("timer-status-badge");
+      const startBtn = document.getElementById("btn-start-pause");
+      const finishBtn = document.getElementById("btn-finish");
+      const metaEl = document.getElementById("timer-started-label");
+      const goalStatusEl = document.getElementById("session-goal-status");
+      const progFillEl = document.getElementById("session-prog-fill");
 
-    // --- Context Chips ---
-    document.getElementById("context-chips").addEventListener("click", e => {
-      if (!e.target.classList.contains("choice-chip")) return;
-      document.querySelectorAll("#context-chips .choice-chip").forEach(c => c.classList.remove("selected"));
-      e.target.classList.add("selected");
-    });
+      clockEl.textContent = fmtClock(elapsedSecs);
+      clockEl.classList.remove("running", "goal-hit");
 
-    // --- Log Modal Controls ---
-    function populateBookDropdown() {
-      const selectEl = document.getElementById("inp-book-select");
-      const ordered = getOrderedBookOptions();
-      const mostRecent = getMostRecentBookTitle();
-
-      if (ordered.length === 0) {
-        selectEl.innerHTML = `<option value="">(Add a book in My Bookshelf first)</option>`;
-        return;
+      if (targetMins > 0) {
+        const pct = Math.min(100, (elapsedMinsFloat / targetMins) * 100);
+        progFillEl.style.width = `${pct}%`;
+        const remMins = Math.ceil(targetMins - elapsedMinsFloat);
+        if (elapsedMinsFloat >= targetMins) {
+          goalStatusEl.textContent = "Target reached!";
+          goalStatusEl.style.color = "var(--amber)";
+          if (state.timer.status === "running") clockEl.classList.add("goal-hit");
+        } else {
+          goalStatusEl.textContent = `${remMins}m left`;
+          goalStatusEl.style.color = "var(--accent)";
+          if (state.timer.status === "running") clockEl.classList.add("running");
+        }
+      } else {
+        progFillEl.style.width = "0%";
+        goalStatusEl.textContent = "Open timer";
+        goalStatusEl.style.color = "var(--text-muted)";
+        if (state.timer.status === "running") clockEl.classList.add("running");
       }
 
-      selectEl.innerHTML = ordered.map((title, idx) => {
-        const tag = idx === 0 && mostRecent === title ? " (Most Recent)" : "";
-        return `<option value="${escapeHtml(title)}">${escapeHtml(title)}${tag}</option>`;
-      }).join("");
-
-      if (mostRecent) {
-        selectEl.value = mostRecent;
+      if (state.timer.status === "running") {
+        badgeEl.textContent = "Reading";
+        startBtn.textContent = "Pause";
+        startBtn.className = "btn btn-pause";
+        finishBtn.disabled = false;
+        metaEl.textContent = `Started at ${state.timer.startedAt || nowTimeStr()}`;
+      } else if (state.timer.status === "paused") {
+        badgeEl.textContent = "Paused";
+        startBtn.textContent = "Resume";
+        startBtn.className = "btn btn-primary";
+        finishBtn.disabled = false;
+        metaEl.textContent = `Paused • Started at ${state.timer.startedAt || nowTimeStr()}`;
+      } else {
+        badgeEl.textContent = "Ready";
+        startBtn.textContent = "Start Reading";
+        startBtn.className = "btn btn-primary";
+        finishBtn.disabled = true;
+        metaEl.textContent = "Tap Start when you open your book";
       }
     }
 
-    function openLogModal({ fromTimer = false, date, startTime, duration } = {}) {
-      isTimerCompletion = fromTimer;
-      const now = new Date();
-      const useTime = startTime || toLocalTimeStr(now);
-      document.getElementById("log-modal-heading").textContent = fromTimer ? "Complete Reading Session" : "Log Manual Session";
-      document.getElementById("inp-date").value = date || toLocalDateStr(now);
-      document.getElementById("inp-start").value = useTime;
-      document.getElementById("inp-duration").value = duration || 15;
+    document.getElementById("btn-start-pause").addEventListener("click", () => {
+      if (state.timer.status === "idle") {
+        state.timer.status = "running";
+        state.timer.startedAt = nowTimeStr();
+        state.timer.accumulatedMs = 0;
+        state.timer.lastTickAt = Date.now();
+      } else if (state.timer.status === "running") {
+        state.timer.accumulatedMs = getElapsedMs();
+        state.timer.lastTickAt = null;
+        state.timer.status = "paused";
+      } else if (state.timer.status === "paused") {
+        state.timer.status = "running";
+        state.timer.lastTickAt = Date.now();
+      }
+      saveState();
+      updateTimerUI();
+    });
+
+    document.getElementById("btn-finish").addEventListener("click", () => {
+      const elapsedMs = getElapsedMs();
+      const mins = Math.max(1, Math.round(elapsedMs / 60000));
+      pendingTimerMinutes = mins;
+      pendingTimerStartTime = state.timer.startedAt || nowTimeStr();
+
+      state.timer.status = "paused";
+      state.timer.accumulatedMs = elapsedMs;
+      state.timer.lastTickAt = null;
+      saveState();
+      updateTimerUI();
+
+      openLogModal("timer", mins, pendingTimerStartTime);
+    });
+
+    setInterval(() => {
+      if (state.timer.status === "running") {
+        updateTimerUI();
+      }
+    }, 1000);
+
+    // --- Modals & Forms ---
+    function populateBookSelect(selectedId = "") {
+      const sel = document.getElementById("inp-book-select");
+      const ordered = getOrderedBooks();
+      const opts = ordered.map(b => {
+        const authorPart = b.author ? ` — ${b.author}` : "";
+        return `<option value="${b.id}">${escapeHtml(b.title)}${escapeHtml(authorPart)} (${b.pagesRead || 0}/${b.totalPages || "?"}p)</option>`;
+      });
+      opts.push(`<option value="__other__">Other / Unlisted Book</option>`);
+      sel.innerHTML = opts.join("");
+      if (selectedId) sel.value = selectedId;
+      else if (ordered.length) sel.value = ordered[0].id;
+    }
+
+    function openLogModal(mode, durationMins = 20, startTime = nowTimeStr()) {
+      modalMode = mode;
+      document.getElementById("log-modal-heading").textContent =
+        mode === "timer" ? "Finish & Log Session" : "Log Manual Session";
+      document.getElementById("inp-date").value = todayStr(0);
+      document.getElementById("inp-start").value = startTime;
+      document.getElementById("inp-duration").value = durationMins;
       document.getElementById("inp-pages").value = "";
       document.getElementById("inp-chapter").value = "";
-
-      populateBookDropdown();
-
-      const hour = parseInt(useTime.split(":")[0], 10);
-      const autoContext = hour >= 5 && hour < 12
-        ? "Morning Reading"
-        : (hour >= 12 && hour < 18 ? "Afternoon Reading" : "Night Reading");
-      document.querySelectorAll("#context-chips .choice-chip").forEach(c => {
-        c.classList.toggle("selected", c.dataset.val === autoContext);
-      });
-
-      document.getElementById("btn-discard-timer").style.display = fromTimer ? "inline-flex" : "none";
+      document.getElementById("btn-discard-timer").style.display = mode === "timer" ? "inline-flex" : "none";
+      populateBookSelect();
       document.getElementById("log-modal").classList.add("open");
     }
 
-    function closeLogModal() {
-      document.getElementById("log-modal").classList.remove("open");
+    function resetTimerToIdle() {
+      state.timer = { status: "idle", startedAt: null, accumulatedMs: 0, lastTickAt: null };
+      saveState();
+      updateTimerUI();
     }
 
-    document.getElementById("open-manual-btn").addEventListener("click", () => openLogModal({ fromTimer: false }));
-    document.getElementById("close-log-modal").addEventListener("click", closeLogModal);
+    document.getElementById("open-manual-btn").addEventListener("click", () => {
+      openLogModal("manual", state.settings.sessionGoalMins || 20, nowTimeStr());
+    });
 
-    document.getElementById("session-form").addEventListener("submit", e => {
+    document.getElementById("close-log-modal").addEventListener("click", () => {
+      document.getElementById("log-modal").classList.remove("open");
+    });
+
+    document.getElementById("btn-discard-timer").addEventListener("click", () => {
+      document.getElementById("log-modal").classList.remove("open");
+      resetTimerToIdle();
+    });
+
+    document.querySelectorAll("#context-chips .choice-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#context-chips .choice-chip").forEach(c => c.classList.remove("selected"));
+        chip.classList.add("selected");
+      });
+    });
+
+    document.getElementById("session-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const selectedContext = document.querySelector("#context-chips .choice-chip.selected")?.dataset.val || "Morning Reading";
-      const bookTitle = document.getElementById("inp-book-select").value.trim();
-      const chapterVal = document.getElementById("inp-chapter").value.trim();
-      const pagesRead = Math.max(0, parseInt(document.getElementById("inp-pages").value, 10) || 0);
+      const date = document.getElementById("inp-date").value || todayStr(0);
+      const startTime = document.getElementById("inp-start").value || nowTimeStr();
+      const durationMins = Math.max(1, parseInt(document.getElementById("inp-duration").value, 10) || 1);
+      const pages = Math.max(0, parseInt(document.getElementById("inp-pages").value, 10) || 0);
+      const bookId = document.getElementById("inp-book-select").value;
+      const chapter = document.getElementById("inp-chapter").value.trim();
+      const selectedChip = document.querySelector("#context-chips .choice-chip.selected");
+      const context = selectedChip ? selectedChip.dataset.val : "";
+      const format = document.getElementById("inp-format").value;
+      const focus = parseInt(document.getElementById("inp-focus").value, 10) || 2;
 
-      const entry = {
-        id: String(Date.now()) + Math.random().toString(36).slice(2, 6),
-        date: document.getElementById("inp-date").value,
-        startTime: document.getElementById("inp-start").value,
-        duration: Math.max(1, parseInt(document.getElementById("inp-duration").value, 10) || 1),
-        pages: pagesRead,
-        book: bookTitle,
-        chapter: chapterVal,
-        context: selectedContext,
-        format: document.getElementById("inp-format").value,
-        focus: document.getElementById("inp-focus").value
-      };
-
-      sessions.push(entry);
-
-      if (bookTitle) {
-        const matchedBook = books.find(b => b.title.toLowerCase() === bookTitle.toLowerCase());
-        if (matchedBook) {
-          const total = Math.max(1, Number(matchedBook.totalPages) || 1);
-          const nextPages = Math.min(total, (Number(matchedBook.pagesRead) || 0) + pagesRead);
-          matchedBook.pagesRead = nextPages;
-          if (pagesRead > 0 && matchedBook.status === "havent_read") {
-            matchedBook.status = "reading";
+      let bookTitle = "General Reading";
+      let bookAuthor = "";
+      if (bookId && bookId !== "__other__") {
+        const bk = state.books.find(b => b.id === bookId);
+        if (bk) {
+          bookTitle = bk.title;
+          bookAuthor = bk.author || "";
+          bk.lastReadAt = Date.now();
+          if (pages > 0) {
+            bk.pagesRead = Math.min(Number(bk.totalPages) || 99999, (Number(bk.pagesRead) || 0) + pages);
           }
+          if (bk.status === "havent_read") bk.status = "reading";
         }
       }
 
-      saveAll();
+      state.sessions.push({
+        id: "s_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        date,
+        startTime,
+        durationMins,
+        pages,
+        bookId,
+        bookTitle,
+        bookAuthor,
+        chapter,
+        context,
+        format,
+        focus
+      });
 
-      if (isTimerCompletion) {
-        timerState = {
-          running: false,
-          accumulatedMs: 0,
-          lastResumeTs: null,
-          initialStartTs: null,
-          sessionTargetMins: settings.sessionGoalMinutes
-        };
-        saveTimerState();
-        updateTimerUI();
+      if (modalMode === "timer") {
+        resetTimerToIdle();
+      } else {
+        saveState();
       }
 
-      closeLogModal();
-      renderDashboard();
+      document.getElementById("log-modal").classList.remove("open");
+      renderAll();
     });
 
-    // --- Settings & Export Modal ---
+    // Book Modal
+    document.getElementById("open-add-book-btn").addEventListener("click", () => {
+      document.getElementById("book-modal-heading").textContent = "Add Book to Bookshelf";
+      document.getElementById("book-edit-id").value = "";
+      document.getElementById("book-title").value = "";
+      document.getElementById("book-author").value = "";
+      document.getElementById("book-genre").value = "";
+      document.getElementById("book-status").value = "reading";
+      document.getElementById("book-total-chapters").value = "";
+      document.getElementById("book-total-pages").value = "";
+      document.getElementById("book-pages-read").value = "0";
+      document.getElementById("book-modal").classList.add("open");
+    });
+
+    window.openEditBookModal = function(bookId) {
+      const bk = state.books.find(b => b.id === bookId);
+      if (!bk) return;
+      document.getElementById("book-modal-heading").textContent = "Edit Book";
+      document.getElementById("book-edit-id").value = bk.id;
+      document.getElementById("book-title").value = bk.title || "";
+      document.getElementById("book-author").value = bk.author || "";
+      document.getElementById("book-genre").value = bk.genre || "";
+      document.getElementById("book-status").value = bk.status || "reading";
+      document.getElementById("book-total-chapters").value = bk.totalChapters || "";
+      document.getElementById("book-total-pages").value = bk.totalPages || 100;
+      document.getElementById("book-pages-read").value = bk.pagesRead || 0;
+      document.getElementById("book-modal").classList.add("open");
+    };
+
+    document.getElementById("close-book-modal").addEventListener("click", () => {
+      document.getElementById("book-modal").classList.remove("open");
+    });
+
+    document.getElementById("book-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("book-edit-id").value;
+      const title = document.getElementById("book-title").value.trim();
+      const author = document.getElementById("book-author").value.trim();
+      const genre = document.getElementById("book-genre").value.trim() || "General";
+      const status = document.getElementById("book-status").value;
+      const totalChapters = Math.max(0, parseInt(document.getElementById("book-total-chapters").value, 10) || 0);
+      const totalPages = Math.max(1, parseInt(document.getElementById("book-total-pages").value, 10) || 1);
+      const pagesRead = Math.max(0, Math.min(totalPages, parseInt(document.getElementById("book-pages-read").value, 10) || 0));
+
+      if (!title) return;
+
+      if (editId) {
+        const bk = state.books.find(b => b.id === editId);
+        if (bk) {
+          bk.title = title;
+          bk.author = author;
+          bk.genre = genre;
+          bk.status = status;
+          bk.totalChapters = totalChapters;
+          bk.totalPages = totalPages;
+          bk.pagesRead = pagesRead;
+          bk.lastReadAt = Date.now();
+        }
+      } else {
+        state.books.push({
+          id: "b_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          title,
+          author,
+          genre,
+          status,
+          totalChapters,
+          totalPages,
+          pagesRead,
+          lastReadAt: Date.now()
+        });
+      }
+
+      saveState();
+      document.getElementById("book-modal").classList.remove("open");
+      renderAll();
+    });
+
+    // Settings & Backup Modal
     document.getElementById("open-settings-btn").addEventListener("click", () => {
-      document.getElementById("set-goal-mins").value = settings.goalMinutes;
-      document.getElementById("set-goal-pages").value = settings.goalPages;
-      document.getElementById("set-session-mins").value = settings.sessionGoalMinutes;
+      document.getElementById("set-goal-mins").value = state.settings.dailyGoalMins;
+      document.getElementById("set-goal-pages").value = state.settings.dailyGoalPages;
+      document.getElementById("set-session-mins").value = state.settings.sessionGoalMins;
       document.getElementById("settings-modal").classList.add("open");
     });
 
@@ -2088,76 +2063,119 @@
     });
 
     document.getElementById("btn-save-settings").addEventListener("click", () => {
-      settings.goalMinutes = Math.max(1, parseInt(document.getElementById("set-goal-mins").value, 10) || 60);
-      settings.goalPages = Math.max(1, parseInt(document.getElementById("set-goal-pages").value, 10) || 10);
-      settings.sessionGoalMinutes = Math.max(0, parseInt(document.getElementById("set-session-mins").value, 10) || 20);
-      timerState.sessionTargetMins = settings.sessionGoalMinutes;
-      document.getElementById("session-target-mins").value = settings.sessionGoalMinutes;
-      saveAll();
-      saveTimerState();
-      updateTimerUI();
-      renderDashboard();
+      state.settings.dailyGoalMins = Math.max(1, parseInt(document.getElementById("set-goal-mins").value, 10) || 60);
+      state.settings.dailyGoalPages = Math.max(1, parseInt(document.getElementById("set-goal-pages").value, 10) || 10);
+      state.settings.sessionGoalMins = Math.max(0, parseInt(document.getElementById("set-session-mins").value, 10) || 20);
+      saveState();
       document.getElementById("settings-modal").classList.remove("open");
+      renderAll();
     });
 
-    function downloadFile(content, filename, type) {
-      const blob = new Blob([content], { type });
+    document.getElementById("quick-daily-mins").addEventListener("change", (e) => {
+      state.settings.dailyGoalMins = Math.max(1, parseInt(e.target.value, 10) || 60);
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("session-target-mins").addEventListener("change", (e) => {
+      state.settings.sessionGoalMins = Math.max(0, parseInt(e.target.value, 10) || 0);
+      saveState();
+      updateTimerUI();
+    });
+
+    // Timeframe & Chart Metric Toggles
+    document.querySelectorAll("#timeframe-tabs .tf-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#timeframe-tabs .tf-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTimeframe = btn.dataset.tf;
+        renderTallies();
+      });
+    });
+
+    document.querySelectorAll("#chart-metric-toggle .metric-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#chart-metric-toggle .metric-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeChartMetric = btn.dataset.metric;
+        renderTallies();
+      });
+    });
+
+    // Export / Import
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
       a.download = filename;
       a.click();
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 500);
     }
 
     document.getElementById("btn-export-json").addEventListener("click", () => {
-      downloadFile(
-        JSON.stringify({ settings, books, sessions }, null, 2),
-        `readlog-backup-${toLocalDateStr(new Date())}.json`,
-        "application/json"
-      );
+      downloadFile(`readlog-backup-${todayStr(0)}.json`, JSON.stringify(state, null, 2), "application/json");
     });
 
     document.getElementById("btn-export-csv").addEventListener("click", () => {
-      const headers = ["Date", "StartTime", "DurationMins", "Pages", "Book", "Chapter", "Context", "Format", "Focus"];
-      const rows = sessions.map(s => [
-        s.date, s.startTime, s.duration, s.pages,
-        `"${(s.book || "").replace(/"/g, '""')}"`,
-        `"${(s.chapter || "").replace(/"/g, '""')}"`,
-        `"${(s.context || "").replace(/"/g, '""')}"`,
-        `"${(s.format || "").replace(/"/g, '""')}"`,
-        s.focus || ""
-      ].join(","));
-      downloadFile([headers.join(","), ...rows].join("\n"), `readlog-${toLocalDateStr(new Date())}.csv`, "text/csv");
+      const headers = ["id", "date", "startTime", "durationMins", "pages", "bookTitle", "bookAuthor", "chapter", "context", "format", "focus"];
+      const rows = state.sessions.map(s => headers.map(h => `"${String(s[h] ?? "").replace(/"/g, '""')}"`).join(","));
+      downloadFile(`readlog-sessions-${todayStr(0)}.csv`, [headers.join(","), ...rows].join("\n"), "text/csv");
     });
 
-    document.getElementById("inp-import-json").addEventListener("change", e => {
+    document.getElementById("inp-import-json").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = ev => {
+      reader.onload = () => {
         try {
-          const parsed = JSON.parse(ev.target.result);
-          if (Array.isArray(parsed.sessions)) {
-            sessions = parsed.sessions;
-            if (Array.isArray(parsed.books)) books = parsed.books;
-            if (parsed.settings) settings = Object.assign(settings, parsed.settings);
-            saveAll();
-            renderDashboard();
-            alert(`Restored ${sessions.length} sessions and ${books.length} books.`);
-          } else {
-            alert("Invalid backup file format.");
+          const imported = JSON.parse(reader.result);
+          if (imported && Array.isArray(imported.sessions)) {
+            const def = defaultState();
+            state = {
+              settings: { ...def.settings, ...(imported.settings || {}) },
+              books: Array.isArray(imported.books) ? imported.books : [],
+              sessions: imported.sessions,
+              timer: def.timer
+            };
+            saveState();
+            renderAll();
+            document.getElementById("settings-modal").classList.remove("open");
           }
-        } catch {
-          alert("Could not parse JSON backup.");
-        }
+        } catch {}
       };
       reader.readAsText(file);
+      e.target.value = "";
     });
 
-    // Initial Render
-    updateTimerUI();
-    renderDashboard();
+    // --- Master Render ---
+    function renderAll() {
+      const now = new Date();
+      document.getElementById("header-date").textContent = now.toLocaleDateString(undefined, {
+        weekday: "short", month: "short", day: "numeric"
+      });
+
+      const goalMins = Math.max(1, Number(state.settings.dailyGoalMins) || 60);
+      document.getElementById("quick-daily-mins").value = goalMins;
+      document.getElementById("session-target-mins").value = state.settings.sessionGoalMins;
+
+      const { current, best, todayMins } = computeStreaks();
+      const pct = Math.min(100, Math.round((todayMins / goalMins) * 100));
+
+      document.getElementById("current-streak").textContent = `${current}d`;
+      document.getElementById("best-streak").textContent = `${best}d`;
+      document.getElementById("today-goal-pct").textContent = `${pct}%`;
+      document.getElementById("today-progress-bar").style.width = `${pct}%`;
+      document.getElementById("today-goal-text").textContent = `${todayMins}m / ${goalMins}m`;
+
+      renderTree(todayMins, goalMins);
+      updateTimerUI();
+      renderBookshelf();
+      renderTallies();
+      renderSessions();
+    }
+
+    renderAll();
   </script>
 </body>
 </html>
