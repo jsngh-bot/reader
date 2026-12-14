@@ -2418,13 +2418,13 @@
         <div class="form-group full" style="border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px;">
           <label>Appearance & Color Scheme</label>
           <select id="set-appearance-select" style="margin-top:4px;">
-            <option value="default">Default Slate (Classic Dark)</option>
-            <option value="sepia">1. Sepia / Warm Paper (Best for Reading Apps)</option>
-            <option value="botanical">2. Botanical / Sage (Great for Nature & Habit Trackers)</option>
-            <option value="solarized-light">3. Solarized Light (Low-Contrast Engineered Palette)</option>
-            <option value="solarized-dark">3. Solarized Dark (Low-Contrast Engineered Palette)</option>
-            <option value="nord">4. Nord / Arctic Slate (Cool & Minimalist)</option>
-            <option value="mocha">5. Warm Sand / Mocha (Cozy Low-Contrast)</option>
+            <option value="default">Default Slate</option>
+            <option value="sepia">1. Sepia / Warm Paper</option>
+            <option value="botanical">2. Botanical / Sage</option>
+            <option value="solarized-light">3. Solarized Light</option>
+            <option value="solarized-dark">3. Solarized Dark</option>
+            <option value="nord">4. Nord / Arctic Slate</option>
+            <option value="mocha">5. Warm Sand / Mocha</option>
           </select>
           <div class="appearance-grid" id="appearance-option-list"></div>
         </div>
@@ -4317,7 +4317,9 @@
       const def = ACHIEVEMENT_DEFS.find(d => d.id === currentSharedAchievementId);
       if (!def) return;
       const metrics = computeAchievementMetrics();
-      const text = `${def.icon} Leafmark Milestone Unlocked: ${def.title}\n"${def.desc}"\n• Best Streak: ${metrics.bestStreak}d | Books Finished: ${metrics.booksFinished} | Pages Read: ${metrics.totalPages.toLocaleString()}`;
+      const text = `${def.icon} Leafmark Milestone Unlocked: ${def.title}
+"${def.desc}"
+• Best Streak: ${metrics.bestStreak}d | Books Finished: ${metrics.booksFinished} | Pages Read: ${metrics.totalPages.toLocaleString()}`;
       const feedback = document.getElementById("share-feedback");
       try {
         if (navigator.share) {
@@ -4549,103 +4551,92 @@
       const plotH = H - padT - padB;
 
       const maxVal = Math.max(1, ...points.map(p => p.val));
-      const coords = points.map((p, idx) => {
-        const x = padL + (points.length === 1 ? plotW / 2 : (idx / (points.length - 1)) * plotW);
+      const coords = points.map((p, i) => {
+        const x = padL + (points.length === 1 ? plotW / 2 : (i / (points.length - 1)) * plotW);
         const y = padT + plotH - (p.val / maxVal) * plotH;
-        return { ...p, x, y };
+        return { x, y, label: p.label, val: p.val };
       });
 
       const linePath = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
       const areaPath = `${linePath} L${coords[coords.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)} L${coords[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
 
-      const labelIndices = new Set([0, Math.floor((coords.length - 1) / 2), coords.length - 1]);
-      const xLabels = coords.filter((_, i) => labelIndices.has(i)).map(c =>
-        `<text x="${c.x.toFixed(1)}" y="${H - 4}" fill="var(--text-muted)" font-size="10" text-anchor="middle">${c.label}</text>`
-      ).join("");
+      const labelStep = Math.max(1, Math.floor(coords.length / 5));
+      const xLabels = coords
+        .filter((_, idx) => idx === 0 || idx === coords.length - 1 || idx % labelStep === 0)
+        .map(c => `<text x="${c.x.toFixed(1)}" y="${H - 4}" text-anchor="middle" fill="#94a3b8" font-size="9.5">${c.label}</text>`)
+        .join("");
 
-      const dots = coords.length <= 15
-        ? coords.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3" fill="#38bdf8" />`).join("")
-        : `<circle cx="${coords[coords.length - 1].x.toFixed(1)}" cy="${coords[coords.length - 1].y.toFixed(1)}" r="3.5" fill="#10b981" />`;
+      const dots = coords.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="2.6" fill="#38bdf8"><title>${c.label}: ${c.val} ${metricLabel.toLowerCase()}</title></circle>`).join("");
 
       container.innerHTML = `
         <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
           <defs>
-            <linearGradient id="leafmarkAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.32" />
-              <stop offset="100%" stop-color="var(--green)" stop-opacity="0.02" />
+            <linearGradient id="readAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0.02" />
             </linearGradient>
           </defs>
           <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="rgba(148,163,184,0.14)" stroke-dasharray="3,3" />
           <line x1="${padL}" y1="${padT + plotH / 2}" x2="${W - padR}" y2="${padT + plotH / 2}" stroke="rgba(148,163,184,0.14)" stroke-dasharray="3,3" />
           <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="rgba(148,163,184,0.22)" />
-          <text x="${padL - 6}" y="${padT + 4}" fill="var(--text-muted)" font-size="10" text-anchor="end">${maxVal}</text>
-          <text x="${padL - 6}" y="${padT + plotH + 3}" fill="var(--text-muted)" font-size="10" text-anchor="end">0</text>
-          <path d="${areaPath}" fill="url(#leafmarkAreaGrad)" />
-          <path d="${linePath}" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="${padL - 5}" y="${padT + 4}" text-anchor="end" fill="#94a3b8" font-size="9">${maxVal}</text>
+          <text x="${padL - 5}" y="${padT + plotH + 3}" text-anchor="end" fill="#94a3b8" font-size="9">0</text>
+          <path d="${areaPath}" fill="url(#readAreaGrad)" />
+          <path d="${linePath}" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
           ${dots}
           ${xLabels}
         </svg>
       `;
     }
 
-    // --- Tallies ---
+    // --- Tallies & Timeframe Filtering ---
     function filterSessionsByTimeframe(tf) {
       const now = new Date();
       const today = todayStr(0);
 
       if (tf === "day") {
-        return { list: state.sessions.filter(s => s.date === today), label: "Today", spanDays: 1 };
+        return state.sessions.filter(s => s.date === today);
       }
       if (tf === "week") {
         const start = new Date(now);
         start.setDate(now.getDate() - 6);
         const startStr = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, "0")}-${String(start.getDate()).padStart(2, "0")}`;
-        return { list: state.sessions.filter(s => s.date >= startStr && s.date <= today), label: "Last 7 Days", spanDays: 7 };
+        return state.sessions.filter(s => s.date >= startStr && s.date <= today);
       }
       if (tf === "month") {
         const prefix = today.slice(0, 7);
-        const daysElapsed = now.getDate();
-        return { list: state.sessions.filter(s => (s.date || "").startsWith(prefix)), label: "This Month", spanDays: daysElapsed };
+        return state.sessions.filter(s => (s.date || "").startsWith(prefix));
       }
       if (tf === "year") {
         const prefix = today.slice(0, 4);
-        const startOfYear = new Date(now.getFullYear(), 0, 1);
-        const daysElapsed = Math.max(1, Math.floor((now - startOfYear) / 86400000) + 1);
-        return { list: state.sessions.filter(s => (s.date || "").startsWith(prefix)), label: "This Year", spanDays: daysElapsed };
+        return state.sessions.filter(s => (s.date || "").startsWith(prefix));
       }
-      const uniqueDays = new Set(state.sessions.map(s => s.date)).size || 1;
-      return { list: [...state.sessions], label: "All-Time", spanDays: uniqueDays };
+      return [...state.sessions];
     }
 
     function renderTallies() {
-      const { list, label, spanDays } = filterSessionsByTimeframe(activeTimeframe);
-      document.getElementById("tally-range-label").textContent = label;
+      const tf = activeTimeframe;
+      const list = filterSessionsByTimeframe(tf);
+      const labels = { day: "Today", week: "Last 7 Days", month: "This Month", year: "This Year", all: "All-Time" };
+      document.getElementById("tally-range-label").textContent = labels[tf];
 
-      renderLineChart(list, activeTimeframe);
+      let totalMins = list.reduce((sum, s) => sum + (Number(s.durationMins) || 0), 0);
+      if (tf === "day") {
+        totalMins += getLiveTodayMinutes();
+      }
 
-      const totalMins = list.reduce((sum, s) => sum + (Number(s.durationMins) || 0), 0);
       const totalPages = list.reduce((sum, s) => sum + (Number(s.pages) || 0), 0);
       const count = list.length;
       const avgMins = count ? Math.round(totalMins / count) : 0;
+
       const pace = totalMins > 0 ? ((totalPages / totalMins) * 60).toFixed(1) : "0.0";
 
-      const focusVals = list.map(s => Number(s.focus)).filter(n => n >= 1 && n <= 3);
-      const avgFocus = focusVals.length
-        ? (focusVals.reduce((a, b) => a + b, 0) / focusVals.length).toFixed(1) + " / 3"
-        : "—";
+      const focusVals = list.map(s => Number(s.focus)).filter(Boolean);
+      const avgFocus = focusVals.length ? (focusVals.reduce((a, b) => a + b, 0) / focusVals.length).toFixed(1) : "—";
 
-      const activeDays = new Set(list.map(s => s.date)).size;
-      const dailyAvg = Math.round(totalMins / Math.max(1, spanDays));
-
-      const tod = { morning: 0, afternoon: 0, evening: 0, night: 0 };
-      for (const s of list) {
-        const hr = parseInt((s.startTime || "12:00").split(":")[0], 10);
-        const m = Number(s.durationMins) || 0;
-        if (hr >= 5 && hr < 12) tod.morning += m;
-        else if (hr >= 12 && hr < 17) tod.afternoon += m;
-        else if (hr >= 17 && hr < 21) tod.evening += m;
-        else tod.night += m;
-      }
+      const uniqueDays = new Set(list.map(s => s.date)).size;
+      const denomDays = tf === "day" ? 1 : tf === "week" ? 7 : tf === "month" ? new Date().getDate() : Math.max(1, uniqueDays);
+      const dailyAvg = Math.round(totalMins / denomDays);
 
       document.getElementById("tally-time").textContent = fmtDuration(totalMins);
       document.getElementById("tally-sessions").textContent = `${count} ${count === 1 ? "session" : "sessions"}`;
@@ -4654,176 +4645,214 @@
       document.getElementById("tally-avg").textContent = fmtDuration(avgMins);
       document.getElementById("tally-focus").textContent = `Avg focus: ${avgFocus}`;
       document.getElementById("tally-daily-avg").textContent = fmtDuration(dailyAvg);
-      document.getElementById("tally-active-days").textContent = `${activeDays} active ${activeDays === 1 ? "day" : "days"}`;
+      document.getElementById("tally-active-days").textContent = `${uniqueDays} active ${uniqueDays === 1 ? "day" : "days"}`;
 
+      const tod = { morning: 0, afternoon: 0, evening: 0, night: 0 };
+      for (const s of list) {
+        const hr = parseInt((s.startTime || "12:00").split(":")[0], 10);
+        const dur = Number(s.durationMins) || 0;
+        if (hr >= 5 && hr < 12) tod.morning += dur;
+        else if (hr >= 12 && hr < 17) tod.afternoon += dur;
+        else if (hr >= 17 && hr < 21) tod.evening += dur;
+        else tod.night += dur;
+      }
       document.getElementById("tod-morning").textContent = fmtDuration(tod.morning);
       document.getElementById("tod-afternoon").textContent = fmtDuration(tod.afternoon);
       document.getElementById("tod-evening").textContent = fmtDuration(tod.evening);
       document.getElementById("tod-night").textContent = fmtDuration(tod.night);
+
+      renderLineChart(list, tf);
     }
 
-    // --- Touch-Friendly Drag & Drop Helper (Mobile + Desktop Support) ---
-    function attachTouchReorder(card, wrap, itemSelector, idAttr, onReorder) {
-      const handle = card.querySelector(".drag-handle") || card;
-      let draggingTouch = false;
-      let currentTargetId = null;
-
-      handle.addEventListener("touchstart", (e) => {
-        if (e.touches.length !== 1) return;
-        draggingTouch = true;
-        currentTargetId = null;
-        card.classList.add("dragging");
-      }, { passive: true });
-
-      handle.addEventListener("touchmove", (e) => {
-        if (!draggingTouch || e.touches.length !== 1) return;
-        e.preventDefault();
-        const touch = e.touches[0];
-        const elUnder = document.elementFromPoint(touch.clientX, touch.clientY);
-        const targetCard = elUnder ? elUnder.closest(itemSelector) : null;
-        wrap.querySelectorAll(itemSelector).forEach(x => x.classList.remove("drag-over"));
-        if (targetCard && targetCard !== card) {
-          targetCard.classList.add("drag-over");
-          currentTargetId = targetCard.getAttribute(idAttr);
-        } else {
-          currentTargetId = null;
-        }
-      }, { passive: false });
-
-      const finishTouch = () => {
-        if (!draggingTouch) return;
-        draggingTouch = false;
-        const fromId = card.getAttribute(idAttr);
-        wrap.querySelectorAll(itemSelector).forEach(x => x.classList.remove("dragging", "drag-over"));
-        if (fromId && currentTargetId && fromId !== currentTargetId) {
-          onReorder(fromId, currentTargetId);
-        }
-        currentTargetId = null;
-      };
-
-      handle.addEventListener("touchend", finishTouch);
-      handle.addEventListener("touchcancel", finishTouch);
+    // --- Bookshelf & Book Management ---
+    function getBookById(id) {
+      return state.books.find(b => b.id === id) || null;
     }
 
-    // --- Bookshelf ---
-    function renderShelfTabs(){
-      const tabs=[{id:"recent",name:"Recent"},{id:"all",name:"All Books"},{id:"finished",name:"Finished"},...state.customShelves];
-      const el=document.getElementById("bookshelf-tabs");
-      el.innerHTML=tabs.map(t=>`<button type="button" class="bookshelf-tab ${activeBookshelf===t.id?"active":""}" data-shelf-tab="${escapeHtml(t.id)}">${escapeHtml(t.name)}</button>`).join("");
-      el.querySelectorAll("[data-shelf-tab]").forEach(b=>b.addEventListener("click",()=>{activeBookshelf=b.dataset.shelfTab;renderBookshelf();}));
-    }
-    function renderBookshelf(){
-      renderShelfTabs(); const wrap=document.getElementById("bookshelf-list"); let ordered=getOrderedBooks();
-      if(activeBookshelf==="recent") ordered=ordered.filter(b=>Number(b.lastReadAt)>0).sort((a,b)=>{const ar=Number.isFinite(a.recentOrder),br=Number.isFinite(b.recentOrder);if(ar&&br)return a.recentOrder-b.recentOrder;if(ar!==br)return ar?1:-1;return (b.lastReadAt||0)-(a.lastReadAt||0);});
-      else if(activeBookshelf==="finished") ordered=ordered.filter(b=>b.status==="finished");
-      else if(activeBookshelf!=="all") ordered=ordered.filter(b=>b.customShelfId===activeBookshelf);
-      if(!ordered.length){wrap.innerHTML=`<div class="empty-state">${activeBookshelf==="recent"?"No books on your shelf yet. Tap \"+ Add Book\" to start your library.":activeBookshelf==="finished"?"No finished books yet. Mark a book as Finished or reach 100% of its pages.":"No books on this shelf yet. Add or assign books to this shelf."}</div>`;return;}
-      wrap.innerHTML=ordered.map(b=>{const total=Math.max(1,Number(b.totalPages)||1),read=Math.max(0,Math.min(total,Number(b.pagesRead)||0)),pct=Math.min(100,Math.round(read/total*100)),chapters=Number(b.totalChapters)>0?` • ${b.totalChapters} ch`:"",author=b.author?`<div class="book-author">${escapeHtml(b.author)}</div>`:"",vel=getBookVelocityLabel(b),velHtml=vel?`<div class="book-velocity">${escapeHtml(vel)}</div>`:"";return `<div class="book-card" draggable="true" data-book-id="${escapeHtml(b.id)}"><div class="book-top"><div><div class="book-name"><span class="drag-handle">⠿</span>${escapeHtml(b.title)}</div>${author}<div class="book-meta"><span class="status-pill status-${b.status||"reading"}">${statusLabel(b.status)}</span><span>${escapeHtml(b.genre||"General")}${chapters}</span></div>${velHtml}</div><div class="book-pct">${pct}%</div></div><div class="book-prog-wrap"><div class="book-prog-fill" style="width:${pct}%"></div></div><div class="book-footer"><span>${read} / ${total} pages</span><div class="book-actions"><button class="link-btn" onclick="quickAddPage('${b.id}')">+1p</button><button class="link-btn" onclick="openEditBookModal('${b.id}')">Edit</button><button class="link-btn danger" onclick="deleteBook('${b.id}')">Remove</button></div></div></div>`;}).join("");
-      wrap.querySelectorAll(".book-card").forEach(c=>{
-        c.addEventListener("dragstart",e=>{draggedBookId=c.dataset.bookId;c.classList.add("dragging");e.dataTransfer.effectAllowed="move";});
-        c.addEventListener("dragend",()=>{c.classList.remove("dragging");wrap.querySelectorAll(".book-card").forEach(x=>x.classList.remove("drag-over"));});
-        c.addEventListener("dragover",e=>{e.preventDefault();c.classList.add("drag-over");});
-        c.addEventListener("dragleave",()=>c.classList.remove("drag-over"));
-        c.addEventListener("drop",e=>{e.preventDefault();c.classList.remove("drag-over");if(!draggedBookId||draggedBookId===c.dataset.bookId)return;reorderBookIds(draggedBookId,c.dataset.bookId);});
-        attachTouchReorder(c, wrap, ".book-card", "data-book-id", (fromId, toId) => reorderBookIds(fromId, toId));
-      });
-    }
-    function reorderBookIds(fromId,toId){
-      const isRecent=activeBookshelf==="recent";
-      const list=isRecent
-        ? getOrderedBooks().filter(b=>Number(b.lastReadAt)>0).sort((a,b)=>{const ar=Number.isFinite(a.recentOrder),br=Number.isFinite(b.recentOrder);if(ar&&br)return a.recentOrder-b.recentOrder;if(ar!==br)return ar?1:-1;return (b.lastReadAt||0)-(a.lastReadAt||0);})
-        : getOrderedBooks();
-      const from=list.findIndex(b=>b.id===fromId),to=list.findIndex(b=>b.id===toId);
-      if(from<0||to<0)return;
-      const [moved]=list.splice(from,1);
-      list.splice(to,0,moved);
-      list.forEach((b,i)=>{if(isRecent)b.recentOrder=i;else b.sortOrder=i;});
-      saveState();renderBookshelf();
-    }
-    function populateBookSelect(selectedId = "") {
+    function renderBookshelfTabs(){const tabs=document.getElementById("bookshelf-tabs");if(!tabs)return;const base=[["recent","All / Recent"],["reading","Reading"],["finished","Finished"],["havent_read","Haven't Read"],["dnf","DNF"]],custom=state.customShelves.map(s=>[`shelf:${s.id}`,s.name]);tabs.innerHTML=[...base,...custom].map(([k,l])=>`<button type="button" class="bookshelf-tab ${activeBookshelf===k?"active":""}" data-shelf="${escapeHtml(k)}">${escapeHtml(l)}</button>`).join("");tabs.querySelectorAll(".bookshelf-tab").forEach(b=>b.onclick=()=>{activeBookshelf=b.dataset.shelf;renderBookshelf();});}
+    function renderBookshelf(){renderBookshelfTabs();const listEl=document.getElementById("bookshelf-list");if(!listEl)return;let books=getOrderedBooks();if(activeBookshelf.startsWith("shelf:"))books=books.filter(b=>b.customShelfId===activeBookshelf.slice(6));else if(activeBookshelf!=="recent")books=books.filter(b=>b.status===activeBookshelf);if(!books.length){listEl.innerHTML=`<div class="empty-state">${state.books.length?"No books in this shelf yet.":"Your bookshelf is empty. Tap "+ Add Book" to add your first book."}</div>`;return;}listEl.innerHTML=books.map(b=>{const total=Math.max(1,Number(b.totalPages)||1),read=Math.max(0,Math.min(total,Number(b.pagesRead)||0)),pct=Math.round((read/total)*100),chText=Number(b.totalChapters)>0?` • ${b.totalChapters} ch`:"",vel=getBookVelocityLabel(b),shelfName=b.customShelfId?state.customShelves.find(s=>s.id===b.customShelfId)?.name:"";return `<div class="book-card" draggable="true" data-book-id="${escapeHtml(b.id)}"><div class="book-top"><div><div class="book-name"><span class="drag-handle" title="Drag to reorder">⋮⋮</span>${escapeHtml(b.title)}</div>${b.author?`<div class="book-author">${escapeHtml(b.author)}</div>`:""}<div class="book-meta"><span class="status-pill status-${b.status}">${statusLabel(b.status)}</span>${b.genre?`<span>• ${escapeHtml(b.genre)}</span>`:""}${shelfName?`<span>• Shelf: ${escapeHtml(shelfName)}</span>`:""}${escapeHtml(chText)}</div></div><div class="book-pct">${pct}%</div></div>${vel?`<div class="book-velocity">${escapeHtml(vel)}</div>`:""}<div class="book-prog-wrap"><div class="book-prog-fill" style="width:${pct}%"></div></div><div class="book-footer"><span>${read} / ${total} pages</span><div class="book-actions"><button type="button" class="link-btn" onclick="quickBumpPage('${b.id}')">+1p</button><button type="button" class="link-btn" onclick="openBookModal('${b.id}')">Edit</button><button type="button" class="link-btn danger" onclick="deleteBook('${b.id}')">Delete</button></div></div></div>`;}).join("");bindBookDragReorder(listEl);}
+    function bindBookDragReorder(listEl){let touchDragEl=null,touchBookId=null;listEl.querySelectorAll(".book-card").forEach(card=>{card.addEventListener("dragstart",e=>{draggedBookId=card.dataset.bookId;card.classList.add("dragging");if(e.dataTransfer){e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",draggedBookId);}});card.addEventListener("dragend",()=>{draggedBookId=null;listEl.querySelectorAll(".book-card").forEach(c=>c.classList.remove("dragging","drag-over"));});card.addEventListener("dragover",e=>{e.preventDefault();if(draggedBookId&&draggedBookId!==card.dataset.bookId){listEl.querySelectorAll(".book-card").forEach(c=>c.classList.remove("drag-over"));card.classList.add("drag-over");}});card.addEventListener("drop",e=>{e.preventDefault();card.classList.remove("drag-over");const targetId=card.dataset.bookId;if(!draggedBookId||draggedBookId===targetId)return;reorderBooks(draggedBookId,targetId);});const handle=card.querySelector(".drag-handle");if(handle){handle.addEventListener("touchstart",()=>{touchDragEl=card;touchBookId=card.dataset.bookId;card.classList.add("dragging");},{passive:true});handle.addEventListener("touchmove",e=>{if(!touchDragEl)return;e.preventDefault();const t=e.touches[0],under=document.elementFromPoint(t.clientX,t.clientY)?.closest(".book-card");listEl.querySelectorAll(".book-card").forEach(c=>c.classList.remove("drag-over"));if(under&&under.dataset.bookId!==touchBookId)under.classList.add("drag-over");},{passive:false});const finishTouch=e=>{if(!touchDragEl)return;const t=e.changedTouches?.[0],under=t?document.elementFromPoint(t.clientX,t.clientY)?.closest(".book-card"):null;listEl.querySelectorAll(".book-card").forEach(c=>c.classList.remove("dragging","drag-over"));if(under&&under.dataset.bookId&&under.dataset.bookId!==touchBookId)reorderBooks(touchBookId,under.dataset.bookId);touchDragEl=null;touchBookId=null;};handle.addEventListener("touchend",finishTouch);handle.addEventListener("touchcancel",finishTouch);}});}
+    function reorderBooks(sourceId,targetId){const ordered=getOrderedBooks(),fromIdx=ordered.findIndex(b=>b.id===sourceId),toIdx=ordered.findIndex(b=>b.id===targetId);if(fromIdx<0||toIdx<0)return;const[moved]=ordered.splice(fromIdx,1);ordered.splice(toIdx,0,moved);ordered.forEach((b,idx)=>{b.sortOrder=idx;});saveState();renderBookshelf();}
+    function renderWishlist(){const el=document.getElementById("wishlist-list");if(!el)return;if(!state.wishlist.length){el.innerHTML=`<div class="empty-state">No books in your dream library yet. Tap "+ Add Book" above to save books you want to read later.</div>`;return;}el.innerHTML=state.wishlist.map(w=>`<div class="wishlist-card" draggable="true" data-wish-id="${escapeHtml(w.id)}"><div class="book-top"><div><div class="wishlist-title"><span class="drag-handle" title="Drag to reorder">⋮⋮</span>${escapeHtml(w.title)}</div><div class="wishlist-meta">${w.author?escapeHtml(w.author):""}${w.genre?` • ${escapeHtml(w.genre)}`:""}</div>${w.notes?`<div class="wishlist-meta">${escapeHtml(w.notes)}</div>`:""}</div><div class="book-actions"><button type="button" class="link-btn" onclick="moveWishlistToBookshelf('${escapeHtml(w.id)}')">Move to Shelf</button><button type="button" class="link-btn danger" onclick="deleteWishlistItem('${escapeHtml(w.id)}')">Remove</button></div></div></div>`).join("");bindWishlistDragReorder(el);}
+    function bindWishlistDragReorder(el){let touchEl=null,touchId=null;el.querySelectorAll(".wishlist-card").forEach(card=>{card.addEventListener("dragstart",e=>{draggedWishlistId=card.dataset.wishId;card.classList.add("dragging");if(e.dataTransfer){e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",draggedWishlistId);}});card.addEventListener("dragend",()=>{draggedWishlistId=null;el.querySelectorAll(".wishlist-card").forEach(c=>c.classList.remove("dragging","drag-over"));});card.addEventListener("dragover",e=>{e.preventDefault();if(draggedWishlistId&&draggedWishlistId!==card.dataset.wishId){el.querySelectorAll(".wishlist-card").forEach(c=>c.classList.remove("drag-over"));card.classList.add("drag-over");}});card.addEventListener("drop",e=>{e.preventDefault();card.classList.remove("drag-over");const tid=card.dataset.wishId;if(!draggedWishlistId||draggedWishlistId===tid)return;reorderWishlist(draggedWishlistId,tid);});const handle=card.querySelector(".drag-handle");if(handle){handle.addEventListener("touchstart",()=>{touchEl=card;touchId=card.dataset.wishId;card.classList.add("dragging");},{passive:true});handle.addEventListener("touchmove",e=>{if(!touchEl)return;e.preventDefault();const t=e.touches[0],under=document.elementFromPoint(t.clientX,t.clientY)?.closest(".wishlist-card");el.querySelectorAll(".wishlist-card").forEach(c=>c.classList.remove("drag-over"));if(under&&under.dataset.wishId!==touchId)under.classList.add("drag-over");},{passive:false});const endTouch=e=>{if(!touchEl)return;const t=e.changedTouches?.[0],under=t?document.elementFromPoint(t.clientX,t.clientY)?.closest(".wishlist-card"):null;el.querySelectorAll(".wishlist-card").forEach(c=>c.classList.remove("dragging","drag-over"));if(under&&under.dataset.wishId&&under.dataset.wishId!==touchId)reorderWishlist(touchId,under.dataset.wishId);touchEl=null;touchId=null;};handle.addEventListener("touchend",endTouch);handle.addEventListener("touchcancel",endTouch);}});}
+    function reorderWishlist(sourceId,targetId){const from=state.wishlist.findIndex(w=>w.id===sourceId),to=state.wishlist.findIndex(w=>w.id===targetId);if(from<0||to<0)return;const[m]=state.wishlist.splice(from,1);state.wishlist.splice(to,0,m);saveState();renderWishlist();}
+    window.deleteWishlistItem=id=>{state.wishlist=state.wishlist.filter(w=>w.id!==id);saveState();renderWishlist();};
+    window.moveWishlistToBookshelf=id=>{const item=state.wishlist.find(w=>w.id===id);if(!item)return;state.wishlist=state.wishlist.filter(w=>w.id!==id);const maxOrder=state.books.reduce((m,b,i)=>Math.max(m,Number.isFinite(b.sortOrder)?b.sortOrder:i),0);state.books.push({id:"bk_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),title:item.title,author:item.author||"",genre:item.genre||"",customShelfId:"",totalChapters:0,totalPages:300,pagesRead:0,status:"havent_read",lastReadAt:0,sortOrder:maxOrder+1});saveState();renderWishlist();renderBookshelf();populateBookDropdown();};
+    function populateCustomShelfSelect(selVal=""){const sel=document.getElementById("book-custom-shelf");if(!sel)return;sel.innerHTML=`<option value="">No custom shelf</option>`+state.customShelves.map(s=>`<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join("");sel.value=selVal||"";}
+    document.getElementById("add-custom-shelf-btn").addEventListener("click",()=>{document.getElementById("shelf-name-input").value="";document.getElementById("shelf-modal").classList.add("open");document.getElementById("shelf-name-input").focus();});
+    document.getElementById("close-shelf-modal").addEventListener("click",()=>document.getElementById("shelf-modal").classList.remove("open"));
+    document.getElementById("shelf-form").addEventListener("submit",e=>{e.preventDefault();const name=document.getElementById("shelf-name-input").value.trim();if(!name)return;const id="sh_"+Date.now()+"_"+Math.random().toString(36).slice(2,5);state.customShelves.push({id,name});activeBookshelf="shelf:"+id;saveState();document.getElementById("shelf-modal").classList.remove("open");renderBookshelf();});
+    document.getElementById("open-add-wishlist-btn").addEventListener("click",()=>{document.getElementById("wishlist-form").reset();document.getElementById("wishlist-modal").classList.add("open");document.getElementById("wishlist-title-input").focus();});
+    document.getElementById("close-wishlist-modal").addEventListener("click",()=>document.getElementById("wishlist-modal").classList.remove("open"));
+    document.getElementById("wishlist-form").addEventListener("submit",e=>{e.preventDefault();const title=document.getElementById("wishlist-title-input").value.trim();if(!title)return;state.wishlist.push({id:"wl_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),title,author:document.getElementById("wishlist-author-input").value.trim(),genre:document.getElementById("wishlist-genre-input").value.trim(),notes:document.getElementById("wishlist-notes-input").value.trim()});saveState();document.getElementById("wishlist-modal").classList.remove("open");renderWishlist();});
+
+    function populateBookDropdown(selectedId = "") {
       const sel = document.getElementById("inp-book-select");
-      const sorted = getOrderedBooks();
-      let html = sorted.map(b => {
-        const authorTxt = b.author ? ` — ${b.author}` : "";
-        return `<option value="${escapeHtml(b.id)}">${escapeHtml(b.title)}${escapeHtml(authorTxt)} (${b.pagesRead}/${b.totalPages}p)</option>`;
-      }).join("");
-      html += `<option value="__other__">+ Other / Unlisted Book</option>`;
-      sel.innerHTML = html;
-
+      const ordered = getOrderedBooks();
+      const opts = ordered.map(b => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.title)}${b.author ? ` — ${escapeHtml(b.author)}` : ""} (${b.pagesRead}/${b.totalPages}p)</option>`);
+      opts.push(`<option value="__other__">Other / Unlisted Reading</option>`);
+      sel.innerHTML = opts.join("");
       if (selectedId && [...sel.options].some(o => o.value === selectedId)) {
         sel.value = selectedId;
-      } else if (sorted.length) {
-        sel.value = sorted[0].id;
+      } else if (ordered.length) {
+        sel.value = ordered[0].id;
       } else {
         sel.value = "__other__";
       }
     }
 
-    function openAddBookModal(){document.getElementById("book-modal-heading").textContent="Add Book to Bookshelf";document.getElementById("book-edit-id").value="";document.getElementById("book-form").reset();document.getElementById("book-status").value="reading";document.getElementById("book-pages-read").value=0;populateCustomShelfOptions("");document.getElementById("book-modal").classList.add("open");}
-    function populateCustomShelfOptions(selectedId=""){const sel=document.getElementById("book-custom-shelf");if(!sel)return;sel.innerHTML=`<option value="">No custom shelf</option>`+state.customShelves.map(s=>`<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join("");sel.value=selectedId||"";}
-    window.openEditBookModal=function(bookId){const book=state.books.find(b=>b.id===bookId);if(!book)return;document.getElementById("book-modal-heading").textContent="Edit Book Details";document.getElementById("book-edit-id").value=book.id;document.getElementById("book-title").value=book.title;document.getElementById("book-author").value=book.author||"";document.getElementById("book-genre").value=book.genre||"";document.getElementById("book-status").value=book.status||"reading";document.getElementById("book-total-chapters").value=book.totalChapters||"";document.getElementById("book-total-pages").value=book.totalPages||"";document.getElementById("book-pages-read").value=book.pagesRead||0;populateCustomShelfOptions(book.customShelfId||"");document.getElementById("book-modal").classList.add("open");};
-    window.quickAddPage=function(bookId){const book=state.books.find(b=>b.id===bookId);if(!book)return;const total=Math.max(1,Number(book.totalPages)||1);book.pagesRead=Math.min(total,(Number(book.pagesRead)||0)+1);book.lastReadAt=Date.now();if(book.pagesRead>=total)book.status="finished";else if(book.status==="havent_read")book.status="reading";saveState();renderAll();};
-    window.deleteBook=function(bookId){const book=state.books.find(b=>b.id===bookId);if(!book)return;if(!confirm(`Remove "${book.title}" from your bookshelf?`))return;state.books=state.books.filter(b=>b.id!==bookId);saveState();renderAll();};
+    window.quickBumpPage = function(bookId) {
+      const b = getBookById(bookId);
+      if (!b) return;
+      const total = Math.max(1, Number(b.totalPages) || 1);
+      b.pagesRead = Math.min(total, (Number(b.pagesRead) || 0) + 1);
+      b.lastReadAt = Date.now();
+      if (b.pagesRead >= total) b.status = "finished";
+      else if (b.status === "havent_read") b.status = "reading";
+      saveState();
+      renderBookshelf();
+      populateBookDropdown(b.id);
+      renderAchievements();
+    };
 
-    function renderWishlist(){
-      const wrap=document.getElementById("wishlist-list");
-      const items=[...state.wishlist].sort((a,b)=>(Number.isFinite(a.sortOrder)?a.sortOrder:1e12)-(Number.isFinite(b.sortOrder)?b.sortOrder:1e12));
-      if(!items.length){wrap.innerHTML=`<div class="empty-state">No wishlist books yet. Tap "+ Add Book" to build your dream library.</div>`;return;}
-      wrap.innerHTML=items.map(w=>`<div class="wishlist-card" draggable="true" data-wish-id="${escapeHtml(w.id)}"><div class="book-top"><div><div class="wishlist-title"><span class="drag-handle">⠿</span>${escapeHtml(w.title)}</div><div class="wishlist-meta">${escapeHtml([w.author,w.genre,w.notes].filter(Boolean).join(" • ")||"Future read")}</div></div><div class="book-actions"><button type="button" class="link-btn" onclick="moveWishlistToShelf('${w.id}')">+ Shelf</button><button type="button" class="link-btn danger" onclick="deleteWishlist('${w.id}')">Remove</button></div></div></div>`).join("");
-      wrap.querySelectorAll(".wishlist-card").forEach(c=>{
-        c.addEventListener("dragstart",e=>{draggedWishlistId=c.dataset.wishId;c.classList.add("dragging");e.dataTransfer.effectAllowed="move";});
-        c.addEventListener("dragend",()=>{c.classList.remove("dragging");wrap.querySelectorAll(".wishlist-card").forEach(x=>x.classList.remove("drag-over"));});
-        c.addEventListener("dragover",e=>{e.preventDefault();c.classList.add("drag-over");});
-        c.addEventListener("dragleave",()=>c.classList.remove("drag-over"));
-        c.addEventListener("drop",e=>{e.preventDefault();c.classList.remove("drag-over");if(!draggedWishlistId||draggedWishlistId===c.dataset.wishId)return;const from=items.findIndex(w=>w.id===draggedWishlistId),to=items.findIndex(w=>w.id===c.dataset.wishId);if(from<0||to<0)return;const [m]=items.splice(from,1);items.splice(to,0,m);items.forEach((w,i)=>{w.sortOrder=i;});saveState();renderWishlist();});
-        attachTouchReorder(c, wrap, ".wishlist-card", "data-wish-id", (fromId, toId) => {
-          const from=items.findIndex(w=>w.id===fromId),to=items.findIndex(w=>w.id===toId);
-          if(from<0||to<0)return;
-          const [m]=items.splice(from,1);items.splice(to,0,m);items.forEach((w,i)=>{w.sortOrder=i;});saveState();renderWishlist();
+    window.openBookModal = function(bookId = null) {
+      const modal = document.getElementById("book-modal");
+      const heading = document.getElementById("book-modal-heading");
+      if (bookId) {
+        const b = getBookById(bookId);
+        if (!b) return;
+        heading.textContent = "Edit Book";
+        document.getElementById("book-edit-id").value = b.id;
+        document.getElementById("book-title").value = b.title;
+        document.getElementById("book-author").value = b.author || "";
+        document.getElementById("book-genre").value = b.genre || "";
+        populateCustomShelfSelect(b.customShelfId || "");
+        document.getElementById("book-status").value = b.status || "reading";
+        document.getElementById("book-total-chapters").value = b.totalChapters || "";
+        document.getElementById("book-total-pages").value = b.totalPages || 300;
+        document.getElementById("book-pages-read").value = b.pagesRead || 0;
+      } else {
+        heading.textContent = "Add Book to Bookshelf";
+        document.getElementById("book-edit-id").value = "";
+        document.getElementById("book-title").value = "";
+        document.getElementById("book-author").value = "";
+        document.getElementById("book-genre").value = "";
+        populateCustomShelfSelect(activeBookshelf.startsWith("shelf:") ? activeBookshelf.slice(6) : "");
+        document.getElementById("book-status").value = "reading";
+        document.getElementById("book-total-chapters").value = "";
+        document.getElementById("book-total-pages").value = "";
+        document.getElementById("book-pages-read").value = "0";
+      }
+      modal.classList.add("open");
+    };
+
+    window.deleteBook = function(bookId) {
+      state.books = state.books.filter(b => b.id !== bookId);
+      saveState();
+      renderBookshelf();
+      populateBookDropdown();
+      renderAchievements();
+    };
+
+    document.getElementById("open-add-book-btn").addEventListener("click", () => openBookModal(null));
+    document.getElementById("close-book-modal").addEventListener("click", () => document.getElementById("book-modal").classList.remove("open"));
+
+    document.getElementById("book-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("book-edit-id").value;
+      const title = document.getElementById("book-title").value.trim();
+      const author = document.getElementById("book-author").value.trim();
+      const genre = document.getElementById("book-genre").value.trim();
+      const customShelfId = document.getElementById("book-custom-shelf").value;
+      const status = document.getElementById("book-status").value;
+      const totalChapters = Math.max(0, parseInt(document.getElementById("book-total-chapters").value, 10) || 0);
+      const totalPages = Math.max(1, parseInt(document.getElementById("book-total-pages").value, 10) || 300);
+      let pagesRead = Math.max(0, parseInt(document.getElementById("book-pages-read").value, 10) || 0);
+      if (pagesRead > totalPages) pagesRead = totalPages;
+      if (status === "finished") pagesRead = totalPages;
+
+      if (!title) return;
+
+      if (editId) {
+        const existing = getBookById(editId);
+        if (existing) {
+          existing.title = title;
+          existing.author = author;
+          existing.genre = genre;
+          existing.customShelfId = customShelfId;
+          existing.status = status;
+          existing.totalChapters = totalChapters;
+          existing.totalPages = totalPages;
+          existing.pagesRead = pagesRead;
+          if (pagesRead > 0 || status === "reading" || status === "finished") {
+            existing.lastReadAt = existing.lastReadAt || Date.now();
+          }
+        }
+      } else {
+        const minOrder = state.books.reduce((m,b,i)=>Math.min(m,Number.isFinite(b.sortOrder)?b.sortOrder:i),0);
+        state.books.push({
+          id: "bk_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          title,
+          author,
+          genre,
+          customShelfId,
+          totalChapters,
+          totalPages,
+          pagesRead,
+          status,
+          lastReadAt: (pagesRead > 0 || status === "reading" || status === "finished") ? Date.now() : 0,
+          sortOrder: minOrder - 1
         });
-      });
-    }
-    window.moveWishlistToShelf=function(id){const i=state.wishlist.findIndex(w=>w.id===id);if(i<0)return;const w=state.wishlist[i];state.books.unshift({id:"b_"+Date.now(),title:w.title,author:w.author||"",genre:w.genre||"General",status:"havent_read",totalChapters:0,totalPages:100,pagesRead:0,lastReadAt:0,sortOrder:-1});state.wishlist.splice(i,1);saveState();renderAll();};
-    window.deleteWishlist=function(id){state.wishlist=state.wishlist.filter(w=>w.id!==id);saveState();renderWishlist();};
+      }
 
-    // --- Recent Sessions List + Search ---
+      saveState();
+      document.getElementById("book-modal").classList.remove("open");
+      renderBookshelf();
+      populateBookDropdown(editId || "");
+      renderAchievements();
+    });
+
+    // --- Sessions List & Search ---
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function renderSessions() {
       const listEl = document.getElementById("session-list");
-      const totalCount = state.sessions.length;
-      document.getElementById("total-logged-count").textContent = `${totalCount} total`;
-
       const q = sessionSearchQuery.trim().toLowerCase();
-      const sorted = [...state.sessions].sort((a, b) => (b.loggedAt || 0) - (a.loggedAt || 0));
+
       const filtered = q
-        ? sorted.filter(s => {
-            const hay = `${s.book || ""} ${s.chapter || ""} ${s.context || ""} ${s.format || ""} ${s.notes || ""} ${s.date || ""}`.toLowerCase();
+        ? state.sessions.filter(s => {
+            const hay = `${s.bookTitle || ""} ${s.chapter || ""} ${s.context || ""} ${s.format || ""} ${s.notes || ""} ${s.date || ""}`.toLowerCase();
             return hay.includes(q);
           })
-        : sorted;
+        : state.sessions;
+
+      document.getElementById("total-logged-count").textContent = q
+        ? `${filtered.length} of ${state.sessions.length}`
+        : `${state.sessions.length} total`;
 
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="empty-state">${q ? "No matching sessions found." : "No sessions logged yet. Start the timer or tap + Manual."}</div>`;
+        listEl.innerHTML = `<div class="empty-state">${q ? "No matching reading sessions found." : "No reading sessions logged yet. Start the live timer or tap "+ Manual"."}</div>`;
         return;
       }
 
-      const shown = q ? filtered : filtered.slice(0, 25);
-      listEl.innerHTML = shown.map(s => {
-        const focusText = s.focus === 3 ? "Deep Focus" : s.focus === 1 ? "Distracted" : "Normal";
-        const pagesText = Number(s.pages) > 0 ? ` • ${s.pages}p` : "";
-        const chText = s.chapter ? ` • ${escapeHtml(s.chapter)}` : "";
-        const untimedBadge = s.untimed ? `<span class="badge blue">Untimed</span>` : "";
+      const sorted = [...filtered].sort((a, b) => (b.date + (b.startTime || "")).localeCompare(a.date + (a.startTime || "")));
+      listEl.innerHTML = sorted.slice(0, 40).map(s => {
+        const pagesBadge = s.pages ? `<span class="badge green">${s.pages} pages</span>` : "";
+        const chBadge = s.chapter ? `<span class="badge blue">${escapeHtml(s.chapter)}</span>` : "";
+        const ctxBadge = s.context ? `<span class="badge">${escapeHtml(s.context)}</span>` : "";
         const noteHtml = s.notes ? `<div class="session-note">${escapeHtml(s.notes)}</div>` : "";
         return `
           <div class="session-item">
             <div class="session-main">
-              <div class="session-title">${escapeHtml(s.book || "Reading Session")}${chText}</div>
-              <div class="session-sub">${s.date} at ${s.startTime}${pagesText}</div>
-              <div class="session-badges">
-                ${untimedBadge}
-                <span class="badge green">${escapeHtml(s.context || "Session")}</span>
-                <span class="badge">${escapeHtml(s.format || "Physical")}</span>
-                <span class="badge">${focusText}</span>
-              </div>
+              <div class="session-title">${escapeHtml(s.bookTitle || "Reading Session")}</div>
+              <div class="session-sub">${s.date} • ${s.startTime || "--:--"} • ${s.format || "Physical"}</div>
+              <div class="session-badges">${chBadge}${pagesBadge}${ctxBadge}</div>
               ${noteHtml}
             </div>
             <div class="session-right">
@@ -4835,348 +4864,221 @@
       }).join("");
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-    }
-
     window.deleteSession = function(id) {
-      if (!confirm("Delete this logged session?")) return;
       state.sessions = state.sessions.filter(s => s.id !== id);
       saveState();
       renderAll();
     };
 
-    // --- Live Timer & Session Target ---
-    let timerInterval = null;
-    let restAlertAudioCtx = null;
+    document.getElementById("session-search-input").addEventListener("input", (e) => {
+      sessionSearchQuery = e.target.value || "";
+      renderSessions();
+    });
 
-    function playRestDoneAlarm() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        if (!restAlertAudioCtx) restAlertAudioCtx = new AudioCtx();
-        if (restAlertAudioCtx.state === "suspended") restAlertAudioCtx.resume();
-        const now = restAlertAudioCtx.currentTime;
-        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
-          const osc = restAlertAudioCtx.createOscillator();
-          const gain = restAlertAudioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
-          gain.gain.setValueAtTime(0.001, now + idx * 0.14);
-          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.14 + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.25);
-          osc.connect(gain);
-          gain.connect(restAlertAudioCtx.destination);
-          osc.start(now + idx * 0.14);
-          osc.stop(now + idx * 0.14 + 0.27);
-        });
-      } catch (err) {
-        console.warn("Audio alert unavailable for rest timer completion.", err);
+    // --- Live Timer & Session Target ---
+    function syncSessionTargetUI() {
+      const targetMins = Math.max(0, Number(state.settings.sessionGoalMins) || 0);
+      const elapsedMins = getElapsedMs() / 60000;
+      const statusEl = document.getElementById("session-goal-status");
+      const fillEl = document.getElementById("session-prog-fill");
+      const clockEl = document.getElementById("timer-clock");
+
+      clockEl.classList.remove("running", "goal-hit");
+      if (state.timer.status === "running") clockEl.classList.add("running");
+
+      if (targetMins <= 0) {
+        statusEl.textContent = "No target";
+        fillEl.style.width = "0%";
+        return;
       }
-      if (navigator.vibrate) navigator.vibrate([180, 90, 180, 90, 260]);
+
+      const pct = Math.min(100, (elapsedMins / targetMins) * 100);
+      fillEl.style.width = `${pct}%`;
+
+      if (elapsedMins >= targetMins) {
+        statusEl.textContent = "Target reached!";
+        statusEl.style.color = "var(--amber)";
+        if (state.timer.status !== "idle") clockEl.classList.add("goal-hit");
+      } else {
+        const rem = Math.ceil(targetMins - elapsedMins);
+        statusEl.textContent = `${rem}m left`;
+        statusEl.style.color = "var(--accent)";
+      }
     }
 
-    function updateRestTimerUI() {
+    function playRestAlarm() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = ctx.currentTime;
+        [0, 0.25, 0.5].forEach(off => {
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = "sine"; osc.frequency.value = 880;
+          g.gain.setValueAtTime(0.16, now + off);
+          g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.18);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now + off); osc.stop(now + off + 0.19);
+        });
+        setTimeout(() => ctx.close().catch(() => {}), 1000);
+      } catch {}
+    }
+
+    function syncRestTimerUI() {
       const disp = document.getElementById("rest-display");
-      const stopBtn = document.getElementById("btn-stop-rest");
-      const startBtn = document.getElementById("btn-start-rest");
       if (!disp) return;
       const until = Number(state.timer.restUntil) || 0;
-      if (!until) {
-        disp.textContent = "Rest timer not running";
-        disp.style.color = "var(--text-muted)";
-        if (stopBtn) stopBtn.disabled = true;
-        if (startBtn) startBtn.textContent = "Start Rest";
+      if (!until) { disp.textContent = "Rest timer not running"; return; }
+      const remSec = Math.ceil((until - Date.now()) / 1000);
+      if (remSec > 0) {
+        disp.textContent = `Resting: ${fmtClock(remSec)} remaining`;
         return;
       }
-      const remMs = until - Date.now();
-      if (remMs <= 0) {
-        disp.textContent = "Rest done! Ready to read.";
-        disp.style.color = "var(--green)";
-        if (stopBtn) stopBtn.disabled = false;
-        if (startBtn) startBtn.textContent = "Start Rest";
-        if (state.timer.restAlarmPlayedFor !== until) {
-          state.timer.restAlarmPlayedFor = until;
-          saveState();
-          playRestDoneAlarm();
-        }
-        return;
+      disp.textContent = "Rest complete!";
+      if (state.timer.restAlarmPlayedFor !== until) {
+        state.timer.restAlarmPlayedFor = until;
+        saveState();
+        playRestAlarm();
       }
-      const totalSec = Math.ceil(remMs / 1000);
-      const mins = Math.floor(totalSec / 60);
-      const secs = totalSec % 60;
-      disp.textContent = `Resting: ${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")} left`;
-      disp.style.color = "var(--amber)";
-      if (stopBtn) stopBtn.disabled = false;
-      if (startBtn) startBtn.textContent = "Restart Rest";
     }
 
-    function startRestTimer() {
-      const mins = Math.max(1, Number(document.getElementById("rest-time-mins")?.value) || Number(state.settings.restTimeMins) || 5);
-      state.settings.restTimeMins = mins;
-      state.timer.restUntil = Date.now() + mins * 60000;
-      state.timer.restAlarmPlayedFor = null;
-      saveState();
-      updateRestTimerUI();
-    }
+    function syncTimerUI() {
+      const elapsedSec = Math.floor(getElapsedMs() / 1000);
+      document.getElementById("timer-clock").textContent = fmtClock(elapsedSec);
 
-    function stopRestTimer() {
-      state.timer.restUntil = null;
-      state.timer.restAlarmPlayedFor = null;
-      saveState();
-      updateRestTimerUI();
-    }
-
-    function updateTimerUI() {
-      const ms = getElapsedMs();
-      const totalSecs = Math.floor(ms / 1000);
-      const clockEl = document.getElementById("timer-clock");
-      const btnStart = document.getElementById("btn-start-pause");
-      const btnFinish = document.getElementById("btn-finish");
+      const startBtn = document.getElementById("btn-start-pause");
+      const finishBtn = document.getElementById("btn-finish");
       const badge = document.getElementById("timer-status-badge");
       const meta = document.getElementById("timer-started-label");
 
-      const targetMins = Math.max(0, Number(state.settings.sessionGoalMins) || 0);
-      const targetSecs = targetMins * 60;
-      const goalStatusEl = document.getElementById("session-goal-status");
-      const progWrap = document.getElementById("session-prog-wrap");
-      const progFill = document.getElementById("session-prog-fill");
-
-      clockEl.textContent = fmtClock(totalSecs);
-      clockEl.classList.remove("running", "goal-hit");
-
-      if (targetSecs > 0) {
-        progWrap.style.display = "block";
-        const pct = Math.min(100, (totalSecs / targetSecs) * 100);
-        progFill.style.width = `${pct.toFixed(1)}%`;
-
-        if (totalSecs >= targetSecs) {
-          const extraMins = Math.floor((totalSecs - targetSecs) / 60);
-          goalStatusEl.textContent = extraMins > 0 ? `Target hit (+${extraMins}m)` : "Target reached!";
-          goalStatusEl.style.color = "var(--amber)";
-          progFill.style.background = "var(--amber)";
-        } else {
-          const remMins = Math.ceil((targetSecs - totalSecs) / 60);
-          goalStatusEl.textContent = `${remMins}m left`;
-          goalStatusEl.style.color = "var(--accent)";
-          progFill.style.background = "var(--accent)";
-        }
-      } else {
-        progWrap.style.display = "none";
-        goalStatusEl.textContent = "Open-ended";
-        goalStatusEl.style.color = "var(--text-muted)";
-      }
-
       if (state.timer.status === "running") {
-        if (targetSecs > 0 && totalSecs >= targetSecs) clockEl.classList.add("goal-hit");
-        else clockEl.classList.add("running");
-        btnStart.textContent = "Pause";
-        btnStart.className = "btn btn-pause";
-        btnFinish.disabled = false;
-        badge.textContent = "Reading now";
+        startBtn.textContent = "Pause";
+        startBtn.className = "btn btn-pause";
+        finishBtn.disabled = false;
+        badge.textContent = "Reading...";
         badge.style.color = "var(--green)";
         meta.textContent = `Started at ${state.timer.startedAt || nowTimeStr()}`;
       } else if (state.timer.status === "paused") {
-        btnStart.textContent = "Resume";
-        btnStart.className = "btn btn-primary";
-        btnFinish.disabled = false;
+        startBtn.textContent = "Resume";
+        startBtn.className = "btn btn-primary";
+        finishBtn.disabled = false;
         badge.textContent = "Paused";
         badge.style.color = "var(--amber)";
-        meta.textContent = `Paused • Started at ${state.timer.startedAt || nowTimeStr()}`;
+        meta.textContent = `Paused • Started at ${state.timer.startedAt || "--:--"}`;
       } else {
-        btnStart.textContent = "Start Reading";
-        btnStart.className = "btn btn-primary";
-        btnFinish.disabled = true;
+        startBtn.textContent = "Start Reading";
+        startBtn.className = "btn btn-primary";
+        finishBtn.disabled = true;
         badge.textContent = "Ready";
         badge.style.color = "var(--text-muted)";
         meta.textContent = "Tap Start when you open your book";
       }
 
-      updateRestTimerUI();
-      syncCompanionAndGoal();
-    }
-
-    function startTicker() {
-      if (timerInterval) clearInterval(timerInterval);
-      timerInterval = setInterval(() => {
-        if (state.timer.status === "running" || state.timer.restUntil) {
-          updateTimerUI();
-          if (state.timer.status === "running" && activeTab === "tracker" && activeTimeframe === "day") {
-            renderTallies();
-          }
-        }
-      }, 1000);
+      syncSessionTargetUI();
+      syncRestTimerUI();
     }
 
     document.getElementById("btn-start-pause").addEventListener("click", () => {
-      if (state.timer.status === "idle") {
-        state.timer.status = "running";
-        state.timer.startedAt = nowTimeStr();
-        state.timer.startedDate = todayStr(0);
-        state.timer.accumulatedMs = 0;
-        state.timer.lastTickAt = Date.now();
-      } else if (state.timer.status === "running") {
+      if (state.timer.status === "running") {
         state.timer.accumulatedMs = getElapsedMs();
         state.timer.status = "paused";
         state.timer.lastTickAt = null;
-      } else if (state.timer.status === "paused") {
+      } else {
+        if (state.timer.status === "idle") {
+          state.timer.startedAt = nowTimeStr();
+          state.timer.startedDate = todayStr(0);
+          state.timer.accumulatedMs = 0;
+        }
         state.timer.status = "running";
         state.timer.lastTickAt = Date.now();
       }
       saveState();
-      updateTimerUI();
+      renderAll();
+    });
+
+    document.getElementById("btn-start-rest").addEventListener("click", () => {
+      const mins = Math.max(1, Math.min(180, parseInt(document.getElementById("rest-time-mins").value, 10) || Number(state.settings.restTimeMins) || 5));
+      state.settings.restTimeMins = mins;
+      state.timer.restUntil = Date.now() + mins * 60000;
+      state.timer.restAlarmPlayedFor = null;
+      saveState();
+      syncRestTimerUI();
+    });
+
+    document.getElementById("btn-stop-rest").addEventListener("click", () => {
+      state.timer.restUntil = null;
+      state.timer.restAlarmPlayedFor = null;
+      saveState();
+      syncRestTimerUI();
     });
 
     document.getElementById("btn-finish").addEventListener("click", () => {
-      const elapsedMs = getElapsedMs();
       if (state.timer.status === "running") {
-        state.timer.accumulatedMs = elapsedMs;
-        state.timer.status = "paused";
+        state.timer.accumulatedMs = getElapsedMs();
         state.timer.lastTickAt = null;
+        state.timer.status = "paused";
         saveState();
-        updateTimerUI();
       }
-      pendingTimerMinutes = Math.max(1, Math.round(elapsedMs / 60000));
-      pendingTimerStartTime = state.timer.startedAt || nowTimeStr();
-      openLogModal("timer");
+      const mins = Math.max(1, Math.round(getElapsedMs() / 60000));
+      openLogModal("timer", mins, state.timer.startedAt || nowTimeStr(), state.timer.startedDate || todayStr(0));
     });
 
-    // --- Companion Kind & Species Controls ---
-    function syncCompanionControls() {
-      const companion = getActiveTodayCompanion();
-      document.querySelectorAll("#companion-kind-toggle .kind-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.kind === companion.kind);
-      });
-
-      const select = document.getElementById("companion-species-select");
-      const label = document.getElementById("species-picker-label");
-
-      if (companion.kind === "bird") {
-        label.textContent = "Bird";
-        select.innerHTML = BIRD_SPECIES.map(b => `<option value="${b.id}">${b.name}</option>`).join("");
-      } else if (companion.kind === "farm") {
-        label.textContent = "Farm";
-        select.innerHTML = FARM_SPECIES.map(f => `<option value="${f.id}">${f.name}</option>`).join("");
-      } else if (companion.kind === "aqua") {
-        label.textContent = "Marine";
-        select.innerHTML = AQUA_SPECIES.map(a => `<option value="${a.id}">${a.name}</option>`).join("");
-      } else if (companion.kind === "insect") {
-        label.textContent = "Insect";
-        select.innerHTML = INSECT_SPECIES.map(i => `<option value="${i.id}">${i.name}</option>`).join("");
-      } else {
-        label.textContent = "Tree";
-        select.innerHTML = TREE_SPECIES.map(t => `<option value="${t.id}">${t.name}</option>`).join("");
-      }
-      select.value = companion.species;
-    }
-
-    document.querySelectorAll("#companion-kind-toggle .kind-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const newKind = btn.dataset.kind;
-        const species = getDefaultSpeciesForKind(newKind);
-        setTodayCompanion(newKind, species);
-        saveState();
-        syncCompanionControls();
-        syncCompanionAndGoal();
-      });
+    document.getElementById("btn-add-untimed").addEventListener("click", () => {
+      openLogModal("untimed", 0, nowTimeStr(), todayStr(0));
     });
 
-    document.getElementById("companion-species-select").addEventListener("change", (e) => {
-      const companion = getActiveTodayCompanion();
-      setTodayCompanion(companion.kind, e.target.value);
-      saveState();
-      syncCompanionAndGoal();
+    document.getElementById("open-manual-btn").addEventListener("click", () => {
+      openLogModal("manual", Number(state.settings.sessionGoalMins) || 20, nowTimeStr(), todayStr(0));
     });
 
-    // --- Main Tabs Switching ---
-    document.querySelectorAll("#main-tabs .main-tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#main-tabs .main-tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeTab = btn.dataset.tab;
-        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-        document.getElementById(`tab-${activeTab}`).classList.add("active");
-        if (activeTab !== "tracker") syncCompanionAndGoal();
-      });
-    });
-
-    // --- Inline Daily Goal & Session Target Inputs ---
-    document.getElementById("quick-daily-mins").addEventListener("change", (e) => {
-      const val = Math.max(1, Math.min(720, Number(e.target.value) || 60));
-      e.target.value = val;
-      state.settings.dailyGoalMins = val;
-      saveState();
-      syncCompanionAndGoal();
-      renderBookshelf();
-      renderAchievements();
-    });
-
-    document.getElementById("session-target-mins").addEventListener("change", (e) => {
-      const val = Math.max(0, Math.min(600, Number(e.target.value) || 0));
-      e.target.value = val;
-      state.settings.sessionGoalMins = val;
-      saveState();
-      updateTimerUI();
-      renderAchievements();
-    });
-
-    // --- Log Modal (Timer / Manual / Untimed) ---
-    function openLogModal(mode) {
+    // --- Log Modal ---
+    function openLogModal(mode, durationMins, startTime, dateStr) {
       modalMode = mode;
-      const modal = document.getElementById("log-modal");
+      pendingTimerMinutes = durationMins;
+      pendingTimerStartTime = startTime;
+
       const heading = document.getElementById("log-modal-heading");
       const discardBtn = document.getElementById("btn-discard-timer");
       const durInput = document.getElementById("inp-duration");
-      const startInput = document.getElementById("inp-start");
+      const durLabel = durInput.previousElementSibling;
 
-      document.getElementById("inp-date").value = todayStr(0);
+      document.getElementById("inp-date").value = dateStr || todayStr(0);
+      document.getElementById("inp-start").value = startTime || nowTimeStr();
       document.getElementById("inp-pages").value = "";
       document.getElementById("inp-chapter").value = "";
       document.getElementById("inp-notes").value = "";
-
-      const lastSession = [...state.sessions].sort((a, b) => (b.loggedAt || 0) - (a.loggedAt || 0))[0];
-      populateBookSelect(lastSession?.bookId || "");
+      populateBookDropdown();
 
       if (mode === "timer") {
-        heading.textContent = "Complete & Log Session";
-        durInput.value = pendingTimerMinutes;
-        startInput.value = pendingTimerStartTime;
+        heading.textContent = "Finish & Log Session";
         discardBtn.style.display = "inline-flex";
+        durInput.min = "1";
+        durInput.value = String(Math.max(1, durationMins));
+        durLabel.textContent = "Duration (minutes)";
       } else if (mode === "untimed") {
-        heading.textContent = "Log Untimed Reading";
-        durInput.value = Math.max(1, Number(state.settings.sessionGoalMins) || 15);
-        startInput.value = nowTimeStr();
+        heading.textContent = "Add Untimed Reading";
         discardBtn.style.display = "none";
+        durInput.min = "0";
+        durInput.value = "0";
+        durLabel.textContent = "Duration (0 for untimed)";
       } else {
         heading.textContent = "Log Manual Session";
-        durInput.value = Math.max(1, Number(state.settings.sessionGoalMins) || 20);
-        startInput.value = nowTimeStr();
         discardBtn.style.display = "none";
+        durInput.min = "1";
+        durInput.value = String(durationMins || 20);
+        durLabel.textContent = "Duration (minutes)";
       }
 
-      modal.classList.add("open");
+      document.getElementById("log-modal").classList.add("open");
     }
 
-    document.getElementById("open-manual-btn").addEventListener("click", () => openLogModal("manual"));
-    document.getElementById("btn-add-untimed").addEventListener("click", () => openLogModal("untimed"));
     document.getElementById("close-log-modal").addEventListener("click", () => {
       document.getElementById("log-modal").classList.remove("open");
     });
 
     document.getElementById("btn-discard-timer").addEventListener("click", () => {
-      if (!confirm("Discard this timer session without logging?")) return;
-      state.timer = {
-        status: "idle",
-        startedAt: null,
-        startedDate: null,
-        accumulatedMs: 0,
-        lastTickAt: null,
-        restUntil: state.timer.restUntil || null,
-        restAlarmPlayedFor: state.timer.restAlarmPlayedFor || null
-      };
+      state.timer = { status: "idle", startedAt: null, startedDate: null, accumulatedMs: 0, lastTickAt: null, restUntil: state.timer.restUntil, restAlarmPlayedFor: state.timer.restAlarmPlayedFor };
       saveState();
       document.getElementById("log-modal").classList.remove("open");
-      updateTimerUI();
+      renderAll();
     });
 
     document.querySelectorAll("#context-chips .choice-chip").forEach(chip => {
@@ -5188,58 +5090,55 @@
 
     document.getElementById("session-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const selectedChip = document.querySelector("#context-chips .choice-chip.selected");
+      const date = document.getElementById("inp-date").value || todayStr(0);
+      const startTime = document.getElementById("inp-start").value || nowTimeStr();
+      const minAllowed = modalMode === "untimed" ? 0 : 1;
+      const durationMins = Math.max(minAllowed, parseInt(document.getElementById("inp-duration").value, 10) || 0);
+      const pages = Math.max(0, parseInt(document.getElementById("inp-pages").value, 10) || 0);
       const bookId = document.getElementById("inp-book-select").value;
-      const pagesReadNow = Math.max(0, Number(document.getElementById("inp-pages").value) || 0);
       const chapter = document.getElementById("inp-chapter").value.trim();
+      const format = document.getElementById("inp-format").value;
+      const focus = parseInt(document.getElementById("inp-focus").value, 10) || 2;
       const notes = document.getElementById("inp-notes").value.trim();
+      const selectedChip = document.querySelector("#context-chips .choice-chip.selected");
+      const context = selectedChip ? selectedChip.dataset.val : "Morning Reading";
 
       let bookTitle = "Reading Session";
       if (bookId && bookId !== "__other__") {
-        const bk = state.books.find(b => b.id === bookId);
+        const bk = getBookById(bookId);
         if (bk) {
           bookTitle = bk.title;
           bk.lastReadAt = Date.now();
-          if (pagesReadNow > 0) {
-            const total = Math.max(1, Number(bk.totalPages) || 1);
-            bk.pagesRead = Math.min(total, (Number(bk.pagesRead) || 0) + pagesReadNow);
-            if (bk.pagesRead >= total) bk.status = "finished";
-            else if (bk.status === "havent_read") bk.status = "reading";
+          if (pages > 0) {
+            bk.pagesRead = Math.min(bk.totalPages || 9999, (Number(bk.pagesRead) || 0) + pages);
+            if (bk.totalPages && bk.pagesRead >= bk.totalPages) {
+              bk.status = "finished";
+            } else if (bk.status === "havent_read") {
+              bk.status = "reading";
+            }
           } else if (bk.status === "havent_read") {
             bk.status = "reading";
           }
         }
       }
 
-      const session = {
-        id: "s_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        date: document.getElementById("inp-date").value || todayStr(0),
-        startTime: document.getElementById("inp-start").value || nowTimeStr(),
-        durationMins: Math.max(1, Number(document.getElementById("inp-duration").value) || 1),
-        pages: pagesReadNow,
-        bookId: bookId || "__other__",
-        book: bookTitle,
+      state.sessions.push({
+        id: "ses_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        date,
+        startTime,
+        durationMins,
+        pages,
+        bookId,
+        bookTitle,
         chapter,
-        notes,
-        untimed: modalMode === "untimed",
-        context: selectedChip ? selectedChip.dataset.val : "Morning Reading",
-        format: document.getElementById("inp-format").value,
-        focus: Number(document.getElementById("inp-focus").value) || 2,
-        loggedAt: Date.now()
-      };
-
-      state.sessions.push(session);
+        context,
+        format,
+        focus,
+        notes
+      });
 
       if (modalMode === "timer") {
-        state.timer = {
-          status: "idle",
-          startedAt: null,
-          startedDate: null,
-          accumulatedMs: 0,
-          lastTickAt: null,
-          restUntil: state.timer.restUntil || null,
-          restAlarmPlayedFor: state.timer.restAlarmPlayedFor || null
-        };
+        state.timer = { status: "idle", startedAt: null, startedDate: null, accumulatedMs: 0, lastTickAt: null, restUntil: state.timer.restUntil, restAlarmPlayedFor: state.timer.restAlarmPlayedFor };
       }
 
       saveState();
@@ -5247,109 +5146,202 @@
       renderAll();
     });
 
-    // --- Book Modal ---
-    document.getElementById("open-add-book-btn").addEventListener("click", openAddBookModal);
-    document.getElementById("close-book-modal").addEventListener("click", () => {
-      document.getElementById("book-modal").classList.remove("open");
+    // --- Companion Kind & Species Selector ---
+    function populateSpeciesSelectForKind(kind, selectedSpecies) {
+      const selectEl = document.getElementById("companion-species-select");
+      const labelEl = document.getElementById("species-picker-label");
+      if (kind === "bird") {
+        labelEl.textContent = "Bird";
+        selectEl.innerHTML = BIRD_SPECIES.map(b => `<option value="${b.id}">${b.name}</option>`).join("");
+      } else if (kind === "farm") {
+        labelEl.textContent = "Farm";
+        selectEl.innerHTML = FARM_SPECIES.map(f => `<option value="${f.id}">${f.name}</option>`).join("");
+      } else if (kind === "aqua") {
+        labelEl.textContent = "Marine";
+        selectEl.innerHTML = AQUA_SPECIES.map(a => `<option value="${a.id}">${a.name}</option>`).join("");
+      } else if (kind === "insect") {
+        labelEl.textContent = "Insect";
+        selectEl.innerHTML = INSECT_SPECIES.map(sp => `<option value="${sp.id}">${sp.name}</option>`).join("");
+      } else {
+        labelEl.textContent = "Tree";
+        selectEl.innerHTML = TREE_SPECIES.map(t => `<option value="${t.id}">${t.name}</option>`).join("");
+      }
+      selectEl.value = selectedSpecies;
+    }
+
+    function syncCompanionControls() {
+      const companion = getActiveTodayCompanion();
+      document.querySelectorAll("#companion-kind-toggle .kind-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.kind === companion.kind);
+      });
+      populateSpeciesSelectForKind(companion.kind, companion.species);
+    }
+
+    document.querySelectorAll("#companion-kind-toggle .kind-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const nextKind = btn.dataset.kind;
+        const nextSpecies = getDefaultSpeciesForKind(nextKind);
+        setTodayCompanion(nextKind, nextSpecies);
+        saveState();
+        syncCompanionControls();
+        renderAll();
+      });
     });
 
-    document.getElementById("book-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const editId = document.getElementById("book-edit-id").value;
-      const titleInput = document.getElementById("book-title");
-      const title = titleInput.value.trim();
-      if (!title) {
-        titleInput.focus();
-        return;
-      }
-      const author = document.getElementById("book-author").value.trim();
-      const genre = document.getElementById("book-genre").value.trim() || "General";
-      let status = document.getElementById("book-status").value;
-      const totalChapters = Math.max(0, Number(document.getElementById("book-total-chapters").value) || 0);
-      const totalPages = Math.max(1, Number(document.getElementById("book-total-pages").value) || 100);
-      let pagesRead = Math.max(0, Math.min(totalPages, Number(document.getElementById("book-pages-read").value) || 0));
-
-      if (status === "finished") pagesRead = totalPages;
-      else if (pagesRead >= totalPages && status === "reading") status = "finished";
-
-      const customShelfId = document.getElementById("book-custom-shelf").value || "";
-      if (editId) {
-        const existing = state.books.find(b => b.id === editId);
-        if (existing) {
-          existing.title = title;
-          existing.author = author;
-          existing.genre = genre;
-          existing.customShelfId = customShelfId;
-          existing.status = status;
-          existing.totalChapters = totalChapters;
-          existing.totalPages = totalPages;
-          existing.pagesRead = pagesRead;
-          existing.lastReadAt = Date.now();
-        }
-      } else {
-        state.books.unshift({
-          id: "b_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
-          title,
-          author,
-          genre,
-          customShelfId,
-          status,
-          totalChapters,
-          totalPages,
-          pagesRead,
-          lastReadAt: status === "reading" ? Date.now() : 0
-        });
-      }
-
+    document.getElementById("companion-species-select").addEventListener("change", (e) => {
+      const companion = getActiveTodayCompanion();
+      setTodayCompanion(companion.kind, e.target.value);
       saveState();
-      document.getElementById("book-modal").classList.remove("open");
       renderAll();
+    });
+
+    // --- Main Navigation Tabs (Tracker / Forest / Aviary / Pasture / Marine / Insects) ---
+    document.querySelectorAll("#main-tabs .main-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll("#main-tabs .main-tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        const targetPanel = document.getElementById(`tab-${activeTab}`);
+        if (targetPanel) targetPanel.classList.add("active");
+        renderAll();
+      });
+    });
+
+    // --- Quick Inline Goal Inputs ---
+    document.getElementById("quick-daily-mins").addEventListener("change", (e) => {
+      const val = Math.max(1, Math.min(720, parseInt(e.target.value, 10) || 60));
+      state.settings.dailyGoalMins = val;
+      e.target.value = String(val);
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("session-target-mins").addEventListener("change", (e) => {
+      const val = Math.max(0, Math.min(600, parseInt(e.target.value, 10) || 0));
+      state.settings.sessionGoalMins = val;
+      e.target.value = String(val);
+      saveState();
+      syncSessionTargetUI();
     });
 
     // --- Timeframe & Chart Metric Tabs ---
     document.querySelectorAll("#timeframe-tabs .tf-btn").forEach(btn => {
       btn.addEventListener("click", () => {
+        activeTimeframe = btn.dataset.tf;
         document.querySelectorAll("#timeframe-tabs .tf-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        activeTimeframe = btn.dataset.tf;
         renderTallies();
       });
     });
 
     document.querySelectorAll("#chart-metric-toggle .metric-btn").forEach(btn => {
       btn.addEventListener("click", () => {
+        activeChartMetric = btn.dataset.metric;
         document.querySelectorAll("#chart-metric-toggle .metric-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        activeChartMetric = btn.dataset.metric;
         renderTallies();
       });
     });
 
-    // --- Session Search ---
-    document.getElementById("session-search-input").addEventListener("input", (e) => {
-      sessionSearchQuery = e.target.value;
-      renderSessions();
-    });
+    // --- Appearance & Color Schemes ---
+    const APPEARANCE_THEMES = [
+      {
+        id: "default",
+        name: "Default Slate",
+        sub: "Deep navy slate & sky cyan",
+        swatches: ["#0b1120", "#1e293b", "#38bdf8", "#10b981"]
+      },
+      {
+        id: "sepia",
+        name: "1. Sepia / Warm Paper",
+        sub: "Warm parchment & terracotta",
+        swatches: ["#f4ecd8", "#fbf7ec", "#b45309", "#3b3228"]
+      },
+      {
+        id: "botanical",
+        name: "2. Botanical / Sage",
+        sub: "Mist sage & leaf green",
+        swatches: ["#eef3ee", "#f9fbf9", "#2e6f40", "#1e2d24"]
+      },
+      {
+        id: "solarized-light",
+        name: "3. Solarized Light",
+        sub: "Cream vellum, cyan & ochre",
+        swatches: ["#fdf6e3", "#eee8d5", "#2aa198", "#b58900"]
+      },
+      {
+        id: "solarized-dark",
+        name: "3. Solarized Dark",
+        sub: "Deep teal, gold & verdigris",
+        swatches: ["#002b36", "#073642", "#b58900", "#2aa198"]
+      },
+      {
+        id: "nord",
+        name: "4. Nord / Arctic Slate",
+        sub: "Polar slate & frost ice",
+        swatches: ["#2e3440", "#3b4252", "#88c0d0", "#a3be8c"]
+      },
+      {
+        id: "mocha",
+        name: "5. Warm Sand / Mocha",
+        sub: "Roasted espresso & warm copper",
+        swatches: ["#26211e", "#322c28", "#d98a5f", "#7eb089"]
+      }
+    ];
 
-    // --- Settings & Backup ---
+    function applyAppearance(themeId) {
+      const valid = APPEARANCE_THEMES.some(t => t.id === themeId) ? themeId : "default";
+      state.settings.appearance = valid;
+      document.documentElement.setAttribute("data-theme", valid);
+      const sel = document.getElementById("set-appearance-select");
+      if (sel) sel.value = valid;
+
+      const renderCards = (containerId) => {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        el.innerHTML = APPEARANCE_THEMES.map(t => `
+          <button type="button" class="appearance-option ${t.id === valid ? "active" : ""}" data-theme-id="${t.id}">
+            <div>
+              <div class="appearance-opt-name">${escapeHtml(t.name)}</div>
+              <div class="appearance-opt-sub">${escapeHtml(t.sub)}</div>
+            </div>
+            <div class="appearance-swatches">
+              ${t.swatches.map(hex => `<span class="appearance-swatch" style="background:${hex};"></span>`).join("")}
+            </div>
+          </button>
+        `).join("");
+        el.querySelectorAll(".appearance-option").forEach(btn => {
+          btn.addEventListener("click", () => {
+            applyAppearance(btn.dataset.themeId);
+            saveState();
+          });
+        });
+      };
+
+      renderCards("appearance-option-list");
+      renderCards("appearance-modal-list");
+    }
 
     document.getElementById("open-appearance-btn").addEventListener("click", () => {
-      renderAppearanceSelectors();
+      applyAppearance(state.settings.appearance || "default");
       document.getElementById("appearance-modal").classList.add("open");
     });
+
     document.getElementById("close-appearance-modal").addEventListener("click", () => {
       document.getElementById("appearance-modal").classList.remove("open");
     });
+
     document.getElementById("set-appearance-select").addEventListener("change", (e) => {
-      applyAppearanceTheme(e.target.value, true);
+      applyAppearance(e.target.value);
+      saveState();
     });
 
+    // --- Settings & Offline JSON/CSV Backup ---
     document.getElementById("open-settings-btn").addEventListener("click", () => {
-      document.getElementById("set-appearance-select").value = state.settings.appearance || "default";
-      renderAppearanceSelectors();
       document.getElementById("set-goal-mins").value = state.settings.dailyGoalMins;
       document.getElementById("set-goal-pages").value = state.settings.dailyGoalPages;
       document.getElementById("set-session-mins").value = state.settings.sessionGoalMins;
+      applyAppearance(state.settings.appearance || "default");
       document.getElementById("settings-modal").classList.add("open");
     });
 
@@ -5358,42 +5350,44 @@
     });
 
     document.getElementById("btn-save-settings").addEventListener("click", () => {
-      state.settings.appearance = document.getElementById("set-appearance-select").value || "default";
-      state.settings.dailyGoalMins = Math.max(1, Number(document.getElementById("set-goal-mins").value) || 60);
-      state.settings.dailyGoalPages = Math.max(1, Number(document.getElementById("set-goal-pages").value) || 10);
-      state.settings.sessionGoalMins = Math.max(1, Number(document.getElementById("set-session-mins").value) || 20);
+      state.settings.dailyGoalMins = Math.max(1, parseInt(document.getElementById("set-goal-mins").value, 10) || 60);
+      state.settings.dailyGoalPages = Math.max(1, parseInt(document.getElementById("set-goal-pages").value, 10) || 10);
+      state.settings.sessionGoalMins = Math.max(0, parseInt(document.getElementById("set-session-mins").value, 10) || 0);
+      const selTheme = document.getElementById("set-appearance-select").value;
+      applyAppearance(selTheme);
       saveState();
       document.getElementById("settings-modal").classList.remove("open");
       renderAll();
     });
 
-    function downloadFile(filename, content, mime) {
-      const blob = new Blob([content], { type: mime });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 500);
+    function recordBackupExported() {
+      if (!state.achievements.backupExported) {
+        state.achievements.backupExported = true;
+        saveState();
+        renderAchievements();
+      }
     }
 
     document.getElementById("btn-export-json").addEventListener("click", () => {
-      state.achievements.backupExported = true;
-      saveState();
-      downloadFile(`leafmark-backup-${todayStr(0)}.json`, JSON.stringify(state, null, 2), "application/json");
-      renderAchievements();
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `readlog-backup-${todayStr(0)}.json`;
+      a.click();
+      recordBackupExported();
     });
 
     document.getElementById("btn-export-csv").addEventListener("click", () => {
-      state.achievements.backupExported = true;
-      saveState();
-      const headers = ["id", "date", "startTime", "durationMins", "pages", "book", "chapter", "untimed", "context", "format", "focus", "notes"];
-      const rows = [headers.join(",")];
-      for (const s of state.sessions) {
-        rows.push(headers.map(h => `"${String(s[h] ?? "").replace(/"/g, '""')}"`).join(","));
-      }
-      downloadFile(`leafmark-sessions-${todayStr(0)}.csv`, rows.join("\n"), "text/csv");
-      renderAchievements();
+      const headers = ["id", "date", "startTime", "durationMins", "pages", "bookTitle", "chapter", "context", "format", "focus", "notes"];
+      const rows = state.sessions.map(s => headers.map(h => `"${String(s[h] ?? "").replace(/"/g, '""')}"`).join(","));
+      const csv = [headers.join(","), ...rows].join("
+");
+      const blob = new Blob([csv], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `readlog-sessions-${todayStr(0)}.csv`;
+      a.click();
+      recordBackupExported();
     });
 
     document.getElementById("inp-import-json").addEventListener("change", (e) => {
@@ -5402,160 +5396,43 @@
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const parsed = JSON.parse(reader.result);
-          if (!parsed || !Array.isArray(parsed.sessions)) throw new Error("Invalid backup file");
-          const def = defaultState();
-          const parsedAch = (parsed.achievements && typeof parsed.achievements === "object") ? parsed.achievements : {};
-          const parsedUi = (parsed.ui && typeof parsed.ui === "object") ? parsed.ui : {};
-          state = {
-            settings: { ...def.settings, ...(parsed.settings || {}) },
-            dayCompanions: (parsed.dayCompanions && typeof parsed.dayCompanions === "object") ? parsed.dayCompanions : {},
-            customShelves: Array.isArray(parsed.customShelves) ? parsed.customShelves : [],
-            wishlist: Array.isArray(parsed.wishlist) ? parsed.wishlist : [],
-            books: Array.isArray(parsed.books) ? parsed.books : [],
-            sessions: parsed.sessions,
-            achievements: {
-              unlocked: (parsedAch.unlocked && typeof parsedAch.unlocked === "object") ? parsedAch.unlocked : {},
-              backupExported: Boolean(parsedAch.backupExported),
-              celebratedDays: (parsedAch.celebratedDays && typeof parsedAch.celebratedDays === "object") ? parsedAch.celebratedDays : {}
-            },
-            ui: {
-              achievementsExpanded: Boolean(parsedUi.achievementsExpanded),
-              recentsExpanded: Boolean(parsedUi.recentsExpanded)
-            },
-            timer: def.timer
-          };
-          saveState();
-          renderAll();
-          alert(`Restored ${state.sessions.length} sessions and ${state.books.length} books!`);
-        } catch {
-          alert("Could not restore backup. Please choose a valid Leafmark JSON file.");
-        }
+          const imported = JSON.parse(reader.result);
+          if (imported && Array.isArray(imported.sessions)) {
+            const def = defaultState();
+            const impAch = imported.achievements || {};
+            const impUi = imported.ui || {};
+            state = {
+              settings: { ...def.settings, ...(imported.settings || {}) },
+              dayCompanions: (imported.dayCompanions && typeof imported.dayCompanions === "object") ? imported.dayCompanions : {},
+              customShelves: Array.isArray(imported.customShelves) ? imported.customShelves.filter(x => x && x.id && x.name) : [],
+              wishlist: Array.isArray(imported.wishlist) ? imported.wishlist : [],
+              books: Array.isArray(imported.books) ? imported.books : [],
+              sessions: imported.sessions,
+              achievements: {
+                unlocked: (impAch.unlocked && typeof impAch.unlocked === "object") ? impAch.unlocked : {},
+                backupExported: Boolean(impAch.backupExported),
+                celebratedDays: (impAch.celebratedDays && typeof impAch.celebratedDays === "object") ? impAch.celebratedDays : {}
+              },
+              ui: {
+                bookshelfExpanded: impUi.bookshelfExpanded !== undefined ? Boolean(impUi.bookshelfExpanded) : true,
+                wishlistExpanded: impUi.wishlistExpanded !== undefined ? Boolean(impUi.wishlistExpanded) : true,
+                talliesExpanded: impUi.talliesExpanded !== undefined ? Boolean(impUi.talliesExpanded) : true,
+                recentsExpanded: Boolean(impUi.recentsExpanded),
+                achievementsExpanded: Boolean(impUi.achievementsExpanded)
+              },
+              timer: { ...def.timer, ...(imported.timer || {}) }
+            };
+            saveState();
+            document.getElementById("settings-modal").classList.remove("open");
+            hasBootstrappedAchievements = false;
+            renderAll();
+          }
+        } catch {}
       };
       reader.readAsText(file);
     });
 
-
-    const APPEARANCE_THEMES = [
-      {
-        id: "default",
-        name: "Default Slate",
-        desc: "Classic deep slate & ocean accent",
-        bg: "#0b1120",
-        surface: "#111827",
-        text: "#f8fafc",
-        accent: "#38bdf8",
-        themeColor: "#0f172a"
-      },
-      {
-        id: "sepia",
-        name: "1. Sepia / Warm Paper",
-        desc: "Best for Reading Apps • Warm Parchment & Terracotta",
-        bg: "#f4ecd8",
-        surface: "#fbf7ec",
-        text: "#3b3228",
-        accent: "#b45309",
-        themeColor: "#f4ecd8"
-      },
-      {
-        id: "botanical",
-        name: "2. Botanical / Sage",
-        desc: "Great for Nature & Habit Trackers • Mist Sage & Leaf Green",
-        bg: "#eef3ee",
-        surface: "#f9fbf9",
-        text: "#1e2d24",
-        accent: "#2e6f40",
-        themeColor: "#eef3ee"
-      },
-      {
-        id: "solarized-light",
-        name: "3. Solarized Light",
-        desc: "Low-Contrast Engineered Palette • Warm Cream & Cyan",
-        bg: "#fdf6e3",
-        surface: "#eee8d5",
-        text: "#586e75",
-        accent: "#2aa198",
-        themeColor: "#fdf6e3"
-      },
-      {
-        id: "solarized-dark",
-        name: "3. Solarized Dark",
-        desc: "Low-Contrast Engineered Palette • Deep Teal & Ochre",
-        bg: "#002b36",
-        surface: "#073642",
-        text: "#93a1a1",
-        accent: "#b58900",
-        themeColor: "#002b36"
-      },
-      {
-        id: "nord",
-        name: "4. Nord / Arctic Slate",
-        desc: "Cool & Minimalist • Polar Night & Glacier Blue",
-        bg: "#2e3440",
-        surface: "#3b4252",
-        text: "#eceff4",
-        accent: "#88c0d0",
-        themeColor: "#2e3440"
-      },
-      {
-        id: "mocha",
-        name: "5. Warm Sand / Mocha",
-        desc: "Cozy Low-Contrast • Dark Roast & Caramel",
-        bg: "#26211e",
-        surface: "#322c28",
-        text: "#ede6df",
-        accent: "#d98a5f",
-        themeColor: "#26211e"
-      }
-    ];
-
-    function getThemeMeta(themeId) {
-      return APPEARANCE_THEMES.find(t => t.id === themeId) || APPEARANCE_THEMES[0];
-    }
-
-    function applyAppearanceTheme(themeId, persist = true) {
-      const meta = getThemeMeta(themeId);
-      document.documentElement.setAttribute("data-theme", meta.id);
-      const themeMetaTag = document.querySelector('meta[name="theme-color"]');
-      if (themeMetaTag) themeMetaTag.setAttribute("content", meta.themeColor);
-      state.settings.appearance = meta.id;
-      const sel = document.getElementById("set-appearance-select");
-      if (sel) sel.value = meta.id;
-      renderAppearanceSelectors();
-      if (persist) saveState();
-      renderTallies();
-    }
-
-    function renderAppearanceSelectors() {
-      const current = state.settings.appearance || "default";
-      const markup = APPEARANCE_THEMES.map(t => `
-        <button type="button" class="appearance-option ${current === t.id ? "active" : ""}" data-theme-id="${t.id}">
-          <div>
-            <div class="appearance-opt-name">${escapeHtml(t.name)}</div>
-            <div class="appearance-opt-sub">${escapeHtml(t.desc)}</div>
-          </div>
-          <div class="appearance-swatches" aria-hidden="true">
-            <span class="appearance-swatch" style="background:${t.bg};"></span>
-            <span class="appearance-swatch" style="background:${t.surface};"></span>
-            <span class="appearance-swatch" style="background:${t.text};"></span>
-            <span class="appearance-swatch" style="background:${t.accent};"></span>
-          </div>
-        </button>
-      `).join("");
-
-      ["appearance-option-list", "appearance-modal-list"].forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.innerHTML = markup;
-        el.querySelectorAll("[data-theme-id]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            applyAppearanceTheme(btn.dataset.themeId, true);
-          });
-        });
-      });
-    }
-
-    // --- Initial Render ---
+    // --- Render All ---
     function renderAll() {
       const now = new Date();
       document.getElementById("header-date").textContent = now.toLocaleDateString(undefined, {
@@ -5563,30 +5440,30 @@
       });
       document.getElementById("quick-daily-mins").value = state.settings.dailyGoalMins;
       document.getElementById("session-target-mins").value = state.settings.sessionGoalMins;
-      if (document.getElementById("rest-time-mins")) document.getElementById("rest-time-mins").value = state.settings.restTimeMins || 5;
-      applyAppearanceTheme(state.settings.appearance || "default", false);
+      const restInp = document.getElementById("rest-time-mins");
+      if (restInp && document.activeElement !== restInp) restInp.value = state.settings.restTimeMins || 5;
+
       syncCompanionControls();
       syncCollapsibleUI();
-      updateTimerUI();
+      syncCompanionAndGoal();
+      syncTimerUI();
       renderBookshelf();
       renderWishlist();
       renderTallies();
-      renderAchievements();
       renderSessions();
+      renderAchievements();
     }
 
-    document.getElementById("add-custom-shelf-btn").addEventListener("click",()=>{document.getElementById("shelf-form").reset();document.getElementById("shelf-modal").classList.add("open");document.getElementById("shelf-name-input").focus();});
-    document.getElementById("close-shelf-modal").addEventListener("click",()=>document.getElementById("shelf-modal").classList.remove("open"));
-    document.getElementById("shelf-form").addEventListener("submit",e=>{e.preventDefault();const inp=document.getElementById("shelf-name-input");const name=inp.value.trim();if(!name){inp.focus();return;}const id="sh_"+Date.now();state.customShelves.push({id,name});activeBookshelf=id;saveState();document.getElementById("shelf-modal").classList.remove("open");renderBookshelf();});
-    document.getElementById("open-add-wishlist-btn").addEventListener("click",()=>{document.getElementById("wishlist-form").reset();document.getElementById("wishlist-modal").classList.add("open");});
-    document.getElementById("close-wishlist-modal").addEventListener("click",()=>document.getElementById("wishlist-modal").classList.remove("open"));
-    document.getElementById("wishlist-form").addEventListener("submit",e=>{e.preventDefault();const title=document.getElementById("wishlist-title-input").value.trim();if(!title)return;state.wishlist.unshift({id:"w_"+Date.now(),title,author:document.getElementById("wishlist-author-input").value.trim(),genre:document.getElementById("wishlist-genre-input").value.trim(),notes:document.getElementById("wishlist-notes-input").value.trim(),sortOrder:-1});saveState();document.getElementById("wishlist-modal").classList.remove("open");renderWishlist();});
-    document.getElementById("btn-start-rest").addEventListener("click",startRestTimer);
-    document.getElementById("btn-stop-rest").addEventListener("click",stopRestTimer);
-    document.getElementById("rest-time-mins").addEventListener("change",e=>{state.settings.restTimeMins=Math.max(1,Number(e.target.value)||5);e.target.value=state.settings.restTimeMins;saveState();});
-
+    applyAppearance(state.settings.appearance || "default");
     renderAll();
-    startTicker();
+    setInterval(() => {
+      syncTimerUI();
+      if (state.timer.status === "running" || state.timer.restUntil) {
+        syncCompanionAndGoal();
+        if (activeTimeframe === "day") renderTallies();
+        renderAchievements();
+      }
+    }, 1000);
   </script>
 </body>
 </html>
