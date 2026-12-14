@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>ReadLog — Offline Reading Habit Tracker</title>
+  <title>Leafmark — Offline Reading Habit Tracker</title>
   <link id="manifest-link" rel="manifest" />
   <style>
     :root {
@@ -27,8 +27,250 @@
       --red-dim: rgba(239, 68, 68, 0.14);
       --cyan: #06b6d4;
       --cyan-dim: rgba(6, 182, 212, 0.16);
+      --btn-primary-text: #042f2e;
+      --btn-pause-text: #451a03;
+      --btn-stop-text: #082f49;
+      --btn-active-text: #ffffff;
+      --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --backdrop-bg: rgba(2, 6, 23, 0.82);
       --radius: 14px;
     }
+
+    :root[data-theme="default"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #273549;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dim: rgba(56, 189, 248, 0.14);
+      --green: #10b981;
+      --green-dim: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-dim: rgba(239, 68, 68, 0.14);
+      --cyan: #06b6d4;
+      --cyan-dim: rgba(6, 182, 212, 0.16);
+      --btn-primary-text: #042f2e;
+      --btn-pause-text: #451a03;
+      --btn-stop-text: #082f49;
+      --btn-active-text: #ffffff;
+      --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --backdrop-bg: rgba(2, 6, 23, 0.82);
+    }
+
+    /* 1. Sepia / Warm Paper */
+    :root[data-theme="sepia"] {
+      --bg: #f4ecd8;
+      --surface: #fbf7ec;
+      --surface-2: #ede4cd;
+      --border: #d8ccb0;
+      --text: #3b3228;
+      --text-muted: #6e5f4f;
+      --accent: #b45309;
+      --accent-dim: rgba(180, 83, 9, 0.14);
+      --green: #2e6f40;
+      --green-dim: rgba(46, 111, 64, 0.14);
+      --amber: #b45309;
+      --amber-dim: rgba(180, 83, 9, 0.14);
+      --red: #b91c1c;
+      --red-dim: rgba(185, 28, 28, 0.14);
+      --cyan: #0f766e;
+      --cyan-dim: rgba(15, 118, 110, 0.14);
+      --btn-primary-text: #fbf7ec;
+      --btn-pause-text: #fbf7ec;
+      --btn-stop-text: #fbf7ec;
+      --btn-active-text: #fbf7ec;
+      --card-shadow: 0 1px 3px rgba(59, 50, 40, 0.10);
+      --backdrop-bg: rgba(59, 50, 40, 0.45);
+    }
+
+    /* 2. Botanical / Sage */
+    :root[data-theme="botanical"] {
+      --bg: #eef3ee;
+      --surface: #f9fbf9;
+      --surface-2: #e2ebe2;
+      --border: #c5d5c5;
+      --text: #1e2d24;
+      --text-muted: #4c6254;
+      --accent: #2e6f40;
+      --accent-dim: rgba(46, 111, 64, 0.14);
+      --green: #2e6f40;
+      --green-dim: rgba(46, 111, 64, 0.14);
+      --amber: #b45309;
+      --amber-dim: rgba(180, 83, 9, 0.14);
+      --red: #b91c1c;
+      --red-dim: rgba(185, 28, 28, 0.14);
+      --cyan: #0f766e;
+      --cyan-dim: rgba(15, 118, 110, 0.14);
+      --btn-primary-text: #f9fbf9;
+      --btn-pause-text: #f9fbf9;
+      --btn-stop-text: #f9fbf9;
+      --btn-active-text: #f9fbf9;
+      --card-shadow: 0 1px 3px rgba(30, 45, 36, 0.10);
+      --backdrop-bg: rgba(30, 45, 36, 0.45);
+    }
+
+    /* 3a. Solarized Light */
+    :root[data-theme="solarized-light"] {
+      --bg: #fdf6e3;
+      --surface: #eee8d5;
+      --surface-2: #e4dec9;
+      --border: #cfc7ae;
+      --text: #586e75;
+      --text-muted: #657b83;
+      --accent: #2aa198;
+      --accent-dim: rgba(42, 161, 152, 0.16);
+      --green: #2aa198;
+      --green-dim: rgba(42, 161, 152, 0.16);
+      --amber: #b58900;
+      --amber-dim: rgba(181, 137, 0, 0.16);
+      --red: #dc322f;
+      --red-dim: rgba(220, 50, 47, 0.15);
+      --cyan: #2aa198;
+      --cyan-dim: rgba(42, 161, 152, 0.16);
+      --btn-primary-text: #fdf6e3;
+      --btn-pause-text: #fdf6e3;
+      --btn-stop-text: #fdf6e3;
+      --btn-active-text: #fdf6e3;
+      --card-shadow: 0 1px 3px rgba(88, 110, 117, 0.12);
+      --backdrop-bg: rgba(88, 110, 117, 0.45);
+    }
+
+    /* 3b. Solarized Dark */
+    :root[data-theme="solarized-dark"] {
+      --bg: #002b36;
+      --surface: #073642;
+      --surface-2: #0d4352;
+      --border: #175363;
+      --text: #93a1a1;
+      --text-muted: #6c848b;
+      --accent: #b58900;
+      --accent-dim: rgba(181, 137, 0, 0.18);
+      --green: #2aa198;
+      --green-dim: rgba(42, 161, 152, 0.18);
+      --amber: #b58900;
+      --amber-dim: rgba(181, 137, 0, 0.18);
+      --red: #dc322f;
+      --red-dim: rgba(220, 50, 47, 0.18);
+      --cyan: #2aa198;
+      --cyan-dim: rgba(42, 161, 152, 0.18);
+      --btn-primary-text: #002b36;
+      --btn-pause-text: #002b36;
+      --btn-stop-text: #002b36;
+      --btn-active-text: #002b36;
+      --card-shadow: 0 1px 3px rgba(0, 20, 27, 0.45);
+      --backdrop-bg: rgba(0, 20, 27, 0.78);
+    }
+
+    /* 4. Nord / Arctic Slate */
+    :root[data-theme="nord"] {
+      --bg: #2e3440;
+      --surface: #3b4252;
+      --surface-2: #434c5e;
+      --border: #4c566a;
+      --text: #eceff4;
+      --text-muted: #b8c2d1;
+      --accent: #88c0d0;
+      --accent-dim: rgba(136, 192, 208, 0.16);
+      --green: #a3be8c;
+      --green-dim: rgba(163, 190, 140, 0.16);
+      --amber: #ebcb8b;
+      --amber-dim: rgba(235, 203, 139, 0.16);
+      --red: #bf616a;
+      --red-dim: rgba(191, 97, 106, 0.16);
+      --cyan: #88c0d0;
+      --cyan-dim: rgba(136, 192, 208, 0.16);
+      --btn-primary-text: #2e3440;
+      --btn-pause-text: #2e3440;
+      --btn-stop-text: #2e3440;
+      --btn-active-text: #2e3440;
+      --card-shadow: 0 1px 3px rgba(24, 28, 36, 0.35);
+      --backdrop-bg: rgba(24, 28, 36, 0.78);
+    }
+
+    /* 5. Warm Sand / Mocha */
+    :root[data-theme="mocha"] {
+      --bg: #26211e;
+      --surface: #322c28;
+      --surface-2: #3e3631;
+      --border: #4d433d;
+      --text: #ede6df;
+      --text-muted: #b5a99e;
+      --accent: #d98a5f;
+      --accent-dim: rgba(217, 138, 95, 0.18);
+      --green: #7eb089;
+      --green-dim: rgba(126, 176, 137, 0.16);
+      --amber: #d98a5f;
+      --amber-dim: rgba(217, 138, 95, 0.18);
+      --red: #d46a6a;
+      --red-dim: rgba(212, 106, 106, 0.16);
+      --cyan: #7db4b8;
+      --cyan-dim: rgba(125, 180, 184, 0.16);
+      --btn-primary-text: #26211e;
+      --btn-pause-text: #26211e;
+      --btn-stop-text: #26211e;
+      --btn-active-text: #26211e;
+      --card-shadow: 0 1px 3px rgba(20, 16, 14, 0.4);
+      --backdrop-bg: rgba(20, 16, 14, 0.78);
+    }
+
+    .appearance-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .appearance-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .appearance-option.active {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    .appearance-opt-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .appearance-opt-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .appearance-swatches {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .appearance-swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(128, 128, 128, 0.45);
+    }
+
 
     * {
       box-sizing: border-box;
@@ -139,7 +381,7 @@
     .main-tab-btn.active {
       background: var(--surface-2);
       color: var(--text);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--card-shadow);
     }
 
     .tab-panel {
@@ -604,7 +846,7 @@
     .ach-filter-btn.active {
       background: var(--surface);
       color: var(--accent);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      box-shadow: var(--card-shadow);
     }
 
     .ach-list {
@@ -1003,17 +1245,17 @@
 
     .btn-primary {
       background: var(--green);
-      color: #042f2e;
+      color: var(--btn-primary-text);
     }
 
     .btn-pause {
       background: var(--amber);
-      color: #451a03;
+      color: var(--btn-pause-text);
     }
 
     .btn-stop {
       background: var(--accent);
-      color: #082f49;
+      color: var(--btn-stop-text);
     }
 
     .btn-secondary {
@@ -1190,7 +1432,7 @@
     .tf-btn.active {
       background: var(--surface);
       color: var(--accent);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--card-shadow);
     }
 
     .chart-card-box {
@@ -1482,7 +1724,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.82);
+      background: var(--backdrop-bg);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -1540,13 +1782,14 @@
 
   <header>
     <div class="brand">
-      <div class="brand-badge">R</div>
+      <div class="brand-badge">L</div>
       <div>
-        <h1>ReadLog</h1>
+        <h1>Leafmark</h1>
         <div class="subtitle" id="header-date">Offline Habit Tracker</div>
       </div>
     </div>
     <div class="header-actions">
+      <button class="icon-btn" id="open-appearance-btn" title="Change Appearance">Appearance</button>
       <button class="icon-btn" id="open-manual-btn">+ Manual</button>
       <button class="icon-btn" id="open-settings-btn">Goals & Backup</button>
     </div>
@@ -2104,6 +2347,18 @@
 
   <div class="modal-backdrop" id="wishlist-modal"><div class="modal"><div class="modal-title"><span>Add to My Dream Library</span><button class="icon-btn" id="close-wishlist-modal">✕</button></div><form id="wishlist-form" class="form-grid" novalidate><div class="form-group full"><label for="wishlist-title-input">Book Title</label><input id="wishlist-title-input" required placeholder="Book you want in your library"/></div><div class="form-group"><label for="wishlist-author-input">Author</label><input id="wishlist-author-input" placeholder="Author name"/></div><div class="form-group"><label for="wishlist-genre-input">Genre</label><input id="wishlist-genre-input" placeholder="Optional"/></div><div class="form-group full"><label for="wishlist-notes-input">Notes (optional)</label><input id="wishlist-notes-input" placeholder="Edition, reason, etc."/></div><div class="form-group full"><button type="submit" class="btn btn-primary" style="width:100%;">Save to Wishlist</button></div></form></div></div>
 
+  <!-- Appearance Modal -->
+  <div class="modal-backdrop" id="appearance-modal">
+    <div class="modal">
+      <div class="modal-title">
+        <span>Appearance & Color Schemes</span>
+        <button class="icon-btn" id="close-appearance-modal">✕</button>
+      </div>
+      <div class="subtitle" style="margin-bottom:8px;">Choose a color scheme for Leafmark. Changes apply immediately and are saved locally.</div>
+      <div class="appearance-grid" id="appearance-modal-list"></div>
+    </div>
+  </div>
+
   <!-- Share Milestone Modal -->
   <div class="modal-backdrop" id="share-modal">
     <div class="modal">
@@ -2112,7 +2367,7 @@
         <button class="icon-btn" id="close-share-modal" type="button">✕</button>
       </div>
       <div class="share-card-preview" id="share-card-preview">
-        <div class="share-card-brand"><span>ReadLog</span><span>•</span><span>Reading Milestone</span></div>
+        <div class="share-card-brand"><span>Leafmark</span><span>•</span><span>Reading Milestone</span></div>
         <div class="share-card-icon" id="share-card-icon">🏆</div>
         <div class="share-card-title" id="share-card-title">First Page Logged</div>
         <div class="share-card-sub" id="share-card-desc">Completed my first reading session.</div>
@@ -2160,8 +2415,21 @@
           <label for="set-session-mins">Default Single-Session Goal (minutes)</label>
           <input type="number" id="set-session-mins" min="1" max="600" />
         </div>
-        <div class="form-group full" style="margin-top: 4px;">
-          <button type="button" class="btn btn-primary" id="btn-save-settings">Save Goals</button>
+        <div class="form-group full" style="border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px;">
+          <label>Appearance & Color Scheme</label>
+          <select id="set-appearance-select" style="margin-top:4px;">
+            <option value="default">Default Slate (Classic Dark)</option>
+            <option value="sepia">1. Sepia / Warm Paper (Best for Reading Apps)</option>
+            <option value="botanical">2. Botanical / Sage (Great for Nature & Habit Trackers)</option>
+            <option value="solarized-light">3. Solarized Light (Low-Contrast Engineered Palette)</option>
+            <option value="solarized-dark">3. Solarized Dark (Low-Contrast Engineered Palette)</option>
+            <option value="nord">4. Nord / Arctic Slate (Cool & Minimalist)</option>
+            <option value="mocha">5. Warm Sand / Mocha (Cozy Low-Contrast)</option>
+          </select>
+          <div class="appearance-grid" id="appearance-option-list"></div>
+        </div>
+        <div class="form-group full" style="margin-top: 8px;">
+          <button type="button" class="btn btn-primary" id="btn-save-settings">Save Settings</button>
         </div>
         <div class="form-group full" style="border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px;">
           <label>Data Backup (Stored Locally in Browser)</label>
@@ -2182,14 +2450,14 @@
     // --- PWA Manifest & Service Worker (Offline Support) ---
     (function setupOfflinePWA() {
       const manifest = {
-        name: "ReadLog Habit Tracker",
-        short_name: "ReadLog",
+        name: "Leafmark Habit Tracker",
+        short_name: "Leafmark",
         start_url: "./",
         display: "standalone",
         background_color: "#0b1120",
         theme_color: "#0f172a",
         icons: [{
-          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230284c7'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='104' fill='white'%3ER%3C/text%3E%3C/svg%3E",
+          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230284c7'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='104' fill='white'%3EL%3C/text%3E%3C/svg%3E",
           sizes: "192x192",
           type: "image/manifest+json"
         }]
@@ -2199,7 +2467,7 @@
 
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         const swCode = `
-          const CACHE = 'readlog-v10';
+          const CACHE = 'leafmark-v10';
           self.addEventListener('install', e => {
             e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])));
             self.skipWaiting();
@@ -2224,8 +2492,8 @@
     })();
 
     // --- Storage & State ---
-    const STORAGE_KEY = "readlog_v10_data";
-    const LEGACY_KEYS = ["readlog_v9_data", "readlog_v8_data", "readlog_v7_data", "readlog_v6_data", "readlog_v5_data", "readlog_v4_data", "readlog_v3_data", "readlog_v2_data", "readlog_v1_data"];
+    const STORAGE_KEY = "leafmark_v10_data";
+    const LEGACY_KEYS = ["leafmark_v10_data", "readlog_v10_data", "readlog_v9_data", "readlog_v8_data", "readlog_v7_data", "readlog_v6_data", "readlog_v5_data", "readlog_v4_data", "readlog_v3_data", "readlog_v2_data", "readlog_v1_data"];
 
     const TREE_SPECIES = [
       { id: "oak", name: "Oak" },
@@ -2281,6 +2549,7 @@
     function defaultState() {
       return {
         settings: {
+          appearance: "default",
           dailyGoalMins: 60,
           dailyGoalPages: 10,
           sessionGoalMins: 20,
@@ -2403,7 +2672,7 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         return true;
       } catch (err) {
-        console.warn("ReadLog could not access browser storage; changes remain available for this session.", err);
+        console.warn("Leafmark could not access browser storage; changes remain available for this session.", err);
         return false;
       }
     }
@@ -2954,7 +3223,7 @@
       if (species === "shoebill_stork") {
         return perch + `
           <polygon points="50,86 30,104 44,106 56,92" fill="#64748b" />
-          <ellipse cx="63" cy="76" rx="18" ry="18" fill="#94a3b8" />
+          <ellipse cx="63" cy="76" rx="18" ry="18" fill="var(--text-muted)" />
           <circle cx="73" cy="54" r="12" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" />
           <circle cx="77" cy="52" r="2.3" fill="#facc15" />
           <circle cx="77" cy="52" r="1.1" fill="#0f172a" />
@@ -3062,13 +3331,13 @@
           : stage === 2
             ? `<path d="M81 56 Q84 46 88 45" stroke="#78350f" stroke-width="2.4" fill="none" stroke-linecap="round" />`
             : `<path d="M80 56 Q83 41 91 39 M83 56 Q87 43 94 42" stroke="#78350f" stroke-width="2.8" fill="none" stroke-linecap="round" />`;
-        const beard = stage === 3 ? `<path d="M90 73 L92 80 L88 78 Z" fill="#94a3b8" />` : "";
+        const beard = stage === 3 ? `<path d="M90 73 L92 80 L88 78 Z" fill="var(--text-muted)" />` : "";
         return grass + `
           <g transform="translate(65, 108) scale(${scale}) translate(-65, -108)">
             <path d="M35 74 L30 68 L35 71 Z" fill="#475569" />
             <rect x="38" y="66" width="42" height="24" rx="10" fill="${coat}" stroke="#64748b" stroke-width="1.3" />
             <path d="M75 72 L83 58 L91 63 L83 76 Z" fill="${coat}" stroke="#64748b" stroke-width="1.3" />
-            <ellipse cx="77" cy="61" rx="5.5" ry="2.6" transform="rotate(-25 77 61)" fill="#94a3b8" />
+            <ellipse cx="77" cy="61" rx="5.5" ry="2.6" transform="rotate(-25 77 61)" fill="var(--text-muted)" />
             ${horns}
             ${beard}
             <circle cx="86" cy="62" r="1.7" fill="#0f172a" />
@@ -3221,7 +3490,7 @@
           `;
         }
         return water + `
-          <ellipse cx="64" cy="72" rx="25" ry="13" fill="#94a3b8" />
+          <ellipse cx="64" cy="72" rx="25" ry="13" fill="var(--text-muted)" />
           <polygon points="39,72 25,63 29,72 25,81" fill="#64748b" />
           <path d="M62 82 L54 91 L68 85 Z" fill="#64748b" />
           <circle cx="81" cy="68" r="2.4" fill="#0f172a" />
@@ -3836,7 +4105,7 @@
       { id: "pages_1000", category: "Session & Routine Habits", icon: "📃", title: "Page Turner: 1,000 Pages", desc: "Read 1,000 total pages across your sessions.", target: 1000, unit: "pages", metric: m => m.totalPages },
       { id: "pages_5000", category: "Session & Routine Habits", icon: "📜", title: "Page Turner: 5,000 Pages", desc: "Read 5,000 total pages across your sessions.", target: 5000, unit: "pages", metric: m => m.totalPages },
       { id: "pages_10000", category: "Session & Routine Habits", icon: "🏅", title: "Page Turner: 10,000 Pages", desc: "Read 10,000 total pages across your sessions.", target: 10000, unit: "pages", metric: m => m.totalPages },
-      { id: "backup_pro", category: "Session & Routine Habits", icon: "💾", title: "Backup Pro", desc: "Export a JSON or CSV backup of your ReadLog data.", target: 1, unit: "backup", metric: m => (state.achievements.backupExported ? 1 : 0) }
+      { id: "backup_pro", category: "Session & Routine Habits", icon: "💾", title: "Backup Pro", desc: "Export a JSON or CSV backup of your Leafmark data.", target: 1, unit: "backup", metric: m => (state.achievements.backupExported ? 1 : 0) }
     ];
 
     function computeAchievementMetrics() {
@@ -4048,11 +4317,11 @@
       const def = ACHIEVEMENT_DEFS.find(d => d.id === currentSharedAchievementId);
       if (!def) return;
       const metrics = computeAchievementMetrics();
-      const text = `${def.icon} ReadLog Milestone Unlocked: ${def.title}\n"${def.desc}"\n• Best Streak: ${metrics.bestStreak}d | Books Finished: ${metrics.booksFinished} | Pages Read: ${metrics.totalPages.toLocaleString()}`;
+      const text = `${def.icon} Leafmark Milestone Unlocked: ${def.title}\n"${def.desc}"\n• Best Streak: ${metrics.bestStreak}d | Books Finished: ${metrics.booksFinished} | Pages Read: ${metrics.totalPages.toLocaleString()}`;
       const feedback = document.getElementById("share-feedback");
       try {
         if (navigator.share) {
-          await navigator.share({ title: `ReadLog — ${def.title}`, text });
+          await navigator.share({ title: `Leafmark — ${def.title}`, text });
           feedback.textContent = "Shared milestone!";
           return;
         }
@@ -4088,7 +4357,7 @@
       ctx.fillStyle = "#38bdf8";
       ctx.font = "bold 18px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("READLOG • READING MILESTONE", 360, 66);
+      ctx.fillText("LEAFMARK • READING MILESTONE", 360, 66);
 
       ctx.font = "54px sans-serif";
       ctx.fillText(def.icon, 360, 140);
@@ -4291,7 +4560,7 @@
 
       const labelIndices = new Set([0, Math.floor((coords.length - 1) / 2), coords.length - 1]);
       const xLabels = coords.filter((_, i) => labelIndices.has(i)).map(c =>
-        `<text x="${c.x.toFixed(1)}" y="${H - 4}" fill="#94a3b8" font-size="10" text-anchor="middle">${c.label}</text>`
+        `<text x="${c.x.toFixed(1)}" y="${H - 4}" fill="var(--text-muted)" font-size="10" text-anchor="middle">${c.label}</text>`
       ).join("");
 
       const dots = coords.length <= 15
@@ -4301,18 +4570,18 @@
       container.innerHTML = `
         <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
           <defs>
-            <linearGradient id="readlogAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
-              <stop offset="100%" stop-color="#10b981" stop-opacity="0.02" />
+            <linearGradient id="leafmarkAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="var(--green)" stop-opacity="0.02" />
             </linearGradient>
           </defs>
           <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="rgba(148,163,184,0.14)" stroke-dasharray="3,3" />
           <line x1="${padL}" y1="${padT + plotH / 2}" x2="${W - padR}" y2="${padT + plotH / 2}" stroke="rgba(148,163,184,0.14)" stroke-dasharray="3,3" />
           <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="rgba(148,163,184,0.22)" />
-          <text x="${padL - 6}" y="${padT + 4}" fill="#94a3b8" font-size="10" text-anchor="end">${maxVal}</text>
-          <text x="${padL - 6}" y="${padT + plotH + 3}" fill="#94a3b8" font-size="10" text-anchor="end">0</text>
-          <path d="${areaPath}" fill="url(#readlogAreaGrad)" />
-          <path d="${linePath}" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="${padL - 6}" y="${padT + 4}" fill="var(--text-muted)" font-size="10" text-anchor="end">${maxVal}</text>
+          <text x="${padL - 6}" y="${padT + plotH + 3}" fill="var(--text-muted)" font-size="10" text-anchor="end">0</text>
+          <path d="${areaPath}" fill="url(#leafmarkAreaGrad)" />
+          <path d="${linePath}" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
           ${dots}
           ${xLabels}
         </svg>
@@ -5063,7 +5332,21 @@
     });
 
     // --- Settings & Backup ---
+
+    document.getElementById("open-appearance-btn").addEventListener("click", () => {
+      renderAppearanceSelectors();
+      document.getElementById("appearance-modal").classList.add("open");
+    });
+    document.getElementById("close-appearance-modal").addEventListener("click", () => {
+      document.getElementById("appearance-modal").classList.remove("open");
+    });
+    document.getElementById("set-appearance-select").addEventListener("change", (e) => {
+      applyAppearanceTheme(e.target.value, true);
+    });
+
     document.getElementById("open-settings-btn").addEventListener("click", () => {
+      document.getElementById("set-appearance-select").value = state.settings.appearance || "default";
+      renderAppearanceSelectors();
       document.getElementById("set-goal-mins").value = state.settings.dailyGoalMins;
       document.getElementById("set-goal-pages").value = state.settings.dailyGoalPages;
       document.getElementById("set-session-mins").value = state.settings.sessionGoalMins;
@@ -5075,6 +5358,7 @@
     });
 
     document.getElementById("btn-save-settings").addEventListener("click", () => {
+      state.settings.appearance = document.getElementById("set-appearance-select").value || "default";
       state.settings.dailyGoalMins = Math.max(1, Number(document.getElementById("set-goal-mins").value) || 60);
       state.settings.dailyGoalPages = Math.max(1, Number(document.getElementById("set-goal-pages").value) || 10);
       state.settings.sessionGoalMins = Math.max(1, Number(document.getElementById("set-session-mins").value) || 20);
@@ -5096,7 +5380,7 @@
     document.getElementById("btn-export-json").addEventListener("click", () => {
       state.achievements.backupExported = true;
       saveState();
-      downloadFile(`readlog-backup-${todayStr(0)}.json`, JSON.stringify(state, null, 2), "application/json");
+      downloadFile(`leafmark-backup-${todayStr(0)}.json`, JSON.stringify(state, null, 2), "application/json");
       renderAchievements();
     });
 
@@ -5108,7 +5392,7 @@
       for (const s of state.sessions) {
         rows.push(headers.map(h => `"${String(s[h] ?? "").replace(/"/g, '""')}"`).join(","));
       }
-      downloadFile(`readlog-sessions-${todayStr(0)}.csv`, rows.join("\n"), "text/csv");
+      downloadFile(`leafmark-sessions-${todayStr(0)}.csv`, rows.join("\n"), "text/csv");
       renderAchievements();
     });
 
@@ -5145,11 +5429,131 @@
           renderAll();
           alert(`Restored ${state.sessions.length} sessions and ${state.books.length} books!`);
         } catch {
-          alert("Could not restore backup. Please choose a valid ReadLog JSON file.");
+          alert("Could not restore backup. Please choose a valid Leafmark JSON file.");
         }
       };
       reader.readAsText(file);
     });
+
+
+    const APPEARANCE_THEMES = [
+      {
+        id: "default",
+        name: "Default Slate",
+        desc: "Classic deep slate & ocean accent",
+        bg: "#0b1120",
+        surface: "#111827",
+        text: "#f8fafc",
+        accent: "#38bdf8",
+        themeColor: "#0f172a"
+      },
+      {
+        id: "sepia",
+        name: "1. Sepia / Warm Paper",
+        desc: "Best for Reading Apps • Warm Parchment & Terracotta",
+        bg: "#f4ecd8",
+        surface: "#fbf7ec",
+        text: "#3b3228",
+        accent: "#b45309",
+        themeColor: "#f4ecd8"
+      },
+      {
+        id: "botanical",
+        name: "2. Botanical / Sage",
+        desc: "Great for Nature & Habit Trackers • Mist Sage & Leaf Green",
+        bg: "#eef3ee",
+        surface: "#f9fbf9",
+        text: "#1e2d24",
+        accent: "#2e6f40",
+        themeColor: "#eef3ee"
+      },
+      {
+        id: "solarized-light",
+        name: "3. Solarized Light",
+        desc: "Low-Contrast Engineered Palette • Warm Cream & Cyan",
+        bg: "#fdf6e3",
+        surface: "#eee8d5",
+        text: "#586e75",
+        accent: "#2aa198",
+        themeColor: "#fdf6e3"
+      },
+      {
+        id: "solarized-dark",
+        name: "3. Solarized Dark",
+        desc: "Low-Contrast Engineered Palette • Deep Teal & Ochre",
+        bg: "#002b36",
+        surface: "#073642",
+        text: "#93a1a1",
+        accent: "#b58900",
+        themeColor: "#002b36"
+      },
+      {
+        id: "nord",
+        name: "4. Nord / Arctic Slate",
+        desc: "Cool & Minimalist • Polar Night & Glacier Blue",
+        bg: "#2e3440",
+        surface: "#3b4252",
+        text: "#eceff4",
+        accent: "#88c0d0",
+        themeColor: "#2e3440"
+      },
+      {
+        id: "mocha",
+        name: "5. Warm Sand / Mocha",
+        desc: "Cozy Low-Contrast • Dark Roast & Caramel",
+        bg: "#26211e",
+        surface: "#322c28",
+        text: "#ede6df",
+        accent: "#d98a5f",
+        themeColor: "#26211e"
+      }
+    ];
+
+    function getThemeMeta(themeId) {
+      return APPEARANCE_THEMES.find(t => t.id === themeId) || APPEARANCE_THEMES[0];
+    }
+
+    function applyAppearanceTheme(themeId, persist = true) {
+      const meta = getThemeMeta(themeId);
+      document.documentElement.setAttribute("data-theme", meta.id);
+      const themeMetaTag = document.querySelector('meta[name="theme-color"]');
+      if (themeMetaTag) themeMetaTag.setAttribute("content", meta.themeColor);
+      state.settings.appearance = meta.id;
+      const sel = document.getElementById("set-appearance-select");
+      if (sel) sel.value = meta.id;
+      renderAppearanceSelectors();
+      if (persist) saveState();
+      renderTallies();
+    }
+
+    function renderAppearanceSelectors() {
+      const current = state.settings.appearance || "default";
+      const markup = APPEARANCE_THEMES.map(t => `
+        <button type="button" class="appearance-option ${current === t.id ? "active" : ""}" data-theme-id="${t.id}">
+          <div>
+            <div class="appearance-opt-name">${escapeHtml(t.name)}</div>
+            <div class="appearance-opt-sub">${escapeHtml(t.desc)}</div>
+          </div>
+          <div class="appearance-swatches" aria-hidden="true">
+            <span class="appearance-swatch" style="background:${t.bg};"></span>
+            <span class="appearance-swatch" style="background:${t.surface};"></span>
+            <span class="appearance-swatch" style="background:${t.text};"></span>
+            <span class="appearance-swatch" style="background:${t.accent};"></span>
+          </div>
+        </button>
+      `).join("");
+
+      ["appearance-option-list", "appearance-modal-list"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = markup;
+        el.querySelectorAll("[data-theme-id]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            applyAppearanceTheme(btn.dataset.themeId, true);
+          });
+        });
+      });
+    }
 
     // --- Initial Render ---
     function renderAll() {
@@ -5160,6 +5564,7 @@
       document.getElementById("quick-daily-mins").value = state.settings.dailyGoalMins;
       document.getElementById("session-target-mins").value = state.settings.sessionGoalMins;
       if (document.getElementById("rest-time-mins")) document.getElementById("rest-time-mins").value = state.settings.restTimeMins || 5;
+      applyAppearanceTheme(state.settings.appearance || "default", false);
       syncCompanionControls();
       syncCollapsibleUI();
       updateTimerUI();
