@@ -309,6 +309,16 @@
       border-color: rgba(6, 182, 212, 0.42);
     }
 
+    .tree-stage-box.insect-mode {
+      background: radial-gradient(circle at 50% 78%, rgba(251, 191, 36, 0.18), rgba(15, 23, 42, 0.94));
+      border-color: rgba(251, 191, 36, 0.36);
+    }
+
+    .tree-stage-box.insect-mode .tree-stage-tag {
+      color: #fde047;
+      border-color: rgba(251, 191, 36, 0.42);
+    }
+
     .tree-info-col {
       display: flex;
       flex-direction: column;
@@ -1625,6 +1635,7 @@
             <label for="inp-import-json" class="btn btn-secondary" style="width:100%; text-align:center;">Restore from JSON Backup</label>
             <input type="file" id="inp-import-json" accept=".json" style="display:none;" />
           </div>
+          <div id="backup-status-msg" class="subtitle" style="margin-top:6px; text-align:center;"></div>
         </div>
       </div>
     </div>
@@ -3386,7 +3397,7 @@
       wrap.innerHTML=ordered.map(b=>{const total=Math.max(1,Number(b.totalPages)||1),read=Math.max(0,Math.min(total,Number(b.pagesRead)||0)),remaining=Math.max(0,total-read),pct=Math.min(100,Math.round(read/total*100)),chapters=Number(b.totalChapters)>0?` • ${b.totalChapters} ch`:"",author=b.author?`<div class="book-author">${escapeHtml(b.author)}</div>`:"",paceEst=getBookPaceEstimateText(b,remaining),paceHtml=paceEst?`<div style="font-size:0.7rem;color:var(--accent);margin-top:2px;">${escapeHtml(paceEst)}</div>`:"";return `<div class="book-card" draggable="true" data-book-id="${escapeHtml(b.id)}"><div class="book-top"><div><div class="book-name"><span class="drag-handle">⠿</span>${escapeHtml(b.title)}</div>${author}<div class="book-meta"><span class="status-pill status-${b.status||"reading"}">${statusLabel(b.status)}</span><span>${escapeHtml(b.genre||"General")}${chapters}</span></div></div><div class="book-pct">${pct}%</div></div><div class="book-prog-wrap"><div class="book-prog-fill" style="width:${pct}%"></div></div><div class="book-footer"><div><span>${read} / ${total} pages</span>${paceHtml}</div><div class="book-actions"><button class="link-btn" onclick="quickAddPage('${b.id}')">+1p</button><button class="link-btn" onclick="openEditBookModal('${b.id}')">Edit</button><button class="link-btn danger" onclick="deleteBook('${b.id}')">Remove</button></div></div></div>`;}).join("");
       wrap.querySelectorAll(".book-card").forEach(c=>{c.addEventListener("dragstart",e=>{draggedBookId=c.dataset.bookId;c.classList.add("dragging");e.dataTransfer.effectAllowed="move";});c.addEventListener("dragend",()=>{draggedBookId=null;wrap.querySelectorAll(".book-card").forEach(x=>x.classList.remove("dragging","drag-over"));});c.addEventListener("dragover",e=>{e.preventDefault();if(c.dataset.bookId!==draggedBookId)c.classList.add("drag-over");});c.addEventListener("dragleave",()=>c.classList.remove("drag-over"));c.addEventListener("drop",e=>{e.preventDefault();c.classList.remove("drag-over");reorderBook(draggedBookId,c.dataset.bookId);});});
     }
-    function reorderBook(from,to){if(!from||!to||from===to)return;let a=activeBookshelf==="recent"?getOrderedBooks().filter(b=>Number(b.lastReadAt)>0).sort((x,y)=>{const xr=Number.isFinite(x.recentOrder),yr=Number.isFinite(y.recentOrder);if(xr&&yr)return x.recentOrder-y.recentOrder;if(xr!==yr)return xr?1:-1;return (y.lastReadAt||0)-(x.lastReadAt||0);}):getOrderedBooks();const i=a.findIndex(x=>x.id===from),j=a.findIndex(x=>x.id===to);if(i<0||j<0)return;const [m]=a.splice(i,1);a.splice(j,0,m);a.forEach((b,k)=>{if(activeBookshelf==="recent")b.recentOrder=k;else b.sortOrder=k;});saveState();renderBookshelf();}
+    function reorderBook(from,to){if(!from||!to||from===to)return;let a=activeBookshelf==="recent"?getOrderedBooks().filter(b=>Number(b.lastReadAt)>0).sort((x,y)=>{const xr=Number.isFinite(x.recentOrder),yr=Number.isFinite(y.recentOrder);if(xr&&yr)return x.recentOrder-y.recentOrder;if(xr!==yr)return xr?1:-1;return (y.lastReadAt||0)-(x.lastReadAt||0);}):activeBookshelf==="all"?getOrderedBooks():getOrderedBooks().filter(b=>b.customShelfId===activeBookshelf);const i=a.findIndex(x=>x.id===from),j=a.findIndex(x=>x.id===to);if(i<0||j<0)return;const [m]=a.splice(i,1);a.splice(j,0,m);if(activeBookshelf==="recent"){a.forEach((b,k)=>{b.recentOrder=k;});}else if(activeBookshelf==="all"){a.forEach((b,k)=>{b.sortOrder=k;});}else{const slots=a.map(b=>Number.isFinite(b.sortOrder)?b.sortOrder:1e12).sort((x,y)=>x-y);a.forEach((b,k)=>{b.sortOrder=slots[k];});}saveState();renderBookshelf();}
     function renderWishlist(){const wrap=document.getElementById("wishlist-list");if(!state.wishlist.length){wrap.innerHTML=`<div class="empty-state">Your dream library is empty. Add books you hope to own or read.</div>`;return;}wrap.innerHTML=state.wishlist.map(w=>`<div class="wishlist-card" draggable="true" data-wishlist-id="${escapeHtml(w.id)}"><div class="book-top"><div><div class="wishlist-title"><span class="drag-handle">⠿</span>${escapeHtml(w.title)}</div><div class="wishlist-meta">${escapeHtml(w.author||"Author unknown")}${w.genre?" • "+escapeHtml(w.genre):""}</div>${w.notes?`<div class="wishlist-meta">${escapeHtml(w.notes)}</div>`:""}</div><button class="link-btn danger" onclick="removeWishlistBook('${w.id}')">Remove</button></div></div>`).join("");wrap.querySelectorAll(".wishlist-card").forEach(c=>{c.addEventListener("dragstart",e=>{draggedWishlistId=c.dataset.wishlistId;c.classList.add("dragging");e.dataTransfer.effectAllowed="move";});c.addEventListener("dragend",()=>{draggedWishlistId=null;wrap.querySelectorAll(".wishlist-card").forEach(x=>x.classList.remove("dragging","drag-over"));});c.addEventListener("dragover",e=>{e.preventDefault();if(c.dataset.wishlistId!==draggedWishlistId)c.classList.add("drag-over");});c.addEventListener("dragleave",()=>c.classList.remove("drag-over"));c.addEventListener("drop",e=>{e.preventDefault();c.classList.remove("drag-over");reorderWishlist(draggedWishlistId,c.dataset.wishlistId);});});}
     function reorderWishlist(from,to){const i=state.wishlist.findIndex(w=>w.id===from),j=state.wishlist.findIndex(w=>w.id===to);if(i<0||j<0||i===j)return;const [x]=state.wishlist.splice(i,1);state.wishlist.splice(j,0,x);saveState();renderWishlist();}
     window.removeWishlistBook=id=>{state.wishlist=state.wishlist.filter(w=>w.id!==id);saveState();renderWishlist();};
@@ -3404,7 +3415,9 @@
     window.quickAddPage = function(bookId) {
       const book = state.books.find(b => b.id === bookId);
       if (!book) return;
-      book.pagesRead = Math.min(Number(book.totalPages) || 9999, (Number(book.pagesRead) || 0) + 1);
+      const total = Math.max(1, Number(book.totalPages) || 9999);
+      book.pagesRead = Math.min(total, (Number(book.pagesRead) || 0) + 1);
+      if (book.status === "havent_read" && book.pagesRead > 0) book.status = "reading";
       book.lastReadAt = Date.now();
       book.recentOrder = null;
       saveState();
@@ -3934,26 +3947,34 @@
     document.getElementById("inp-import-json").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
+      const statusEl = document.getElementById("backup-status-msg");
       const reader = new FileReader();
       reader.onload = () => {
         try {
           const imported = JSON.parse(reader.result);
           if (imported && Array.isArray(imported.sessions)) {
-            const def = defaultState();
-            state = {
-              settings: { ...def.settings, ...(imported.settings || {}) },
-              dayCompanions: (imported.dayCompanions && typeof imported.dayCompanions === "object") ? imported.dayCompanions : {},
-              customShelves: Array.isArray(imported.customShelves) ? imported.customShelves : [],
-              wishlist: Array.isArray(imported.wishlist) ? imported.wishlist : [],
-              books: Array.isArray(imported.books) ? imported.books : [],
-              sessions: imported.sessions,
-              timer: def.timer
-            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(imported));
+            state = loadState();
             saveState();
             renderAll();
-            document.getElementById("settings-modal").classList.remove("open");
+            if (statusEl) {
+              statusEl.style.color = "var(--green)";
+              statusEl.textContent = `Restored ${state.sessions.length} sessions & ${state.books.length} books.`;
+            }
+            setTimeout(() => {
+              document.getElementById("settings-modal").classList.remove("open");
+              if (statusEl) statusEl.textContent = "";
+            }, 900);
+          } else if (statusEl) {
+            statusEl.style.color = "var(--red)";
+            statusEl.textContent = "Invalid backup file format.";
           }
-        } catch {}
+        } catch {
+          if (statusEl) {
+            statusEl.style.color = "var(--red)";
+            statusEl.textContent = "Could not parse JSON backup file.";
+          }
+        }
       };
       reader.readAsText(file);
       e.target.value = "";
