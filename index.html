@@ -49,13 +49,15 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
+      gap: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .brand-badge {
@@ -68,6 +70,7 @@
       font-weight: 800;
       font-size: 16px;
       color: #fff;
+      flex-shrink: 0;
     }
 
     h1 {
@@ -84,6 +87,7 @@
     .header-actions {
       display: flex;
       gap: 6px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
@@ -101,6 +105,47 @@
       transform: scale(0.97);
     }
 
+    /* Main Page Tabs (Tracker vs Forest) */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .main-tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .main-tab-btn.active {
+      background: var(--surface-2);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -114,6 +159,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
+      gap: 8px;
     }
 
     .card-title {
@@ -125,6 +171,37 @@
     }
 
     /* Daily Tree Growth & Streak Section */
+    .tree-species-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      background: var(--surface-2);
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .tree-species-row label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tree-species-select {
+      width: auto;
+      min-width: 128px;
+      padding: 5px 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
     .tree-hero {
       display: grid;
       grid-template-columns: 128px 1fr;
@@ -238,6 +315,95 @@
       background: linear-gradient(90deg, var(--accent), var(--green));
       width: 0%;
       transition: width 0.25s linear;
+    }
+
+    /* Forest Tab Styles */
+    .forest-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .forest-stat {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .forest-grove-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .grove-card {
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .grove-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 9px;
+    }
+
+    .grove-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .grove-count-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--green-dim);
+      color: var(--green);
+    }
+
+    .grove-trees-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.14), rgba(15, 23, 42, 0.85));
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: 10px;
+      padding: 10px;
+      min-height: 92px;
+      align-items: flex-end;
+    }
+
+    .mini-tree-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 9px;
+      padding: 6px 7px 5px;
+      min-width: 72px;
+    }
+
+    .mini-tree-goal {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--amber);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mini-tree-date {
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
     }
 
     /* Timer Section */
@@ -830,151 +996,205 @@
     </div>
   </header>
 
-  <!-- Grand Oak Tree Growth & Streaks -->
-  <section class="card">
-    <div class="tree-hero">
-      <div class="tree-stage-box">
-        <span class="tree-stage-tag" id="tree-stage-label">Seed</span>
-        <svg id="tree-svg" viewBox="0 0 130 120" width="118" height="114" aria-label="Grand oak tree reading growth"></svg>
+  <nav class="main-tabs" id="main-tabs">
+    <button type="button" class="main-tab-btn active" data-tab="tracker">Tracker</button>
+    <button type="button" class="main-tab-btn" data-tab="forest">
+      <span>Forest</span>
+      <span class="grove-count-pill" id="header-forest-count">0</span>
+    </button>
+  </nav>
+
+  <!-- TAB 1: TRACKER -->
+  <div id="tab-tracker" class="tab-panel active">
+    <!-- Daily Tree Growth & Streaks -->
+    <section class="card">
+      <div class="tree-species-row">
+        <label for="tree-species-select">Tree Species</label>
+        <select id="tree-species-select" class="tree-species-select">
+          <option value="oak">Oak</option>
+          <option value="birch">Birch</option>
+          <option value="pine">Pine</option>
+          <option value="willow">Willow</option>
+          <option value="palm">Palm</option>
+        </select>
       </div>
 
-      <div class="tree-info-col">
-        <div class="streak-mini-row">
-          <div class="stat-pill">
-            <span class="stat-label">Current Streak</span>
-            <span class="stat-val" id="current-streak" style="color: var(--amber);">0d</span>
-          </div>
-          <div class="stat-pill">
-            <span class="stat-label">Best Streak</span>
-            <span class="stat-val" id="best-streak">0d</span>
-          </div>
+      <div class="tree-hero">
+        <div class="tree-stage-box">
+          <span class="tree-stage-tag" id="tree-stage-label">Seed</span>
+          <svg id="tree-svg" viewBox="0 0 130 120" width="118" height="114" aria-label="Daily reading tree growth"></svg>
         </div>
 
-        <div class="daily-goal-box">
-          <div class="daily-goal-top">
-            <span class="stat-label" style="font-weight:700; color:var(--text);">Daily Oak Goal</span>
-            <span class="stat-val" id="today-goal-pct" style="font-size:0.95rem; color: var(--green);">0%</span>
+        <div class="tree-info-col">
+          <div class="streak-mini-row">
+            <div class="stat-pill">
+              <span class="stat-label">Current Streak</span>
+              <span class="stat-val" id="current-streak" style="color: var(--amber);">0d</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Best Streak</span>
+              <span class="stat-val" id="best-streak">0d</span>
+            </div>
           </div>
-          <div class="progress-wrap">
-            <div class="progress-fill" id="today-progress-bar"></div>
-          </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
-            <span class="subtitle" id="today-goal-text">0m / 60m</span>
-            <div class="daily-goal-inline" style="margin-top:0;">
-              <span>Goal:</span>
-              <input type="number" id="quick-daily-mins" class="inline-num-input" min="1" max="720" value="60" />
-              <span>min</span>
+
+          <div class="daily-goal-box">
+            <div class="daily-goal-top">
+              <span class="stat-label" id="daily-goal-title" style="font-weight:700; color:var(--text);">Daily Oak Goal</span>
+              <span class="stat-val" id="today-goal-pct" style="font-size:0.95rem; color: var(--green);">0%</span>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-fill" id="today-progress-bar"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+              <span class="subtitle" id="today-goal-text">0m / 60m</span>
+              <div class="daily-goal-inline" style="margin-top:0;">
+                <span>Goal:</span>
+                <input type="number" id="quick-daily-mins" class="inline-num-input" min="1" max="720" value="60" />
+                <span>min</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Live Session Timer -->
-  <section class="card">
-    <div class="card-header">
-      <span class="card-title">Live Reading Timer</span>
-      <span class="subtitle" id="timer-status-badge">Ready</span>
-    </div>
-
-    <div class="session-goal-bar">
-      <span style="color: var(--text-muted); font-weight: 600;">Session Target</span>
-      <div class="session-goal-inputs">
-        <input type="number" id="session-target-mins" class="inline-num-input" min="0" max="600" value="20" />
-        <span style="color: var(--text-muted);">min</span>
-        <span id="session-goal-status" style="margin-left:6px; font-weight:700; color:var(--accent);">20m left</span>
+    <!-- Live Session Timer -->
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Live Reading Timer</span>
+        <span class="subtitle" id="timer-status-badge">Ready</span>
       </div>
-    </div>
 
-    <div class="timer-display">
-      <div class="timer-clock" id="timer-clock">00:00:00</div>
-      <div class="session-prog-wrap" id="session-prog-wrap">
-        <div class="session-prog-fill" id="session-prog-fill"></div>
-      </div>
-      <div class="timer-meta" id="timer-started-label">Tap Start when you open your book</div>
-    </div>
-
-    <div class="timer-controls">
-      <button class="btn btn-primary" id="btn-start-pause">Start Reading</button>
-      <button class="btn btn-stop" id="btn-finish" disabled>Finish & Log</button>
-    </div>
-  </section>
-
-  <!-- My Bookshelf / Library -->
-  <section class="card">
-    <div class="card-header">
-      <span class="card-title">My Bookshelf</span>
-      <button class="btn btn-secondary btn-sm" id="open-add-book-btn">+ Add Book</button>
-    </div>
-    <div class="bookshelf-list" id="bookshelf-list"></div>
-  </section>
-
-  <!-- Multi-Timeframe Tallies + Line Graph -->
-  <section class="card">
-    <div class="card-header">
-      <span class="card-title">Reading Tallies</span>
-      <span class="subtitle" id="tally-range-label">Today</span>
-    </div>
-
-    <div class="timeframe-tabs" id="timeframe-tabs">
-      <button class="tf-btn active" data-tf="day">Day</button>
-      <button class="tf-btn" data-tf="week">Week</button>
-      <button class="tf-btn" data-tf="month">Month</button>
-      <button class="tf-btn" data-tf="year">Year</button>
-      <button class="tf-btn" data-tf="all">All-Time</button>
-    </div>
-
-    <div class="chart-card-box">
-      <div class="chart-top-bar">
-        <span class="subtitle" id="chart-caption" style="font-weight:600;">Cumulative Minutes Today</span>
-        <div class="chart-metric-toggle" id="chart-metric-toggle">
-          <button type="button" class="metric-btn active" data-metric="minutes">Minutes</button>
-          <button type="button" class="metric-btn" data-metric="pages">Pages</button>
+      <div class="session-goal-bar">
+        <span style="color: var(--text-muted); font-weight: 600;">Session Target</span>
+        <div class="session-goal-inputs">
+          <input type="number" id="session-target-mins" class="inline-num-input" min="0" max="600" value="20" />
+          <span style="color: var(--text-muted);">min</span>
+          <span id="session-goal-status" style="margin-left:6px; font-weight:700; color:var(--accent);">20m left</span>
         </div>
       </div>
-      <div class="chart-svg-wrap" id="tally-line-chart"></div>
-    </div>
 
-    <div class="tally-grid">
-      <div class="tally-box">
-        <div class="k">Total Time Read</div>
-        <div class="v" id="tally-time" style="color: var(--accent);">0m</div>
-        <div class="s" id="tally-sessions">0 sessions</div>
+      <div class="timer-display">
+        <div class="timer-clock" id="timer-clock">00:00:00</div>
+        <div class="session-prog-wrap" id="session-prog-wrap">
+          <div class="session-prog-fill" id="session-prog-fill"></div>
+        </div>
+        <div class="timer-meta" id="timer-started-label">Tap Start when you open your book</div>
       </div>
-      <div class="tally-box">
-        <div class="k">Pages Read</div>
-        <div class="v" id="tally-pages" style="color: var(--green);">0</div>
-        <div class="s" id="tally-pace">0.0 pages/hr</div>
-      </div>
-      <div class="tally-box">
-        <div class="k">Avg Session</div>
-        <div class="v" id="tally-avg">0m</div>
-        <div class="s" id="tally-focus">Avg focus: —</div>
-      </div>
-      <div class="tally-box">
-        <div class="k">Daily Average</div>
-        <div class="v" id="tally-daily-avg">0m</div>
-        <div class="s" id="tally-active-days">0 active days</div>
-      </div>
-    </div>
 
-    <div class="dist-row" id="time-of-day-row">
-      <div class="dist-chip"><span class="lbl">Morning</span><span class="val" id="tod-morning">0m</span></div>
-      <div class="dist-chip"><span class="lbl">Afternoon</span><span class="val" id="tod-afternoon">0m</span></div>
-      <div class="dist-chip"><span class="lbl">Evening</span><span class="val" id="tod-evening">0m</span></div>
-      <div class="dist-chip"><span class="lbl">Night</span><span class="val" id="tod-night">0m</span></div>
-    </div>
-  </section>
+      <div class="timer-controls">
+        <button class="btn btn-primary" id="btn-start-pause">Start Reading</button>
+        <button class="btn btn-stop" id="btn-finish" disabled>Finish & Log</button>
+      </div>
+    </section>
 
-  <!-- Recent Sessions -->
-  <section class="card">
-    <div class="card-header">
-      <span class="card-title">Recent Sessions</span>
-      <span class="subtitle" id="total-logged-count">0 total</span>
-    </div>
-    <div class="session-list" id="session-list"></div>
-  </section>
+    <!-- My Bookshelf / Library -->
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">My Bookshelf</span>
+        <button class="btn btn-secondary btn-sm" id="open-add-book-btn">+ Add Book</button>
+      </div>
+      <div class="bookshelf-list" id="bookshelf-list"></div>
+    </section>
+
+    <!-- Multi-Timeframe Tallies + Line Graph -->
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Reading Tallies</span>
+        <span class="subtitle" id="tally-range-label">Today</span>
+      </div>
+
+      <div class="timeframe-tabs" id="timeframe-tabs">
+        <button class="tf-btn active" data-tf="day">Day</button>
+        <button class="tf-btn" data-tf="week">Week</button>
+        <button class="tf-btn" data-tf="month">Month</button>
+        <button class="tf-btn" data-tf="year">Year</button>
+        <button class="tf-btn" data-tf="all">All-Time</button>
+      </div>
+
+      <div class="chart-card-box">
+        <div class="chart-top-bar">
+          <span class="subtitle" id="chart-caption" style="font-weight:600;">Cumulative Minutes Today</span>
+          <div class="chart-metric-toggle" id="chart-metric-toggle">
+            <button type="button" class="metric-btn active" data-metric="minutes">Minutes</button>
+            <button type="button" class="metric-btn" data-metric="pages">Pages</button>
+          </div>
+        </div>
+        <div class="chart-svg-wrap" id="tally-line-chart"></div>
+      </div>
+
+      <div class="tally-grid">
+        <div class="tally-box">
+          <div class="k">Total Time Read</div>
+          <div class="v" id="tally-time" style="color: var(--accent);">0m</div>
+          <div class="s" id="tally-sessions">0 sessions</div>
+        </div>
+        <div class="tally-box">
+          <div class="k">Pages Read</div>
+          <div class="v" id="tally-pages" style="color: var(--green);">0</div>
+          <div class="s" id="tally-pace">0.0 pages/hr</div>
+        </div>
+        <div class="tally-box">
+          <div class="k">Avg Session</div>
+          <div class="v" id="tally-avg">0m</div>
+          <div class="s" id="tally-focus">Avg focus: —</div>
+        </div>
+        <div class="tally-box">
+          <div class="k">Daily Average</div>
+          <div class="v" id="tally-daily-avg">0m</div>
+          <div class="s" id="tally-active-days">0 active days</div>
+        </div>
+      </div>
+
+      <div class="dist-row" id="time-of-day-row">
+        <div class="dist-chip"><span class="lbl">Morning</span><span class="val" id="tod-morning">0m</span></div>
+        <div class="dist-chip"><span class="lbl">Afternoon</span><span class="val" id="tod-afternoon">0m</span></div>
+        <div class="dist-chip"><span class="lbl">Evening</span><span class="val" id="tod-evening">0m</span></div>
+        <div class="dist-chip"><span class="lbl">Night</span><span class="val" id="tod-night">0m</span></div>
+      </div>
+    </section>
+
+    <!-- Recent Sessions -->
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Recent Sessions</span>
+        <span class="subtitle" id="total-logged-count">0 total</span>
+      </div>
+      <div class="session-list" id="session-list"></div>
+    </section>
+  </div>
+
+  <!-- TAB 2: FOREST -->
+  <div id="tab-forest" class="tab-panel">
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Your Forest Overview</span>
+        <span class="subtitle">100% Daily Goal = 1 Mature Tree</span>
+      </div>
+      <div class="forest-summary-grid">
+        <div class="forest-stat">
+          <span class="stat-label">Mature Trees</span>
+          <span class="stat-val" id="forest-total-trees" style="color: var(--green);">0</span>
+        </div>
+        <div class="forest-stat">
+          <span class="stat-label">Species Grown</span>
+          <span class="stat-val" id="forest-species-count" style="color: var(--accent);">0 / 5</span>
+        </div>
+        <div class="forest-stat">
+          <span class="stat-label">Goal Time Invested</span>
+          <span class="stat-val" id="forest-total-goal-time" style="color: var(--amber);">0m</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Groves by Tree Species</span>
+        <span class="subtitle" id="forest-subtitle-count">0 trees total</span>
+      </div>
+      <div class="forest-grove-list" id="forest-grove-list"></div>
+    </section>
+  </div>
 
   <!-- Finish / Manual Log Modal -->
   <div class="modal-backdrop" id="log-modal">
@@ -1110,7 +1330,7 @@
       </div>
       <div class="form-grid">
         <div class="form-group">
-          <label for="set-goal-mins">Daily Oak Goal (minutes)</label>
+          <label for="set-goal-mins">Daily Tree Goal (minutes)</label>
           <input type="number" id="set-goal-mins" min="1" max="720" />
         </div>
         <div class="form-group">
@@ -1160,7 +1380,7 @@
 
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         const swCode = `
-          const CACHE = 'readlog-v5';
+          const CACHE = 'readlog-v6';
           self.addEventListener('install', e => {
             e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])));
             self.skipWaiting();
@@ -1185,8 +1405,15 @@
     })();
 
     // --- Storage & State ---
-    const STORAGE_KEY = "readlog_v5_data";
-    const LEGACY_KEYS = ["readlog_v4_data", "readlog_v3_data", "readlog_v2_data", "readlog_v1_data"];
+    const STORAGE_KEY = "readlog_v6_data";
+    const LEGACY_KEYS = ["readlog_v5_data", "readlog_v4_data", "readlog_v3_data", "readlog_v2_data", "readlog_v1_data"];
+    const TREE_SPECIES = [
+      { id: "oak", name: "Oak" },
+      { id: "birch", name: "Birch" },
+      { id: "pine", name: "Pine" },
+      { id: "willow", name: "Willow" },
+      { id: "palm", name: "Palm" }
+    ];
 
     function todayStr(offsetDays = 0) {
       const d = new Date();
@@ -1204,8 +1431,10 @@
         settings: {
           dailyGoalMins: 60,
           dailyGoalPages: 10,
-          sessionGoalMins: 20
+          sessionGoalMins: 20,
+          treeSpecies: "oak"
         },
+        daySpecies: {},
         books: [
           {
             id: "b_default_1",
@@ -1242,8 +1471,13 @@
         if (!raw) return defaultState();
         const parsed = JSON.parse(raw);
         const def = defaultState();
+        const validSpecies = new Set(TREE_SPECIES.map(t => t.id));
+        const mergedSettings = { ...def.settings, ...(parsed.settings || {}) };
+        if (!validSpecies.has(mergedSettings.treeSpecies)) mergedSettings.treeSpecies = "oak";
+
         return {
-          settings: { ...def.settings, ...(parsed.settings || {}) },
+          settings: mergedSettings,
+          daySpecies: (parsed.daySpecies && typeof parsed.daySpecies === "object") ? parsed.daySpecies : {},
           books: Array.isArray(parsed.books) ? parsed.books.map(b => ({
             ...b,
             author: b.author || "",
@@ -1259,6 +1493,7 @@
     }
 
     let state = loadState();
+    let activeTab = "tracker";
     let activeTimeframe = "day";
     let activeChartMetric = "minutes";
     let modalMode = "manual"; // manual | timer
@@ -1267,6 +1502,15 @@
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getSpeciesName(id) {
+      return (TREE_SPECIES.find(t => t.id === id) || TREE_SPECIES[0]).name;
+    }
+
+    function getActiveTodaySpecies() {
+      const today = todayStr(0);
+      return state.daySpecies[today] || state.settings.treeSpecies || "oak";
     }
 
     // --- Helpers ---
@@ -1318,110 +1562,312 @@
       return [...state.books].sort((a, b) => (b.lastReadAt || 0) - (a.lastReadAt || 0));
     }
 
-    // --- 5-Stage Grand Oak Tree SVG Renderer (Every 20% of Daily Goal) ---
-    // Stage 1: Seed (0% to < 20%)
-    // Stage 2: Germination / Sprout (20% to < 40%)
-    // Stage 3: Seedling (40% to < 60% - breaks above ground & grows true leaves)
-    // Stage 4: Sapling (60% to < 80% - taller & sturdier)
-    // Stage 5: Mature Tree (80% to 100%+ - reaches full size grand oak)
+    // --- 5-Stage Tree Growth (25% Intervals, Mature at 100%) ---
+    // Stage 1: Seed (0% to < 25%)
+    // Stage 2: Germination (25% to < 50%)
+    // Stage 3: Seedling (50% to < 75%)
+    // Stage 4: Sapling (75% to < 100%)
+    // Stage 5: Mature Tree (100%+)
     function getTreeStageIndex(ratio) {
-      if (ratio >= 0.80) return 5;
-      if (ratio >= 0.60) return 4;
-      if (ratio >= 0.40) return 3;
-      if (ratio >= 0.20) return 2;
+      if (ratio >= 1.0) return 5;
+      if (ratio >= 0.75) return 4;
+      if (ratio >= 0.50) return 3;
+      if (ratio >= 0.25) return 2;
       return 1;
     }
 
-    function renderTree(effectiveTodayMins, goalMins) {
+    function buildTreeArtwork(species, stage) {
+      const ground = `
+        <ellipse cx="65" cy="112" rx="46" ry="5.5" fill="rgba(16,185,129,0.22)" />
+        <path d="M54 112 Q62 108 65 109.5 Q68 108 76 112 Z" fill="#064e3b" opacity="0.55" />
+      `;
+
+      // Stage 1: Seed (0% - <25%)
+      if (stage === 1) {
+        if (species === "pine") {
+          return ground + `
+            <path d="M65 90 L71 101 L65 109 L59 101 Z" fill="#92400e" stroke="#78350f" stroke-width="1.4" />
+            <path d="M62 96 L68 96 M61 101 L69 101 M62 105 L68 105" stroke="#d97706" stroke-width="1.2" />
+          `;
+        }
+        if (species === "palm") {
+          return ground + `
+            <ellipse cx="65" cy="100" rx="9" ry="7.5" fill="#78350f" stroke="#451a03" stroke-width="1.5" />
+            <circle cx="62" cy="99" r="1.4" fill="#fde68a" opacity="0.7" />
+            <circle cx="68" cy="99" r="1.4" fill="#fde68a" opacity="0.7" />
+            <circle cx="65" cy="103" r="1.4" fill="#fde68a" opacity="0.7" />
+          `;
+        }
+        if (species === "birch") {
+          return ground + `
+            <ellipse cx="65" cy="101" rx="7" ry="5" fill="#d97706" stroke="#92400e" stroke-width="1.3" />
+            <path d="M59 101 L55 99 M71 101 L75 99 M65 96 L65 92" stroke="#fbbf24" stroke-width="1.2" stroke-linecap="round" />
+          `;
+        }
+        if (species === "willow") {
+          return ground + `
+            <path d="M60 101 Q65 92 70 101 Q65 109 60 101 Z" fill="#b45309" stroke="#78350f" stroke-width="1.4" />
+          `;
+        }
+        // Oak acorn
+        return ground + `
+          <path d="M58 98 C58 91, 72 91, 72 98 C72 106, 68 109, 65 109 C62 109, 58 106, 58 98 Z" fill="#b45309" stroke="#78350f" stroke-width="1.5" />
+          <path d="M65 93 C63 97, 63 103, 65 107" stroke="#d97706" stroke-width="1.4" fill="none" stroke-linecap="round" />
+        `;
+      }
+
+      // Stage 2: Germination / Sprout (25% - <50%)
+      if (stage === 2) {
+        const stemColor = species === "pine" ? "#059669" : species === "palm" ? "#16a34a" : "#10b981";
+        const leafColor = species === "willow" ? "#6ee7b7" : species === "birch" ? "#a7f3d0" : "#34d399";
+        return ground + `
+          <ellipse cx="65" cy="107" rx="5.5" ry="3.2" fill="#92400e" opacity="0.75" />
+          <path d="M65 106 Q64 92 65 81" stroke="${stemColor}" stroke-width="3.2" fill="none" stroke-linecap="round" />
+          <ellipse cx="59.5" cy="80" rx="5.8" ry="3" transform="rotate(-24 59.5 80)" fill="${leafColor}" />
+          <ellipse cx="70.5" cy="80" rx="5.8" ry="3" transform="rotate(24 70.5 80)" fill="${stemColor}" />
+        `;
+      }
+
+      // Stage 3: Seedling (50% - <75% - breaks above ground & grows true leaves)
+      if (stage === 3) {
+        if (species === "pine") {
+          return ground + `
+            <rect x="63" y="84" width="4" height="27" rx="1.5" fill="#78350f" />
+            <polygon points="65,62 53,79 77,79" fill="#059669" />
+            <polygon points="65,73 50,90 80,90" fill="#10b981" />
+          `;
+        }
+        if (species === "palm") {
+          return ground + `
+            <path d="M63 111 Q65 95 65 76" stroke="#92400e" stroke-width="4.5" fill="none" stroke-linecap="round" />
+            <path d="M65 76 Q51 67 45 78" stroke="#10b981" stroke-width="3" fill="none" stroke-linecap="round" />
+            <path d="M65 76 Q79 67 85 78" stroke="#34d399" stroke-width="3" fill="none" stroke-linecap="round" />
+            <path d="M65 76 Q65 60 65 56" stroke="#6ee7b7" stroke-width="2.8" fill="none" stroke-linecap="round" />
+          `;
+        }
+        const bark = species === "birch" ? "#e2e8f0" : "#92400e";
+        return ground + `
+          <path d="M63 111 Q64 96 65 72" stroke="${bark}" stroke-width="4" fill="none" stroke-linecap="round" />
+          <path d="M64 88 L53 79" stroke="${bark}" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M65 82 L76 74" stroke="${bark}" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M53 79 C46 78, 44 71, 50 69 C54 68, 56 73, 54 78 Z" fill="#10b981" />
+          <path d="M76 74 C83 73, 85 66, 79 64 C75 63, 73 68, 75 73 Z" fill="#34d399" />
+          <path d="M65 72 C58 67, 60 57, 65 56 C70 57, 72 67, 65 72 Z" fill="#10b981" />
+        `;
+      }
+
+      // Stage 4: Sapling (75% - <100% - taller & sturdier)
+      if (stage === 4) {
+        if (species === "pine") {
+          return ground + `
+            <rect x="62" y="76" width="6" height="35" rx="2" fill="#78350f" />
+            <polygon points="65,36 48,57 82,57" fill="#047857" />
+            <polygon points="65,50 44,73 86,73" fill="#059669" />
+            <polygon points="65,65 41,89 89,89" fill="#10b981" />
+          `;
+        }
+        if (species === "palm") {
+          return ground + `
+            <path d="M62 111 Q66 86 65 56" stroke="#92400e" stroke-width="6" fill="none" stroke-linecap="round" />
+            <path d="M65 56 Q44 43 35 60" stroke="#059669" stroke-width="3.6" fill="none" stroke-linecap="round" />
+            <path d="M65 56 Q86 43 95 60" stroke="#10b981" stroke-width="3.6" fill="none" stroke-linecap="round" />
+            <path d="M65 56 Q49 35 42 42" stroke="#34d399" stroke-width="3.2" fill="none" stroke-linecap="round" />
+            <path d="M65 56 Q81 35 88 42" stroke="#34d399" stroke-width="3.2" fill="none" stroke-linecap="round" />
+            <path d="M65 56 Q65 32 65 28" stroke="#6ee7b7" stroke-width="3.2" fill="none" stroke-linecap="round" />
+          `;
+        }
+        if (species === "willow") {
+          return ground + `
+            <path d="M61 111 Q64 82 65 54" stroke="#78350f" stroke-width="5.5" fill="none" stroke-linecap="round" />
+            <ellipse cx="65" cy="46" rx="22" ry="12" fill="#10b981" />
+            <path d="M47 50 Q42 74 45 88 M55 48 Q52 78 55 92 M65 48 Q65 80 65 94 M75 48 Q78 78 75 92 M83 50 Q88 74 85 88" stroke="#34d399" stroke-width="2.4" fill="none" stroke-linecap="round" />
+          `;
+        }
+        if (species === "birch") {
+          return ground + `
+            <path d="M61 111 Q64 80 65 50" stroke="#f1f5f9" stroke-width="5.5" fill="none" stroke-linecap="round" />
+            <line x1="63" y1="74" x2="66" y2="74" stroke="#1e293b" stroke-width="2" />
+            <line x1="64" y1="90" x2="67" y2="90" stroke="#1e293b" stroke-width="2" />
+            <polygon points="65,24 46,66 84,66" fill="#10b981" />
+            <polygon points="65,36 50,74 80,74" fill="#34d399" opacity="0.85" />
+          `;
+        }
+        // Oak sapling
+        return ground + `
+          <path d="M58 111 Q63 102 63 54 L67 54 Q67 102 72 111 Z" fill="#92400e" />
+          <path d="M63 78 L45 64" stroke="#78350f" stroke-width="3.4" stroke-linecap="round" />
+          <path d="M67 74 L85 61" stroke="#78350f" stroke-width="3.4" stroke-linecap="round" />
+          <circle cx="43" cy="62" r="13.5" fill="#059669" />
+          <circle cx="87" cy="59" r="13.5" fill="#059669" />
+          <circle cx="52" cy="47" r="14" fill="#10b981" />
+          <circle cx="78" cy="46" r="14" fill="#10b981" />
+          <circle cx="65" cy="40" r="17" fill="#10b981" />
+          <circle cx="60" cy="35" r="8" fill="#34d399" opacity="0.65" />
+        `;
+      }
+
+      // Stage 5: Mature Tree (100%+ - full size)
+      if (species === "pine") {
+        return ground + `
+          <rect x="60.5" y="72" width="9" height="40" rx="2" fill="#78350f" />
+          <polygon points="65,14 45,41 85,41" fill="#047857" />
+          <polygon points="65,28 40,59 90,59" fill="#059669" />
+          <polygon points="65,44 36,77 94,77" fill="#10b981" />
+          <polygon points="65,60 33,93 97,93" fill="#34d399" opacity="0.9" />
+        `;
+      }
+      if (species === "palm") {
+        return ground + `
+          <path d="M59 112 Q67 80 65 44" stroke="#92400e" stroke-width="7.5" fill="none" stroke-linecap="round" />
+          <path d="M62 96 L68 95 M63 82 L69 81 M64 68 L69 67 M64 55 L68 54" stroke="#451a03" stroke-width="1.6" />
+          <path d="M65 44 Q38 28 26 50" stroke="#059669" stroke-width="4.2" fill="none" stroke-linecap="round" />
+          <path d="M65 44 Q92 28 104 50" stroke="#10b981" stroke-width="4.2" fill="none" stroke-linecap="round" />
+          <path d="M65 44 Q44 18 33 27" stroke="#34d399" stroke-width="3.6" fill="none" stroke-linecap="round" />
+          <path d="M65 44 Q86 18 97 27" stroke="#34d399" stroke-width="3.6" fill="none" stroke-linecap="round" />
+          <path d="M65 44 Q65 15 65 11" stroke="#6ee7b7" stroke-width="3.6" fill="none" stroke-linecap="round" />
+          <circle cx="62" cy="48" r="3.5" fill="#78350f" />
+          <circle cx="68" cy="48" r="3.5" fill="#78350f" />
+        `;
+      }
+      if (species === "willow") {
+        return ground + `
+          <path d="M58 112 Q63 76 65 42" stroke="#78350f" stroke-width="7" fill="none" stroke-linecap="round" />
+          <ellipse cx="65" cy="36" rx="28" ry="15" fill="#059669" />
+          <ellipse cx="65" cy="33" rx="23" ry="12" fill="#10b981" />
+          <path d="M39 39 Q32 72 36 94 M47 37 Q42 76 46 98 M56 36 Q53 78 56 100 M65 36 Q65 80 65 102 M74 36 Q77 78 74 100 M83 37 Q88 76 84 98 M91 39 Q98 72 94 94" stroke="#34d399" stroke-width="2.5" fill="none" stroke-linecap="round" />
+        `;
+      }
+      if (species === "birch") {
+        return ground + `
+          <path d="M59 112 Q63 75 65 38" stroke="#f8fafc" stroke-width="7" fill="none" stroke-linecap="round" />
+          <line x1="61" y1="62" x2="67" y2="62" stroke="#1e293b" stroke-width="2.2" />
+          <line x1="62" y1="80" x2="68" y2="80" stroke="#1e293b" stroke-width="2.2" />
+          <line x1="61" y1="96" x2="66" y2="96" stroke="#1e293b" stroke-width="2.2" />
+          <polygon points="65,12 40,56 90,56" fill="#059669" />
+          <polygon points="65,22 44,66 86,66" fill="#10b981" />
+          <polygon points="65,34 48,74 82,74" fill="#34d399" opacity="0.85" />
+        `;
+      }
+      // Mature Oak
+      return ground + `
+        <path d="M48 112 Q56 106 60 93 L60 42 L70 42 L70 93 Q74 106 82 112 L73 112 Q68 105 65 105 Q62 105 57 112 Z" fill="#92400e" />
+        <path d="M61 73 L32 53" stroke="#78350f" stroke-width="4.6" stroke-linecap="round" />
+        <path d="M69 69 L98 50" stroke="#78350f" stroke-width="4.6" stroke-linecap="round" />
+        <path d="M63 54 L42 33" stroke="#78350f" stroke-width="3.4" stroke-linecap="round" />
+        <path d="M67 51 L88 32" stroke="#78350f" stroke-width="3.4" stroke-linecap="round" />
+        <circle cx="28" cy="53" r="17.5" fill="#059669" />
+        <circle cx="102" cy="50" r="17.5" fill="#059669" />
+        <circle cx="38" cy="34" r="19.5" fill="#10b981" />
+        <circle cx="92" cy="33" r="19.5" fill="#10b981" />
+        <circle cx="65" cy="24" r="25.5" fill="#10b981" />
+        <circle cx="51" cy="19" r="12" fill="#34d399" opacity="0.75" />
+        <circle cx="78" cy="20" r="11" fill="#34d399" opacity="0.65" />
+        <circle cx="44" cy="46" r="4" fill="#6ee7b7" opacity="0.85" />
+        <circle cx="86" cy="44" r="4" fill="#6ee7b7" opacity="0.85" />
+        <circle cx="65" cy="13" r="4.5" fill="#6ee7b7" opacity="0.9" />
+      `;
+    }
+
+    function renderTree(effectiveTodayMins, goalMins, species) {
       const safeGoal = Math.max(1, Number(goalMins) || 60);
       const ratio = Math.max(0, effectiveTodayMins / safeGoal);
       const stage = getTreeStageIndex(ratio);
 
       const svg = document.getElementById("tree-svg");
       const label = document.getElementById("tree-stage-label");
+      const spName = getSpeciesName(species);
 
       const stageNames = {
         1: "1. Seed",
         2: "2. Germination",
         3: "3. Seedling",
         4: "4. Sapling",
-        5: "5. Mature Tree"
+        5: `5. Mature ${spName}`
       };
       label.textContent = stageNames[stage];
+      document.getElementById("daily-goal-title").textContent = `Daily ${spName} Goal`;
+      svg.innerHTML = buildTreeArtwork(species, stage);
+    }
 
-      const c1 = "#10b981";
-      const c2 = "#059669";
-      const c3 = "#34d399";
-      const cLight = "#6ee7b7";
-      const trunkColor = "#92400e";
-      const trunkDark = "#78350f";
+    // --- Forest Calculation & Rendering ---
+    // Each day where effective minutes >= dailyGoalMins grows 1 mature tree of that day's species
+    // with goalTimeMins recorded as the goal target time it took to grow.
+    function computeForestTrees() {
+      const goalMins = Math.max(1, Number(state.settings.dailyGoalMins) || 60);
+      const effectiveTodayMins = getEffectiveTodayMinutes();
+      const today = todayStr(0);
 
-      let art = `
-        <ellipse cx="65" cy="112" rx="46" ry="5.5" fill="rgba(16,185,129,0.22)" />
-        <path d="M54 112 Q62 108 65 109.5 Q68 108 76 112 Z" fill="${trunkDark}" opacity="0.65" />
-      `;
+      const minsByDay = {};
+      for (const s of state.sessions) {
+        if (!s.date) continue;
+        minsByDay[s.date] = (minsByDay[s.date] || 0) + (Number(s.durationMins) || 0);
+      }
+      minsByDay[today] = Math.max(minsByDay[today] || 0, effectiveTodayMins || 0);
 
-      if (stage === 1) {
-        // 1. Seed (0% - <20%)
-        art += `
-          <path d="M58 98 C58 91, 72 91, 72 98 C72 106, 68 109, 65 109 C62 109, 58 106, 58 98 Z" fill="#b45309" stroke="${trunkDark}" stroke-width="1.5" />
-          <path d="M65 93 C63 97, 63 103, 65 107" stroke="#d97706" stroke-width="1.4" fill="none" stroke-linecap="round" />
-        `;
-      } else if (stage === 2) {
-        // 2. Germination / Sprout (20% - <40%)
-        art += `
-          <path d="M63 106 C62 98, 65 94, 67 98 C68 102, 67 107, 65 108 Z" fill="#b45309" opacity="0.7" />
-          <path d="M65 104 Q64 91 65 81" stroke="${c2}" stroke-width="3.2" fill="none" stroke-linecap="round" />
-          <ellipse cx="60" cy="80" rx="5.5" ry="3" transform="rotate(-25 60 80)" fill="${c3}" />
-          <ellipse cx="70" cy="80" rx="5.5" ry="3" transform="rotate(25 70 80)" fill="${c1}" />
-        `;
-      } else if (stage === 3) {
-        // 3. Seedling (40% - <60% - breaks above ground and grows true leaves)
-        art += `
-          <path d="M62 110 Q64 98 65 72" stroke="${trunkColor}" stroke-width="4" fill="none" stroke-linecap="round" />
-          <path d="M64 88 L53 79" stroke="${trunkDark}" stroke-width="2.4" stroke-linecap="round" />
-          <path d="M65 82 L76 74" stroke="${trunkDark}" stroke-width="2.4" stroke-linecap="round" />
-          <path d="M53 79 C46 78, 44 71, 50 69 C54 68, 56 73, 54 78 Z" fill="${c1}" />
-          <path d="M76 74 C83 73, 85 66, 79 64 C75 63, 73 68, 75 73 Z" fill="${c3}" />
-          <path d="M65 72 C58 67, 60 57, 65 56 C70 57, 72 67, 65 72 Z" fill="${c1}" />
-        `;
-      } else if (stage === 4) {
-        // 4. Sapling (60% - <80% - taller and sturdier)
-        art += `
-          <path d="M58 111 Q63 102 63 54 L67 54 Q67 102 72 111 Z" fill="${trunkColor}" />
-          <path d="M63 78 L45 64" stroke="${trunkDark}" stroke-width="3.4" stroke-linecap="round" />
-          <path d="M67 74 L85 61" stroke="${trunkDark}" stroke-width="3.4" stroke-linecap="round" />
-          <path d="M64 62 L53 48" stroke="${trunkDark}" stroke-width="2.6" stroke-linecap="round" />
-          <path d="M66 59 L77 47" stroke="${trunkDark}" stroke-width="2.6" stroke-linecap="round" />
-          <circle cx="43" cy="62" r="13.5" fill="${c2}" />
-          <circle cx="87" cy="59" r="13.5" fill="${c2}" />
-          <circle cx="52" cy="47" r="14" fill="${c1}" />
-          <circle cx="78" cy="46" r="14" fill="${c1}" />
-          <circle cx="65" cy="40" r="17" fill="${c1}" />
-          <circle cx="60" cy="35" r="8" fill="${c3}" opacity="0.65" />
-        `;
-      } else {
-        // 5. Mature Tree (80% - 100%+ - reaches full size grand oak)
-        art += `
-          <path d="M48 112 Q56 106 60 93 L60 42 L70 42 L70 93 Q74 106 82 112 L73 112 Q68 105 65 105 Q62 105 57 112 Z" fill="${trunkColor}" />
-          <path d="M61 73 L32 53" stroke="${trunkDark}" stroke-width="4.6" stroke-linecap="round" />
-          <path d="M69 69 L98 50" stroke="${trunkDark}" stroke-width="4.6" stroke-linecap="round" />
-          <path d="M63 54 L42 33" stroke="${trunkDark}" stroke-width="3.4" stroke-linecap="round" />
-          <path d="M67 51 L88 32" stroke="${trunkDark}" stroke-width="3.4" stroke-linecap="round" />
-          <circle cx="28" cy="53" r="17.5" fill="${c2}" />
-          <circle cx="102" cy="50" r="17.5" fill="${c2}" />
-          <circle cx="38" cy="34" r="19.5" fill="${c1}" />
-          <circle cx="92" cy="33" r="19.5" fill="${c1}" />
-          <circle cx="65" cy="24" r="25.5" fill="${c1}" />
-          <circle cx="51" cy="19" r="12" fill="${c3}" opacity="0.75" />
-          <circle cx="78" cy="20" r="11" fill="${c3}" opacity="0.65" />
-          <circle cx="44" cy="46" r="4" fill="${cLight}" opacity="0.85" />
-          <circle cx="86" cy="44" r="4" fill="${cLight}" opacity="0.85" />
-          <circle cx="65" cy="13" r="4.5" fill="${cLight}" opacity="0.9" />
-        `;
+      const grown = [];
+      const daysSorted = Object.keys(minsByDay).sort();
+      for (const day of daysSorted) {
+        const dayMins = minsByDay[day] || 0;
+        if (dayMins >= goalMins) {
+          const species = state.daySpecies[day] || (day === today ? getActiveTodaySpecies() : state.settings.treeSpecies || "oak");
+          grown.push({
+            date: day,
+            species,
+            goalMins,
+            loggedMins: Math.round(dayMins)
+          });
+        }
+      }
+      return grown;
+    }
+
+    function renderForestTab() {
+      const grown = computeForestTrees();
+      const totalTrees = grown.length;
+      const totalGoalMins = grown.reduce((sum, t) => sum + t.goalMins, 0);
+
+      const bySpecies = {};
+      for (const sp of TREE_SPECIES) bySpecies[sp.id] = [];
+      for (const tree of grown) {
+        if (!bySpecies[tree.species]) bySpecies[tree.species] = [];
+        bySpecies[tree.species].push(tree);
       }
 
-      svg.innerHTML = art;
+      const activeSpeciesCount = TREE_SPECIES.filter(sp => bySpecies[sp.id].length > 0).length;
+
+      document.getElementById("header-forest-count").textContent = String(totalTrees);
+      document.getElementById("forest-total-trees").textContent = String(totalTrees);
+      document.getElementById("forest-species-count").textContent = `${activeSpeciesCount} / ${TREE_SPECIES.length}`;
+      document.getElementById("forest-total-goal-time").textContent = fmtDuration(totalGoalMins);
+      document.getElementById("forest-subtitle-count").textContent = `${totalTrees} ${totalTrees === 1 ? "tree" : "trees"} total`;
+
+      const groveList = document.getElementById("forest-grove-list");
+      groveList.innerHTML = TREE_SPECIES.map(sp => {
+        const trees = bySpecies[sp.id] || [];
+        const groveGoalTotal = trees.reduce((acc, item) => acc + item.goalMins, 0);
+        const treesHtml = trees.length
+          ? trees.map(t => `
+              <div class="mini-tree-item" title="${sp.name} grown on ${t.date} • Goal: ${t.goalMins}m (Read: ${t.loggedMins}m)">
+                <svg viewBox="0 0 130 120" width="54" height="50">${buildTreeArtwork(sp.id, 5)}</svg>
+                <span class="mini-tree-goal">${fmtDuration(t.goalMins)}</span>
+                <span class="mini-tree-date">${t.date.slice(5)}</span>
+              </div>
+            `).join("")
+          : `<div class="empty-state" style="width:100%; padding:12px 6px;">No ${sp.name} trees grown yet. Reach 100% daily goal with ${sp.name} selected.</div>`;
+
+        return `
+          <div class="grove-card">
+            <div class="grove-header">
+              <div class="grove-title">
+                <span>${sp.name} Grove</span>
+                <span class="grove-count-pill">${trees.length}</span>
+              </div>
+              <span class="subtitle">Goal time: ${fmtDuration(groveGoalTotal)}</span>
+            </div>
+            <div class="grove-trees-strip">${treesHtml}</div>
+          </div>
+        `;
+      }).join("");
     }
 
     // --- Streaks & Daily Goal ---
@@ -1481,6 +1927,7 @@
       const rawPct = (effectiveTodayMins / goalMins) * 100;
       const pctDisplay = Math.min(100, Math.round(rawPct));
       const barWidth = Math.min(100, rawPct);
+      const species = getActiveTodaySpecies();
 
       const { current, best } = computeStreaks(effectiveTodayMins);
 
@@ -1492,7 +1939,8 @@
       const shownMins = Math.floor(effectiveTodayMins);
       document.getElementById("today-goal-text").textContent = `${shownMins}m / ${goalMins}m`;
 
-      renderTree(effectiveTodayMins, goalMins);
+      renderTree(effectiveTodayMins, goalMins, species);
+      renderForestTab();
     }
 
     // --- Line Chart Renderer ---
@@ -1876,6 +2324,7 @@
         state.timer.startedDate = todayStr(0);
         state.timer.accumulatedMs = 0;
         state.timer.lastTickAt = Date.now();
+        state.daySpecies[todayStr(0)] = getActiveTodaySpecies();
       } else if (state.timer.status === "running") {
         state.timer.accumulatedMs = getElapsedMs();
         state.timer.lastTickAt = null;
@@ -1909,6 +2358,26 @@
         updateTimerUI();
       }
     }, 1000);
+
+    // Main Tab Switcher
+    document.querySelectorAll("#main-tabs .main-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll("#main-tabs .main-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === activeTab));
+        document.getElementById("tab-tracker").classList.toggle("active", activeTab === "tracker");
+        document.getElementById("tab-forest").classList.toggle("active", activeTab === "forest");
+        if (activeTab === "forest") renderForestTab();
+      });
+    });
+
+    // Tree Species Dropdown
+    document.getElementById("tree-species-select").addEventListener("change", (e) => {
+      const sp = e.target.value;
+      state.settings.treeSpecies = sp;
+      state.daySpecies[todayStr(0)] = sp;
+      saveState();
+      syncDailyGoalAndTree();
+    });
 
     // --- Modals & Forms ---
     function populateBookSelect(selectedId = "") {
@@ -1990,6 +2459,10 @@
           }
           if (bk.status === "havent_read") bk.status = "reading";
         }
+      }
+
+      if (!state.daySpecies[date]) {
+        state.daySpecies[date] = state.settings.treeSpecies || "oak";
       }
 
       state.sessions.push({
@@ -2178,6 +2651,7 @@
             const def = defaultState();
             state = {
               settings: { ...def.settings, ...(imported.settings || {}) },
+              daySpecies: (imported.daySpecies && typeof imported.daySpecies === "object") ? imported.daySpecies : {},
               books: Array.isArray(imported.books) ? imported.books : [],
               sessions: imported.sessions,
               timer: def.timer
@@ -2202,6 +2676,7 @@
       const goalMins = Math.max(1, Number(state.settings.dailyGoalMins) || 60);
       document.getElementById("quick-daily-mins").value = goalMins;
       document.getElementById("session-target-mins").value = state.settings.sessionGoalMins;
+      document.getElementById("tree-species-select").value = getActiveTodaySpecies();
 
       updateTimerUI();
       renderBookshelf();
