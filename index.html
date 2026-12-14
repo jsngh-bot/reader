@@ -1674,15 +1674,46 @@
     </section>
 
     <!-- My Bookshelf / Library -->
-    <section class="card"><div class="card-header"><span class="card-title">My Bookshelf</span><button class="btn btn-secondary btn-sm" id="open-add-book-btn">+ Add Book</button></div><div class="shelf-tools"><button type="button" class="btn btn-secondary btn-sm" id="add-custom-shelf-btn">+ Add Shelf</button><span class="subtitle">Drag books to reorder</span></div><div class="bookshelf-tabs" id="bookshelf-tabs"></div><div class="bookshelf-list" id="bookshelf-list"></div></section>
-    <section class="card" id="wishlist-section"><div class="card-header"><span class="card-title">My Dream Library (Wishlist)</span><button class="btn btn-secondary btn-sm" id="open-add-wishlist-btn">+ Add Book</button></div><div class="subtitle" style="margin-bottom:9px;">Books you want to own or read in the future. Drag to arrange your list.</div><div id="wishlist-list"></div></section>
+    <section class="card" id="bookshelf-card">
+      <div class="card-header" id="bookshelf-card-header">
+        <span class="card-title">My Bookshelf</span>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <button class="btn btn-secondary btn-sm" id="open-add-book-btn" type="button">+ Add Book</button>
+          <button type="button" class="collapse-toggle-btn" id="toggle-bookshelf-btn" aria-expanded="true">Minimize ▴</button>
+        </div>
+      </div>
+      <div class="collapsible-body" id="bookshelf-body">
+        <div class="shelf-tools"><button type="button" class="btn btn-secondary btn-sm" id="add-custom-shelf-btn">+ Add Shelf</button><span class="subtitle">Drag books to reorder</span></div>
+        <div class="bookshelf-tabs" id="bookshelf-tabs"></div>
+        <div class="bookshelf-list" id="bookshelf-list"></div>
+      </div>
+    </section>
+
+    <!-- My Dream Library (Wishlist) -->
+    <section class="card" id="wishlist-section">
+      <div class="card-header" id="wishlist-card-header">
+        <span class="card-title">My Dream Library (Wishlist)</span>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <button class="btn btn-secondary btn-sm" id="open-add-wishlist-btn" type="button">+ Add Book</button>
+          <button type="button" class="collapse-toggle-btn" id="toggle-wishlist-btn" aria-expanded="true">Minimize ▴</button>
+        </div>
+      </div>
+      <div class="collapsible-body" id="wishlist-body">
+        <div class="subtitle" style="margin-bottom:9px;">Books you want to own or read in the future. Drag to arrange your list.</div>
+        <div id="wishlist-list"></div>
+      </div>
+    </section>
 
     <!-- Multi-Timeframe Tallies + Line Graph -->
-    <section class="card">
-      <div class="card-header">
+    <section class="card" id="tallies-card">
+      <div class="card-header" id="tallies-card-header">
         <span class="card-title">Reading Tallies</span>
-        <span class="subtitle" id="tally-range-label">Today</span>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span class="subtitle" id="tally-range-label">Today</span>
+          <button type="button" class="collapse-toggle-btn" id="toggle-tallies-btn" aria-expanded="true">Minimize ▴</button>
+        </div>
       </div>
+      <div class="collapsible-body" id="tallies-body">
 
       <div class="timeframe-tabs" id="timeframe-tabs">
         <button class="tf-btn active" data-tf="day">Day</button>
@@ -1732,16 +1763,35 @@
         <div class="dist-chip"><span class="lbl">Evening</span><span class="val" id="tod-evening">0m</span></div>
         <div class="dist-chip"><span class="lbl">Night</span><span class="val" id="tod-night">0m</span></div>
       </div>
+    
+      </div>
     </section>
 
-    <!-- Achievements (Minimized by Default) -->
+    <!-- Recent Sessions (Below Tallies) -->
+    <section class="card" id="recents-card">
+      <div class="card-header is-collapsed" id="recents-card-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="card-title">Recent Sessions</span>
+          <span class="subtitle" id="total-logged-count">0 total</span>
+        </div>
+        <button type="button" class="collapse-toggle-btn" id="toggle-recents-btn" aria-expanded="false">Maximize ▾</button>
+      </div>
+      <div class="collapsible-body collapsed" id="recents-body">
+        <div class="session-search-bar">
+          <input type="search" id="session-search-input" placeholder="Search sessions, books, chapters, or notes..." aria-label="Search reading sessions" />
+        </div>
+        <div class="session-list" id="session-list"></div>
+      </div>
+    </section>
+
+    <!-- Achievements (Very Bottom Window) -->
     <section class="card" id="achievements-card">
       <div class="card-header is-collapsed" id="achievements-card-header">
         <div style="display:flex; align-items:center; gap:8px;">
           <span class="card-title">Achievements</span>
-          <span class="grove-count-pill" id="ach-summary-pill">0 / 24</span>
+          <span class="grove-count-pill" id="ach-summary-pill">0 / 28</span>
         </div>
-        <button type="button" class="collapse-toggle-btn" id="toggle-achievements-btn" aria-expanded="false">Expand ▾</button>
+        <button type="button" class="collapse-toggle-btn" id="toggle-achievements-btn" aria-expanded="false">Maximize ▾</button>
       </div>
       <div class="collapsible-body collapsed" id="achievements-body">
         <div class="ach-filter-bar">
@@ -1756,22 +1806,13 @@
       </div>
     </section>
 
-    <!-- Recent Sessions (Minimized by Default) -->
-    <section class="card" id="recents-card">
-      <div class="card-header is-collapsed" id="recents-card-header">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span class="card-title">Recent Sessions</span>
-          <span class="subtitle" id="total-logged-count">0 total</span>
-        </div>
-        <button type="button" class="collapse-toggle-btn" id="toggle-recents-btn" aria-expanded="false">Expand ▾</button>
-      </div>
-      <div class="collapsible-body collapsed" id="recents-body">
-        <div class="session-search-bar">
-          <input type="search" id="session-search-input" placeholder="Search sessions, books, chapters, or notes..." aria-label="Search reading sessions" />
-        </div>
-        <div class="session-list" id="session-list"></div>
-      </div>
-    </section>
+
+
+
+
+
+
+
   </div>
 
   <!-- TAB 2: FOREST -->
@@ -2219,11 +2260,11 @@
     ];
 
     const INSECT_SPECIES = [
-      { id: "monarch_butterfly", name: "Monarch Butterfly", stages: ["Egg", "Larva / Nymph", "Pupa / Sub-adult", "Adult"], groupWord: "Flutter" },
-      { id: "hercules_beetle", name: "Hercules Beetle", stages: ["Egg", "Larva / Nymph", "Pupa / Sub-adult", "Adult"], groupWord: "Colony" },
-      { id: "orchid_mantis", name: "Orchid Mantis", stages: ["Egg", "Larva / Nymph", "Pupa / Sub-adult", "Adult"], groupWord: "Garden" },
-      { id: "periodical_cicada", name: "Periodical Cicada", stages: ["Egg", "Larva / Nymph", "Pupa / Sub-adult", "Adult"], groupWord: "Brood" },
-      { id: "blue_morpho_butterfly", name: "Blue Morpho Butterfly", stages: ["Egg", "Larva / Nymph", "Pupa / Sub-adult", "Adult"], groupWord: "Flutter" }
+      { id: "monarch_butterfly", name: "Monarch Butterfly", stages: ["Egg", "Larva", "Pupa", "Adult"], groupWord: "Flutter" },
+      { id: "hercules_beetle", name: "Hercules Beetle", stages: ["Egg", "Larva", "Pupa", "Adult"], groupWord: "Colony" },
+      { id: "orchid_mantis", name: "Orchid Mantis", stages: ["Egg", "Nymph", "Sub-adult", "Adult"], groupWord: "Garden" },
+      { id: "periodical_cicada", name: "Periodical Cicada", stages: ["Egg", "Nymph", "Sub-adult", "Adult"], groupWord: "Brood" },
+      { id: "blue_morpho_butterfly", name: "Blue Morpho Butterfly", stages: ["Egg", "Larva", "Pupa", "Adult"], groupWord: "Flutter" }
     ];
 
     function todayStr(offsetDays = 0) {
@@ -2262,8 +2303,11 @@
           celebratedDays: {}
         },
         ui: {
-          achievementsExpanded: false,
-          recentsExpanded: false
+          bookshelfExpanded: true,
+          wishlistExpanded: true,
+          talliesExpanded: true,
+          recentsExpanded: false,
+          achievementsExpanded: false
         },
         timer: {
           status: "idle",
@@ -2329,8 +2373,11 @@
             celebratedDays: (parsedAch.celebratedDays && typeof parsedAch.celebratedDays === "object") ? { ...parsedAch.celebratedDays } : {}
           },
           ui: {
-            achievementsExpanded: Boolean(parsedUi.achievementsExpanded),
-            recentsExpanded: Boolean(parsedUi.recentsExpanded)
+            bookshelfExpanded: parsedUi.bookshelfExpanded !== undefined ? Boolean(parsedUi.bookshelfExpanded) : true,
+            wishlistExpanded: parsedUi.wishlistExpanded !== undefined ? Boolean(parsedUi.wishlistExpanded) : true,
+            talliesExpanded: parsedUi.talliesExpanded !== undefined ? Boolean(parsedUi.talliesExpanded) : true,
+            recentsExpanded: Boolean(parsedUi.recentsExpanded),
+            achievementsExpanded: Boolean(parsedUi.achievementsExpanded)
           },
           timer: { ...def.timer, ...(parsed.timer || {}) }
         };
@@ -2821,17 +2868,12 @@
       `;
     }
 
-    // --- 7-Stage Bird Growth (Every 16.67%, Adult at 100%) ---
-    const STEP_PCT = 100 / 6;
-
+    // --- 5-Phase Bird Growth (0%, 25%, 50%, 75%, 100%) ---
     function getBirdStageIndex(ratio) {
-      if (ratio >= 1.0) return 7;
-      const pct = ratio * 100;
-      if (pct >= STEP_PCT * 5) return 6;
-      if (pct >= STEP_PCT * 4) return 5;
-      if (pct >= STEP_PCT * 3) return 4;
-      if (pct >= STEP_PCT * 2) return 3;
-      if (pct >= STEP_PCT * 1) return 2;
+      if (ratio >= 1.0) return 5;
+      if (ratio >= 0.75) return 4;
+      if (ratio >= 0.50) return 3;
+      if (ratio >= 0.25) return 2;
       return 1;
     }
 
@@ -2884,19 +2926,6 @@
       }
       if (stage === 4) {
         return perch + `
-          <polygon points="52,92 34,103 44,106 56,97" fill="${pal.dark}" />
-          <ellipse cx="64" cy="85" rx="16" ry="14" fill="${pal.body}" />
-          <ellipse cx="68" cy="87" rx="10" ry="10" fill="${pal.light}" />
-          <circle cx="74" cy="70" r="11" fill="${pal.body}" />
-          <circle cx="78" cy="68" r="2" fill="#0f172a" />
-          <polygon points="84,69 94,72 84,75" fill="${pal.beak}" />
-          <path d="M56 82 Q47 88 53 96" stroke="${pal.dark}" stroke-width="3.5" fill="none" stroke-linecap="round" />
-          <line x1="62" y1="99" x2="62" y2="105" stroke="${pal.beak}" stroke-width="2.5" stroke-linecap="round" />
-          <line x1="70" y1="99" x2="70" y2="105" stroke="${pal.beak}" stroke-width="2.5" stroke-linecap="round" />
-        `;
-      }
-      if (stage === 5) {
-        return perch + `
           <polygon points="52,88 28,104 42,107 57,94" fill="${pal.dark}" />
           <ellipse cx="64" cy="80" rx="17" ry="16" fill="${pal.body}" />
           <ellipse cx="69" cy="82" rx="10.5" ry="11.5" fill="${pal.light}" />
@@ -2907,20 +2936,6 @@
           <path d="M55 75 Q45 83 53 93" stroke="${pal.dark}" stroke-width="4" fill="none" stroke-linecap="round" />
           <line x1="62" y1="96" x2="62" y2="105" stroke="${pal.beak}" stroke-width="2.6" stroke-linecap="round" />
           <line x1="70" y1="96" x2="70" y2="105" stroke="${pal.beak}" stroke-width="2.6" stroke-linecap="round" />
-        `;
-      }
-      if (stage === 6) {
-        return perch + `
-          <polygon points="50,86 22,105 39,108 56,93" fill="${pal.dark}" />
-          <ellipse cx="64" cy="76" rx="18" ry="18" fill="${pal.body}" />
-          <ellipse cx="70" cy="78" rx="11" ry="13" fill="${pal.light}" />
-          <circle cx="74" cy="54" r="12" fill="${pal.light}" stroke="${pal.body}" stroke-width="1.5" />
-          <path d="M64 49 Q53 41 49 47 Q56 52 64 54" fill="${pal.accent}" />
-          <circle cx="78" cy="52" r="2.2" fill="#0f172a" />
-          <polygon points="86,52 99,56 86,60" fill="${pal.beak}" />
-          <path d="M54 70 Q43 79 52 91" stroke="${pal.dark}" stroke-width="4.4" fill="none" stroke-linecap="round" />
-          <line x1="62" y1="94" x2="62" y2="105" stroke="${pal.beak}" stroke-width="2.8" stroke-linecap="round" />
-          <line x1="70" y1="94" x2="70" y2="105" stroke="${pal.beak}" stroke-width="2.8" stroke-linecap="round" />
         `;
       }
       if (species === "flamingo") {
@@ -3298,11 +3313,9 @@
         const spName = getBirdSpeciesName(companion.species);
         return [
           { name: "Egg", thresholdPct: 0 },
-          { name: "Hatchling", thresholdPct: 17 },
-          { name: "Nestling", thresholdPct: 33 },
+          { name: "Hatchling", thresholdPct: 25 },
           { name: "Fledgling", thresholdPct: 50 },
-          { name: "Juvenile", thresholdPct: 67 },
-          { name: "Sub-adult", thresholdPct: 83 },
+          { name: "Juvenile", thresholdPct: 75 },
           { name: `Adult ${spName}`, thresholdPct: 100 }
         ];
       }
@@ -3326,9 +3339,9 @@
       if (companion.kind === "insect") {
         const meta = INSECT_SPECIES.find(sp => sp.id === companion.species) || INSECT_SPECIES[0];
         return [
-          { name: "Egg", thresholdPct: 0 },
-          { name: "Larva / Nymph", thresholdPct: 33 },
-          { name: "Pupa / Sub-adult", thresholdPct: 67 },
+          { name: meta.stages[0], thresholdPct: 0 },
+          { name: meta.stages[1], thresholdPct: 33 },
+          { name: meta.stages[2], thresholdPct: 67 },
           { name: `Adult ${meta.name}`, thresholdPct: 100 }
         ];
       }
@@ -3393,11 +3406,9 @@
         const birdStageNames = {
           1: "1. Egg",
           2: "2. Hatchling",
-          3: "3. Nestling",
-          4: "4. Fledgling",
-          5: "5. Juvenile",
-          6: "6. Sub-adult",
-          7: `7. Adult ${spName}`
+          3: "3. Fledgling",
+          4: "4. Juvenile",
+          5: `5. Adult ${spName}`
         };
         box.classList.add("bird-mode");
         label.textContent = birdStageNames[stage];
@@ -3563,7 +3574,7 @@
         const birdsHtml = list.length
           ? list.map(b => `
               <div class="mini-tree-item" title="${sp.name} raised on ${b.date} • Goal: ${b.goalMins}m (Read: ${b.loggedMins}m)">
-                <svg viewBox="0 0 130 120" width="54" height="50">${buildBirdArtwork(sp.id, 7)}</svg>
+                <svg viewBox="0 0 130 120" width="54" height="50">${buildBirdArtwork(sp.id, 5)}</svg>
                 <span class="mini-tree-goal">${fmtDuration(b.goalMins)}</span>
                 <span class="mini-tree-date">${b.date.slice(5)}</span>
               </div>
@@ -4131,36 +4142,52 @@
       });
     });
 
-    // --- Collapsible Sections (Achievements & Recents minimized by default) ---
-    function syncCollapsibleUI() {
-      const achExp = Boolean(state.ui.achievementsExpanded);
-      const recExp = Boolean(state.ui.recentsExpanded);
-
-      const achBody = document.getElementById("achievements-body");
-      const achHeader = document.getElementById("achievements-card-header");
-      const achBtn = document.getElementById("toggle-achievements-btn");
-      achBody.classList.toggle("collapsed", !achExp);
-      achHeader.classList.toggle("is-collapsed", !achExp);
-      achBtn.textContent = achExp ? "Minimize ▴" : "Expand ▾";
-      achBtn.setAttribute("aria-expanded", String(achExp));
-
-      const recBody = document.getElementById("recents-body");
-      const recHeader = document.getElementById("recents-card-header");
-      const recBtn = document.getElementById("toggle-recents-btn");
-      recBody.classList.toggle("collapsed", !recExp);
-      recHeader.classList.toggle("is-collapsed", !recExp);
-      recBtn.textContent = recExp ? "Minimize ▴" : "Expand ▾";
-      recBtn.setAttribute("aria-expanded", String(recExp));
+    // --- Collapsible Sections (Bookshelf, Wish List, Tallies, Recents, Achievements) ---
+    function applyWindowCollapse(bodyId, headerId, btnId, isExpanded) {
+      const body = document.getElementById(bodyId);
+      const header = document.getElementById(headerId);
+      const btn = document.getElementById(btnId);
+      if (!body || !header || !btn) return;
+      body.classList.toggle("collapsed", !isExpanded);
+      header.classList.toggle("is-collapsed", !isExpanded);
+      btn.textContent = isExpanded ? "Minimize ▴" : "Maximize ▾";
+      btn.setAttribute("aria-expanded", String(isExpanded));
     }
 
-    document.getElementById("toggle-achievements-btn").addEventListener("click", () => {
-      state.ui.achievementsExpanded = !state.ui.achievementsExpanded;
+    function syncCollapsibleUI() {
+      applyWindowCollapse("bookshelf-body", "bookshelf-card-header", "toggle-bookshelf-btn", state.ui.bookshelfExpanded !== false);
+      applyWindowCollapse("wishlist-body", "wishlist-card-header", "toggle-wishlist-btn", state.ui.wishlistExpanded !== false);
+      applyWindowCollapse("tallies-body", "tallies-card-header", "toggle-tallies-btn", state.ui.talliesExpanded !== false);
+      applyWindowCollapse("recents-body", "recents-card-header", "toggle-recents-btn", Boolean(state.ui.recentsExpanded));
+      applyWindowCollapse("achievements-body", "achievements-card-header", "toggle-achievements-btn", Boolean(state.ui.achievementsExpanded));
+    }
+
+    document.getElementById("toggle-bookshelf-btn").addEventListener("click", () => {
+      state.ui.bookshelfExpanded = !(state.ui.bookshelfExpanded !== false);
+      saveState();
+      syncCollapsibleUI();
+    });
+
+    document.getElementById("toggle-wishlist-btn").addEventListener("click", () => {
+      state.ui.wishlistExpanded = !(state.ui.wishlistExpanded !== false);
+      saveState();
+      syncCollapsibleUI();
+    });
+
+    document.getElementById("toggle-tallies-btn").addEventListener("click", () => {
+      state.ui.talliesExpanded = !(state.ui.talliesExpanded !== false);
       saveState();
       syncCollapsibleUI();
     });
 
     document.getElementById("toggle-recents-btn").addEventListener("click", () => {
       state.ui.recentsExpanded = !state.ui.recentsExpanded;
+      saveState();
+      syncCollapsibleUI();
+    });
+
+    document.getElementById("toggle-achievements-btn").addEventListener("click", () => {
+      state.ui.achievementsExpanded = !state.ui.achievementsExpanded;
       saveState();
       syncCollapsibleUI();
     });
