@@ -27,8 +27,6 @@
       --red-dim: rgba(239, 68, 68, 0.14);
       --cyan: #06b6d4;
       --cyan-dim: rgba(6, 182, 212, 0.16);
-      --lime: #84cc16;
-      --lime-dim: rgba(132, 204, 22, 0.16);
       --radius: 14px;
     }
 
@@ -45,7 +43,7 @@
       color: var(--text);
       line-height: 1.45;
       padding: 14px 14px 92px;
-      max-width: 560px;
+      max-width: 540px;
       margin: 0 auto;
     }
 
@@ -109,7 +107,7 @@
       transform: scale(0.97);
     }
 
-    /* Main Page Tabs (Tracker / Forest / Aviary / Pasture / Marine / Insectarium) */
+    /* Main Page Tabs (Tracker / Forest / Aviary / Pasture / Marine / Insects) */
     .main-tabs {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -117,7 +115,7 @@
       border: 1px solid var(--border);
       padding: 3px;
       border-radius: 12px;
-      gap: 2px;
+      gap: 3px;
       margin-bottom: 12px;
     }
 
@@ -127,13 +125,13 @@
       color: var(--text-muted);
       padding: 7px 2px;
       border-radius: 9px;
-      font-size: 0.62rem;
+      font-size: 0.68rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
       white-space: nowrap;
       min-width: 0;
     }
@@ -197,16 +195,15 @@
       padding: 2px;
       gap: 2px;
       border: 1px solid var(--border);
-      flex-wrap: wrap;
     }
 
     .kind-btn {
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 4px 6px;
+      padding: 4px 7px;
       border-radius: 6px;
       cursor: pointer;
     }
@@ -232,7 +229,7 @@
 
     .species-select {
       width: auto;
-      min-width: 132px;
+      min-width: 126px;
       padding: 5px 7px;
       font-size: 0.74rem;
       font-weight: 700;
@@ -278,16 +275,11 @@
       border-color: rgba(6, 182, 212, 0.38);
     }
 
-    .tree-stage-box.insect-mode {
-      background: radial-gradient(circle at 50% 72%, rgba(132, 204, 22, 0.18), rgba(15, 23, 42, 0.94));
-      border-color: rgba(132, 204, 22, 0.36);
-    }
-
     .tree-stage-tag {
       position: absolute;
       top: 6px;
       left: 6px;
-      font-size: 0.56rem;
+      font-size: 0.58rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.02em;
@@ -315,11 +307,6 @@
     .tree-stage-box.aqua-mode .tree-stage-tag {
       color: #67e8f9;
       border-color: rgba(6, 182, 212, 0.42);
-    }
-
-    .tree-stage-box.insect-mode .tree-stage-tag {
-      color: #bef264;
-      border-color: rgba(132, 204, 22, 0.42);
     }
 
     .tree-info-col {
@@ -447,9 +434,9 @@
     }
 
     .grove-count-pill {
-      font-size: 0.58rem;
+      font-size: 0.62rem;
       font-weight: 800;
-      padding: 1px 4px;
+      padding: 1px 5px;
       border-radius: 999px;
       background: var(--green-dim);
       color: var(--green);
@@ -470,10 +457,10 @@
       color: #67e8f9;
     }
 
-    .grove-count-pill.insect-pill {
-      background: var(--lime-dim);
-      color: #bef264;
-    }
+    .grove-count-pill.insect-pill { background: rgba(217, 119, 6, 0.16); color: #fbbf24; }
+    .tree-stage-box.insect-mode { background: radial-gradient(circle at 50% 75%, rgba(217,119,6,.18), rgba(15,23,42,.94)); border-color: rgba(217,119,6,.38); }
+    .tree-stage-box.insect-mode .tree-stage-tag { color: #fbbf24; border-color: rgba(217,119,6,.4); }
+    .grove-trees-strip.insect-strip { background: radial-gradient(circle at 50% 85%, rgba(217,119,6,.14), rgba(15,23,42,.88)); border-color: rgba(217,119,6,.28); }
 
     .grove-trees-strip {
       display: flex;
@@ -500,11 +487,6 @@
     .grove-trees-strip.marine-strip {
       background: radial-gradient(circle at 50% 65%, rgba(6, 182, 212, 0.18), rgba(8, 26, 48, 0.9));
       border-color: rgba(6, 182, 212, 0.32);
-    }
-
-    .grove-trees-strip.insect-strip {
-      background: radial-gradient(circle at 50% 72%, rgba(132, 204, 22, 0.16), rgba(15, 23, 42, 0.9));
-      border-color: rgba(132, 204, 22, 0.32);
     }
 
     .mini-tree-item {
@@ -1140,9 +1122,9 @@
       <span>Marine</span>
       <span class="grove-count-pill aqua-pill" id="header-marine-count">0</span>
     </button>
-    <button type="button" class="main-tab-btn" data-tab="insectarium">
+    <button type="button" class="main-tab-btn" data-tab="insects">
       <span>Insects</span>
-      <span class="grove-count-pill insect-pill" id="header-insect-count">0</span>
+      <span class="grove-count-pill insect-pill" id="header-insects-count">0</span>
     </button>
   </nav>
 
@@ -1437,35 +1419,22 @@
     </section>
   </div>
 
-  <!-- TAB 6: INSECTARIUM -->
-  <div id="tab-insectarium" class="tab-panel">
+  <!-- TAB 6: INSECTS -->
+  <div id="tab-insects" class="tab-panel">
     <section class="card">
       <div class="card-header">
-        <span class="card-title">Your Insectarium Overview</span>
+        <span class="card-title">Your Insect Conservatory</span>
         <span class="subtitle">100% Daily Goal = 1 Adult Insect</span>
       </div>
       <div class="forest-summary-grid">
-        <div class="forest-stat">
-          <span class="stat-label">Adult Insects</span>
-          <span class="stat-val" id="insect-total-animals" style="color: #bef264;">0</span>
-        </div>
-        <div class="forest-stat">
-          <span class="stat-label">Species Raised</span>
-          <span class="stat-val" id="insect-species-count" style="color: var(--green);">0 / 5</span>
-        </div>
-        <div class="forest-stat">
-          <span class="stat-label">Goal Time Invested</span>
-          <span class="stat-val" id="insect-total-goal-time" style="color: var(--amber);">0m</span>
-        </div>
+        <div class="forest-stat"><span class="stat-label">Adult Insects</span><span class="stat-val" id="insects-total-count" style="color:#fbbf24;">0</span></div>
+        <div class="forest-stat"><span class="stat-label">Species Raised</span><span class="stat-val" id="insects-species-count" style="color:var(--green);">0 / 5</span></div>
+        <div class="forest-stat"><span class="stat-label">Goal Time Invested</span><span class="stat-val" id="insects-total-goal-time" style="color:var(--amber);">0m</span></div>
       </div>
     </section>
-
     <section class="card">
-      <div class="card-header">
-        <span class="card-title">Habitats by Insect Species</span>
-        <span class="subtitle" id="insect-subtitle-count">0 insects total</span>
-      </div>
-      <div class="forest-grove-list" id="insect-habitat-list"></div>
+      <div class="card-header"><span class="card-title">Species by Insect</span><span class="subtitle" id="insects-subtitle-count">0 insects total</span></div>
+      <div class="forest-grove-list" id="insects-species-list"></div>
     </section>
   </div>
 
@@ -1653,7 +1622,7 @@
 
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         const swCode = `
-          const CACHE = 'readlog-v10';
+          const CACHE = 'readlog-v9';
           self.addEventListener('install', e => {
             e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])));
             self.skipWaiting();
@@ -1678,8 +1647,8 @@
     })();
 
     // --- Storage & State ---
-    const STORAGE_KEY = "readlog_v10_data";
-    const LEGACY_KEYS = ["readlog_v9_data", "readlog_v8_data", "readlog_v7_data", "readlog_v6_data", "readlog_v5_data", "readlog_v4_data", "readlog_v3_data", "readlog_v2_data", "readlog_v1_data"];
+    const STORAGE_KEY = "readlog_v9_data";
+    const LEGACY_KEYS = ["readlog_v8_data", "readlog_v7_data", "readlog_v6_data", "readlog_v5_data", "readlog_v4_data", "readlog_v3_data", "readlog_v2_data", "readlog_v1_data"];
 
     const TREE_SPECIES = [
       { id: "oak", name: "Oak" },
@@ -1714,11 +1683,11 @@
     ];
 
     const INSECT_SPECIES = [
-      { id: "monarch_butterfly", name: "Monarch Butterfly", stages: ["Egg", "Larva / Nymph", "Pupa / Sub-adult", "Adult"], groupWord: "Roost" },
-      { id: "hercules_beetle", name: "Hercules Beetle", stages: ["Egg", "Larva / Nymph", "Pupa / Sub-adult", "Adult"], groupWord: "Log" },
-      { id: "orchid_mantis", name: "Orchid Mantis", stages: ["Egg", "Larva / Nymph", "Pupa / Sub-adult", "Adult"], groupWord: "Blossom" },
-      { id: "periodical_cicada", name: "Periodical Cicada", stages: ["Egg", "Larva / Nymph", "Pupa / Sub-adult", "Adult"], groupWord: "Chorus" },
-      { id: "blue_morpho_butterfly", name: "Blue Morpho Butterfly", stages: ["Egg", "Larva / Nymph", "Pupa / Sub-adult", "Adult"], groupWord: "Canopy" }
+      { id: "monarch_butterfly", name: "Monarch Butterfly", stages: ["Egg", "Larva / Nymph", "Pupa / Sub-adult", "Adult"], groupWord: "Flutter" },
+      { id: "hercules_beetle", name: "Hercules Beetle", stages: ["Egg", "Larva / Nymph", "Pupa / Sub-adult", "Adult"], groupWord: "Colony" },
+      { id: "orchid_mantis", name: "Orchid Mantis", stages: ["Egg", "Larva / Nymph", "Pupa / Sub-adult", "Adult"], groupWord: "Garden" },
+      { id: "periodical_cicada", name: "Periodical Cicada", stages: ["Egg", "Larva / Nymph", "Pupa / Sub-adult", "Adult"], groupWord: "Brood" },
+      { id: "blue_morpho_butterfly", name: "Blue Morpho Butterfly", stages: ["Egg", "Larva / Nymph", "Pupa / Sub-adult", "Adult"], groupWord: "Flutter" }
     ];
 
     function todayStr(offsetDays = 0) {
@@ -1738,7 +1707,7 @@
           dailyGoalMins: 60,
           dailyGoalPages: 10,
           sessionGoalMins: 20,
-          companionKind: "tree", // tree | bird | farm | aqua | insect
+          companionKind: "tree", // tree | bird | farm | aqua
           treeSpecies: "oak",
           birdSpecies: "philippine_eagle",
           farmSpecies: "carabao",
@@ -1787,7 +1756,7 @@
         const validBirds = new Set(BIRD_SPECIES.map(b => b.id));
         const validFarm = new Set(FARM_SPECIES.map(f => f.id));
         const validAqua = new Set(AQUA_SPECIES.map(a => a.id));
-        const validInsect = new Set(INSECT_SPECIES.map(i => i.id));
+        const validInsects = new Set(INSECT_SPECIES.map(a => a.id));
 
         const mergedSettings = { ...def.settings, ...(parsed.settings || {}) };
         if (!["tree", "bird", "farm", "aqua", "insect"].includes(mergedSettings.companionKind)) mergedSettings.companionKind = "tree";
@@ -1795,7 +1764,7 @@
         if (!validBirds.has(mergedSettings.birdSpecies)) mergedSettings.birdSpecies = "philippine_eagle";
         if (!validFarm.has(mergedSettings.farmSpecies)) mergedSettings.farmSpecies = "carabao";
         if (!validAqua.has(mergedSettings.aquaSpecies)) mergedSettings.aquaSpecies = "clownfish";
-        if (!validInsect.has(mergedSettings.insectSpecies)) mergedSettings.insectSpecies = "monarch_butterfly";
+        if (!validInsects.has(mergedSettings.insectSpecies)) mergedSettings.insectSpecies = "monarch_butterfly";
 
         const dayCompanions = (parsed.dayCompanions && typeof parsed.dayCompanions === "object")
           ? { ...parsed.dayCompanions }
@@ -1844,10 +1813,6 @@
 
     function getAquaSpeciesMeta(id) {
       return AQUA_SPECIES.find(a => a.id === id) || AQUA_SPECIES[0];
-    }
-
-    function getInsectSpeciesMeta(id) {
-      return INSECT_SPECIES.find(i => i.id === id) || INSECT_SPECIES[0];
     }
 
     function getDefaultSpeciesForKind(kind) {
@@ -2408,14 +2373,14 @@
     }
 
     // --- 4-Stage Aquatic Animal Growth (Next Phase Every 33.33%, Adult at 100%) ---
-    const AQUA_STEP_PCT = 100 / 3;
+    const AQUA_STEP_PCT = 100 / 3; // 33.3333...%
 
     function getAquaStageIndex(ratio) {
       if (ratio >= 1.0) return 4;
       const pct = ratio * 100;
-      if (pct >= AQUA_STEP_PCT * 2) return 3;
-      if (pct >= AQUA_STEP_PCT) return 2;
-      return 1;
+      if (pct >= AQUA_STEP_PCT * 2) return 3; // >= 66.67%
+      if (pct >= AQUA_STEP_PCT) return 2;     // >= 33.33%
+      return 1;                               // < 33.33%
     }
 
     function buildAquaArtwork(species, stage) {
@@ -2426,6 +2391,7 @@
         <circle cx="98" cy="34" r="1.4" fill="rgba(103,232,249,0.25)" />
       `;
 
+      // Stage 1 (< 33.33%): Egg / Gestation / Ovoviviparous
       if (stage === 1) {
         if (species === "clownfish" || species === "seahorse") {
           const eggColor = species === "clownfish" ? "#fb923c" : "#fbbf24";
@@ -2438,6 +2404,7 @@
             <circle cx="65" cy="83" r="4.2" fill="${eggColor}" />
           `;
         }
+        // Gestation / Ovoviviparous womb silhouette
         const wombColor = species === "blue_whale" ? "#38bdf8" : species === "seal" ? "#94a3b8" : "#cbd5e1";
         return water + `
           <ellipse cx="65" cy="70" rx="26" ry="18" fill="rgba(14,116,144,0.28)" stroke="${wombColor}" stroke-width="1.5" stroke-dasharray="3,2" />
@@ -2446,6 +2413,7 @@
         `;
       }
 
+      // Stage 2 (33.33% to < 66.67%): Pelagic Larva / Pup / Newborn Fry / Calf / Pup
       if (stage === 2) {
         if (species === "clownfish") {
           return water + `
@@ -2470,6 +2438,7 @@
         `;
       }
 
+      // Stage 3 (66.67% to < 100%): Juvenile / Weaner
       if (stage === 3) {
         if (species === "clownfish") {
           return water + `
@@ -2505,6 +2474,7 @@
             <circle cx="88" cy="68" r="2.1" fill="#0f172a" />
           `;
         }
+        // Seal weaner
         return water + `
           <ellipse cx="64" cy="72" rx="25" ry="13" fill="#94a3b8" />
           <polygon points="39,72 25,63 29,72 25,81" fill="#64748b" />
@@ -2513,6 +2483,7 @@
         `;
       }
 
+      // Stage 4 (100%+): Adult
       if (species === "clownfish") {
         return water + `
           <ellipse cx="66" cy="68" rx="26" ry="16" fill="#ea580c" stroke="#0f172a" stroke-width="1.3" />
@@ -2556,6 +2527,7 @@
           <circle cx="94" cy="66" r="2.4" fill="#0f172a" />
         `;
       }
+      // Adult Seal
       return water + `
         <ellipse cx="64" cy="70" rx="30" ry="15.5" fill="#64748b" stroke="#334155" stroke-width="1.3" />
         <ellipse cx="68" cy="74" rx="18" ry="8.5" fill="#cbd5e1" opacity="0.55" />
@@ -2567,171 +2539,31 @@
       `;
     }
 
-    // --- 4-Stage Insect Growth (Next Phase Every 33.33%, Adult at 100%) ---
+    // Four-stage insect growth: phase changes at 33.33%, 66.67%, and 100%.
     const INSECT_STEP_PCT = 100 / 3;
-
     function getInsectStageIndex(ratio) {
-      if (ratio >= 1.0) return 4;
-      const pct = ratio * 100;
-      if (pct >= INSECT_STEP_PCT * 2) return 3;
-      if (pct >= INSECT_STEP_PCT) return 2;
+      if (ratio >= 1) return 4;
+      if (ratio * 100 >= INSECT_STEP_PCT * 2) return 3;
+      if (ratio * 100 >= INSECT_STEP_PCT) return 2;
       return 1;
     }
 
     function buildInsectArtwork(species, stage) {
-      const ground = `
-        <ellipse cx="65" cy="112" rx="44" ry="5" fill="rgba(132,204,22,0.18)" />
-        <path d="M24 106 Q45 102 65 106 T106 106" stroke="rgba(132,204,22,0.28)" stroke-width="1.6" fill="none" />
-      `;
-
-      // Stage 1 (< 33.33%): Egg
-      if (stage === 1) {
-        const eggCol = species === "monarch_butterfly"
-          ? "#fde047"
-          : species === "hercules_beetle"
-            ? "#fef3c7"
-            : species === "orchid_mantis"
-              ? "#fbcfe8"
-              : species === "periodical_cicada"
-                ? "#e2e8f0"
-                : "#bae6fd";
-        const ribCol = species === "monarch_butterfly" ? "#f59e0b" : "#84cc16";
-        return ground + `
-          <ellipse cx="65" cy="78" rx="11" ry="15" fill="${eggCol}" stroke="${ribCol}" stroke-width="1.5" />
-          <line x1="65" y1="63" x2="65" y2="93" stroke="${ribCol}" stroke-width="1.1" opacity="0.7" />
-          <path d="M56 71 Q65 74 74 71 M55 78 Q65 81 75 78 M56 85 Q65 88 74 85" stroke="${ribCol}" stroke-width="1" fill="none" opacity="0.65" />
-          <circle cx="52" cy="92" r="5.5" fill="${eggCol}" fill-opacity="0.7" stroke="${ribCol}" stroke-width="1.1" />
-          <circle cx="78" cy="91" r="6" fill="${eggCol}" fill-opacity="0.7" stroke="${ribCol}" stroke-width="1.1" />
-        `;
-      }
-
-      // Stage 2 (33.33% to < 66.67%): Larva / Nymph
-      if (stage === 2) {
-        if (species === "monarch_butterfly") {
-          return ground + `
-            <path d="M28 84 Q42 74 56 83 T84 82 Q94 79 98 83" stroke="#1e293b" stroke-width="10" fill="none" stroke-linecap="round" />
-            <path d="M36 79 L36 88 M48 79 L48 88 M60 79 L60 88 M72 79 L72 88 M84 79 L84 88" stroke="#facc15" stroke-width="2.6" />
-            <line x1="96" y1="80" x2="104" y2="73" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" />
-            <line x1="97" y1="82" x2="106" y2="80" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" />
-            <line x1="32" y1="81" x2="22" y2="73" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" />
-          `;
-        }
-        if (species === "hercules_beetle") {
-          return ground + `
-            <path d="M34 86 C30 72, 44 62, 62 66 C78 70, 88 80, 82 92 C76 98, 56 96, 44 92" stroke="#fef3c7" stroke-width="13" fill="none" stroke-linecap="round" />
-            <path d="M34 86 C30 72, 44 62, 62 66 C78 70, 88 80, 82 92" stroke="#d97706" stroke-width="1.4" fill="none" stroke-dasharray="5,4" />
-            <circle cx="84" cy="88" r="5" fill="#92400e" />
-            <path d="M64 78 L66 87 M72 80 L74 89 M56 77 L55 86" stroke="#b45309" stroke-width="2" stroke-linecap="round" />
-          `;
-        }
-        const nymphCol = species === "orchid_mantis" ? "#f9a8d4" : species === "periodical_cicada" ? "#d97706" : "#38bdf8";
-        return ground + `
-          <ellipse cx="64" cy="80" rx="18" ry="9" fill="${nymphCol}" />
-          <circle cx="84" cy="77" r="7" fill="${nymphCol}" />
-          <path d="M78 73 L74 63 L83 68" stroke="${nymphCol}" stroke-width="2.2" fill="none" />
-          <path d="M56 88 L50 98 M66 88 L68 98 M86 83 L92 94" stroke="${nymphCol}" stroke-width="2" stroke-linecap="round" />
-          <circle cx="87" cy="75" r="1.6" fill="#0f172a" />
-        `;
-      }
-
-      // Stage 3 (66.67% to < 100%): Pupa / Sub-adult
-      if (stage === 3) {
-        if (species === "monarch_butterfly" || species === "blue_morpho_butterfly") {
-          const chrysalisCol = species === "monarch_butterfly" ? "#34d399" : "#2dd4bf";
-          return ground + `
-            <path d="M65 36 L65 52" stroke="#94a3b8" stroke-width="2" />
-            <path d="M54 54 C54 48, 76 48, 76 54 C79 68, 75 86, 65 94 C55 86, 51 68, 54 54 Z" fill="${chrysalisCol}" stroke="#047857" stroke-width="1.5" />
-            <path d="M56 62 Q65 65 74 62" stroke="#fbbf24" stroke-width="2" fill="none" />
-            <circle cx="60" cy="60" r="1.4" fill="#fbbf24" />
-            <circle cx="70" cy="60" r="1.4" fill="#fbbf24" />
-          `;
-        }
-        if (species === "hercules_beetle") {
-          return ground + `
-            <ellipse cx="64" cy="76" rx="22" ry="13" fill="#fde68a" stroke="#d97706" stroke-width="1.4" />
-            <path d="M84 72 Q98 64 104 68" stroke="#fde68a" stroke-width="4.5" fill="none" stroke-linecap="round" />
-            <path d="M52 86 L46 97 M64 88 L64 99 M76 86 L82 97" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" />
-          `;
-        }
-        const subCol = species === "orchid_mantis" ? "#f472b6" : "#ca8a04";
-        return ground + `
-          <ellipse cx="64" cy="76" rx="17" ry="10" fill="${subCol}" opacity="0.9" />
-          <path d="M50 72 L34 62 L44 80 Z" fill="#e2e8f0" opacity="0.55" />
-          <circle cx="83" cy="71" r="7" fill="${subCol}" />
-          <circle cx="86" cy="69" r="1.8" fill="#0f172a" />
-          <path d="M58 85 L52 98 M70 85 L74 98" stroke="${subCol}" stroke-width="2.2" stroke-linecap="round" />
-        `;
-      }
-
-      // Stage 4 (100%+): Adult
-      if (species === "monarch_butterfly") {
-        return ground + `
-          <path d="M62 66 C44 38, 14 40, 18 68 C20 82, 42 82, 62 72 Z" fill="#f97316" stroke="#0f172a" stroke-width="1.8" />
-          <path d="M68 66 C86 38, 116 40, 112 68 C110 82, 88 82, 68 72 Z" fill="#f97316" stroke="#0f172a" stroke-width="1.8" />
-          <path d="M62 72 C44 74, 30 88, 38 98 C46 104, 58 90, 63 76 Z" fill="#fb923c" stroke="#0f172a" stroke-width="1.6" />
-          <path d="M68 72 C86 74, 100 88, 92 98 C84 104, 72 90, 67 76 Z" fill="#fb923c" stroke="#0f172a" stroke-width="1.6" />
-          <circle cx="24" cy="52" r="1.5" fill="#ffffff" />
-          <circle cx="21" cy="60" r="1.5" fill="#ffffff" />
-          <circle cx="106" cy="52" r="1.5" fill="#ffffff" />
-          <circle cx="109" cy="60" r="1.5" fill="#ffffff" />
-          <rect x="63" y="56" width="4" height="34" rx="2" fill="#0f172a" />
-          <path d="M64 56 Q56 44 50 42 M66 56 Q74 44 80 42" stroke="#0f172a" stroke-width="1.5" fill="none" />
-        `;
-      }
-
-      if (species === "blue_morpho_butterfly") {
-        return ground + `
-          <path d="M62 66 C40 34, 10 38, 16 70 C19 84, 42 82, 62 72 Z" fill="#0284c7" stroke="#1e293b" stroke-width="1.8" />
-          <path d="M68 66 C90 34, 120 38, 114 70 C111 84, 88 82, 68 72 Z" fill="#0284c7" stroke="#1e293b" stroke-width="1.8" />
-          <path d="M62 66 C44 42, 20 45, 23 68 C25 79, 44 78, 62 71 Z" fill="#38bdf8" opacity="0.65" />
-          <path d="M68 66 C86 42, 110 45, 107 68 C105 79, 86 78, 68 71 Z" fill="#38bdf8" opacity="0.65" />
-          <path d="M62 72 C44 74, 30 88, 38 98 C46 104, 58 90, 63 76 Z" fill="#0369a1" stroke="#1e293b" stroke-width="1.6" />
-          <path d="M68 72 C86 74, 100 88, 92 98 C84 104, 72 90, 67 76 Z" fill="#0369a1" stroke="#1e293b" stroke-width="1.6" />
-          <circle cx="22" cy="48" r="1.5" fill="#ffffff" />
-          <circle cx="19" cy="57" r="1.5" fill="#ffffff" />
-          <circle cx="108" cy="48" r="1.5" fill="#ffffff" />
-          <circle cx="111" cy="57" r="1.5" fill="#ffffff" />
-          <rect x="63" y="56" width="4" height="34" rx="2" fill="#0f172a" />
-          <path d="M64 56 Q56 44 50 42 M66 56 Q74 44 80 42" stroke="#0f172a" stroke-width="1.5" fill="none" />
-        `;
-      }
-
-      if (species === "hercules_beetle") {
-        return ground + `
-          <ellipse cx="56" cy="76" rx="22" ry="14" fill="#eab308" stroke="#713f12" stroke-width="1.5" />
-          <circle cx="50" cy="71" r="2.2" fill="#451a03" />
-          <circle cx="60" cy="80" r="2.5" fill="#451a03" />
-          <circle cx="46" cy="81" r="1.8" fill="#451a03" />
-          <rect x="70" y="67" width="14" height="15" rx="4" fill="#1e293b" />
-          <path d="M82 69 Q104 54 114 58 Q106 67 84 73 Z" fill="#1e293b" />
-          <path d="M83 75 Q98 73 104 77 Q96 80 82 78 Z" fill="#0f172a" />
-          <path d="M44 89 L36 103 M56 90 L54 104 M76 82 L86 98" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" />
-        `;
-      }
-
-      if (species === "orchid_mantis") {
-        return ground + `
-          <path d="M44 74 Q64 68 82 72" stroke="#f472b6" stroke-width="6" fill="none" stroke-linecap="round" />
-          <ellipse cx="54" cy="74" rx="14" ry="7" transform="rotate(-12 54 74)" fill="#fbcfe8" stroke="#db2777" stroke-width="1.2" />
-          <path d="M42 74 L24 62 L32 82 Z" fill="#f9a8d4" opacity="0.7" />
-          <circle cx="85" cy="64" r="6.5" fill="#fdf2f8" stroke="#db2777" stroke-width="1.2" />
-          <ellipse cx="83" cy="62" rx="2.4" ry="1.8" fill="#ec4899" />
-          <ellipse cx="89" cy="62" rx="2.4" ry="1.8" fill="#ec4899" />
-          <path d="M84 70 L94 82 L86 88" stroke="#f472b6" stroke-width="2.6" fill="none" stroke-linecap="round" />
-          <path d="M52 80 L44 98 M64 78 L66 99" stroke="#db2777" stroke-width="2.2" stroke-linecap="round" />
-        `;
-      }
-
-      // Periodical Cicada
-      return ground + `
-        <ellipse cx="56" cy="76" rx="20" ry="11" fill="#1e293b" />
-        <path d="M56 67 L56 85 M62 68 L62 84" stroke="#f97316" stroke-width="2" />
-        <ellipse cx="78" cy="72" rx="9" ry="7" fill="#1e293b" />
-        <circle cx="84" cy="69" r="3" fill="#ef4444" />
-        <path d="M62 70 L24 52 L28 66 L58 75 Z" fill="#e2e8f0" fill-opacity="0.45" stroke="#94a3b8" stroke-width="1.2" />
-        <path d="M64 73 L32 64 L35 74 L60 77 Z" fill="#cbd5e1" fill-opacity="0.4" stroke="#94a3b8" stroke-width="1.1" />
-        <path d="M46 86 L38 100 M58 86 L56 101 M76 79 L84 95" stroke="#334155" stroke-width="2.2" stroke-linecap="round" />
-      `;
+      const colors = {
+        monarch_butterfly: ["#f97316", "#111827", "#fbbf24"],
+        hercules_beetle: ["#a16207", "#422006", "#facc15"],
+        orchid_mantis: ["#f9a8d4", "#fce7f3", "#86efac"],
+        periodical_cicada: ["#991b1b", "#111827", "#dc2626"],
+        blue_morpho_butterfly: ["#2563eb", "#172554", "#60a5fa"]
+      }[species] || ["#f59e0b", "#422006", "#fbbf24"];
+      const [main, dark, accent] = colors;
+      if (stage === 1) return `<ellipse cx="65" cy="77" rx="9" ry="12" fill="#fef3c7" stroke="${accent}" stroke-width="2"/><circle cx="65" cy="77" r="3" fill="${main}"/>`;
+      if (stage === 2) return `<path d="M28 78 Q38 54 52 70 Q66 49 78 70 Q91 54 102 77 Q85 96 65 87 Q45 98 28 78Z" fill="${main}" stroke="${dark}" stroke-width="2"/><path d="M40 78 Q65 65 91 79" stroke="${accent}" stroke-width="3" fill="none"/><circle cx="103" cy="76" r="3" fill="${dark}"/>`;
+      if (stage === 3) return `<path d="M65 31 C43 39 42 80 65 91 C88 80 87 39 65 31Z" fill="#84a98c" stroke="${dark}" stroke-width="2"/><path d="M65 34 L65 89 M52 49 L65 59 L78 49 M50 70 L65 78 L80 70" stroke="#d1fae5" stroke-width="1.8" fill="none"/>`;
+      if (species.includes("butterfly")) return `<path d="M63 66 C46 23 9 25 19 65 C24 88 48 86 63 72 C78 86 102 88 111 65 C121 25 84 23 67 66Z" fill="${main}" stroke="${dark}" stroke-width="2"/><path d="M65 62 C59 35 41 37 34 55 C45 52 51 65 63 72 M67 62 C75 35 93 37 100 55 C89 52 79 65 67 72" fill="${accent}" stroke="${dark}" stroke-width="1.5"/><path d="M65 58 L65 91" stroke="#1f2937" stroke-width="5"/><path d="M65 59 Q53 43 52 36 M65 59 Q77 43 78 36" stroke="#1f2937" stroke-width="1.8" fill="none"/>`;
+      if (species === "hercules_beetle") return `<ellipse cx="65" cy="70" rx="24" ry="28" fill="${main}" stroke="${dark}" stroke-width="2"/><path d="M65 43 Q65 22 77 18 Q79 34 68 48" stroke="${accent}" stroke-width="6" fill="none"/><path d="M65 48 L65 96 M44 58 L30 48 M43 76 L28 82 M86 58 L100 48 M87 76 L102 82" stroke="${dark}" stroke-width="4" stroke-linecap="round"/><circle cx="57" cy="51" r="2" fill="#fff"/><circle cx="73" cy="51" r="2" fill="#fff"/>`;
+      if (species === "orchid_mantis") return `<path d="M65 48 L65 93 M65 57 L42 42 L30 52 M65 57 L88 42 L100 52 M65 68 L45 83 M65 68 L85 83" stroke="#86efac" stroke-width="5" stroke-linecap="round" fill="none"/><ellipse cx="65" cy="61" rx="10" ry="18" fill="${main}"/><ellipse cx="65" cy="38" rx="12" ry="10" fill="${main}"/><path d="M52 38 Q34 16 29 36 Q41 46 52 43 M78 38 Q96 16 101 36 Q89 46 78 43" fill="#fce7f3" stroke="${dark}" stroke-width="1.5"/><circle cx="60" cy="37" r="2" fill="${dark}"/><circle cx="70" cy="37" r="2" fill="${dark}"/>`;
+      return `<ellipse cx="65" cy="65" rx="15" ry="28" fill="${main}" stroke="${dark}" stroke-width="2"/><path d="M65 42 L38 26 L43 62 L65 74 L87 62 L92 26Z" fill="#111827" stroke="${accent}" stroke-width="2"/><path d="M52 45 L39 33 M78 45 L91 33 M54 75 L38 91 M76 75 L92 91" stroke="${dark}" stroke-width="4" stroke-linecap="round"/><path d="M59 38 Q50 20 43 24 M71 38 Q80 20 87 24" stroke="${dark}" stroke-width="2" fill="none"/>`;
     }
 
     function renderCompanion(effectiveTodayMins, goalMins, companion) {
@@ -2768,22 +2600,21 @@
         label.textContent = `${stage}. ${stageSub}`;
         document.getElementById("daily-goal-title").textContent = `Daily ${meta.name} Goal`;
         svg.innerHTML = buildFarmArtwork(meta.id, stage);
+      } else if (companion.kind === "insect") {
+        const meta = INSECT_SPECIES.find(sp => sp.id === companion.species) || INSECT_SPECIES[0];
+        const stage = getInsectStageIndex(ratio);
+        box.classList.add("insect-mode");
+        label.textContent = `${stage}. ${meta.stages[stage - 1]}`;
+        document.getElementById("daily-goal-title").textContent = `Daily ${meta.name} Goal`;
+        svg.innerHTML = buildInsectArtwork(meta.id, stage);
       } else if (companion.kind === "aqua") {
         const meta = getAquaSpeciesMeta(companion.species);
-        const stage = getAquaStageIndex(ratio);
+        const stage = getAquaStageIndex(ratio); // 1, 2, 3, 4 (every 33.33%)
         const stageSub = meta.stages[stage - 1] || "";
         box.classList.add("aqua-mode");
         label.textContent = `${stage}. ${stageSub}`;
         document.getElementById("daily-goal-title").textContent = `Daily ${meta.name} Goal`;
         svg.innerHTML = buildAquaArtwork(meta.id, stage);
-      } else if (companion.kind === "insect") {
-        const meta = getInsectSpeciesMeta(companion.species);
-        const stage = getInsectStageIndex(ratio);
-        const stageSub = meta.stages[stage - 1] || "";
-        box.classList.add("insect-mode");
-        label.textContent = `${stage}. ${stageSub}`;
-        document.getElementById("daily-goal-title").textContent = `Daily ${meta.name} Goal`;
-        svg.innerHTML = buildInsectArtwork(meta.id, stage);
       } else {
         const stage = getTreeStageIndex(ratio);
         const spName = getTreeSpeciesName(companion.species);
@@ -2800,7 +2631,7 @@
       }
     }
 
-    // --- Forest / Aviary / Pasture / Marine / Insectarium Calculation & Rendering ---
+    // --- Forest / Aviary / Pasture / Marine Calculation & Rendering ---
     function computeCompletedDays() {
       const goalMins = Math.max(1, Number(state.settings.dailyGoalMins) || 60);
       const effectiveTodayMins = getEffectiveTodayMinutes();
@@ -3044,52 +2875,29 @@
       }).join("");
     }
 
-    function renderInsectTab(insectList) {
-      const totalInsects = insectList.length;
-      const totalGoalMins = insectList.reduce((sum, a) => sum + a.goalMins, 0);
-
-      const bySpecies = {};
-      for (const sp of INSECT_SPECIES) bySpecies[sp.id] = [];
-      for (const a of insectList) {
-        if (!bySpecies[a.species]) bySpecies[a.species] = [];
-        bySpecies[a.species].push(a);
+    function renderInsectsTab(insectList) {
+      const total = insectList.length;
+      const totalGoalMins = insectList.reduce((sum, item) => sum + item.goalMins, 0);
+      const bySpecies = Object.fromEntries(INSECT_SPECIES.map(sp => [sp.id, []]));
+      for (const item of insectList) {
+        if (!bySpecies[item.species]) bySpecies[item.species] = [];
+        bySpecies[item.species].push(item);
       }
-
-      const activeSpeciesCount = INSECT_SPECIES.filter(sp => bySpecies[sp.id].length > 0).length;
-
-      document.getElementById("header-insect-count").textContent = String(totalInsects);
-      document.getElementById("insect-total-animals").textContent = String(totalInsects);
-      document.getElementById("insect-species-count").textContent = `${activeSpeciesCount} / ${INSECT_SPECIES.length}`;
-      document.getElementById("insect-total-goal-time").textContent = fmtDuration(totalGoalMins);
-      document.getElementById("insect-subtitle-count").textContent = `${totalInsects} ${totalInsects === 1 ? "insect" : "insects"} total`;
-
-      const habList = document.getElementById("insect-habitat-list");
-      habList.innerHTML = INSECT_SPECIES.map(sp => {
+      const activeCount = INSECT_SPECIES.filter(sp => bySpecies[sp.id].length > 0).length;
+      document.getElementById("header-insects-count").textContent = String(total);
+      document.getElementById("insects-total-count").textContent = String(total);
+      document.getElementById("insects-species-count").textContent = `${activeCount} / ${INSECT_SPECIES.length}`;
+      document.getElementById("insects-total-goal-time").textContent = fmtDuration(totalGoalMins);
+      document.getElementById("insects-subtitle-count").textContent = `${total} ${total === 1 ? "insect" : "insects"} total`;
+      document.getElementById("insects-species-list").innerHTML = INSECT_SPECIES.map(sp => {
         const list = bySpecies[sp.id] || [];
-        const habGoalTotal = list.reduce((acc, item) => acc + item.goalMins, 0);
-        const adultLabel = sp.stages[3];
-        const itemsHtml = list.length
-          ? list.map(a => `
-              <div class="mini-tree-item" title="${sp.name} (${adultLabel}) raised on ${a.date} • Goal: ${a.goalMins}m (Read: ${a.loggedMins}m)">
-                <svg viewBox="0 0 130 120" width="54" height="50">${buildInsectArtwork(sp.id, 4)}</svg>
-                <span class="mini-tree-goal">${fmtDuration(a.goalMins)}</span>
-                <span class="mini-tree-date">${a.date.slice(5)}</span>
-              </div>
-            `).join("")
-          : `<div class="empty-state" style="width:100%; padding:12px 6px;">No ${sp.name} (${adultLabel}) raised yet. Reach 100% daily goal with ${sp.name} selected.</div>`;
-
-        return `
-          <div class="grove-card">
-            <div class="grove-header">
-              <div class="grove-title">
-                <span>${sp.name} ${sp.groupWord}</span>
-                <span class="grove-count-pill insect-pill">${list.length}</span>
-              </div>
-              <span class="subtitle">Goal time: ${fmtDuration(habGoalTotal)}</span>
-            </div>
-            <div class="grove-trees-strip insect-strip">${itemsHtml}</div>
-          </div>
-        `;
+        const groupMins = list.reduce((sum, item) => sum + item.goalMins, 0);
+        const itemsHtml = list.length ? list.map(item => `
+          <div class="mini-tree-item" title="${sp.name} (Adult) raised on ${item.date} • Goal: ${item.goalMins}m (Read: ${item.loggedMins}m)">
+            <svg viewBox="0 0 130 120" width="54" height="50">${buildInsectArtwork(sp.id, 4)}</svg>
+            <span class="mini-tree-goal">${fmtDuration(item.goalMins)}</span><span class="mini-tree-date">${item.date.slice(5)}</span>
+          </div>`).join("") : `<div class="empty-state" style="width:100%; padding:12px 6px;">No ${sp.name} adults raised yet. Reach 100% daily goal with ${sp.name} selected.</div>`;
+        return `<div class="grove-card"><div class="grove-header"><div class="grove-title"><span>${sp.name} ${sp.groupWord}</span><span class="grove-count-pill insect-pill">${list.length}</span></div><span class="subtitle">Goal time: ${fmtDuration(groupMins)}</span></div><div class="grove-trees-strip insect-strip">${itemsHtml}</div></div>`;
       }).join("");
     }
 
@@ -3169,7 +2977,7 @@
       renderAviaryTab(birds);
       renderPastureTab(farm);
       renderMarineTab(aqua);
-      renderInsectTab(insects);
+      renderInsectsTab(insects);
     }
 
     // --- Line Chart Renderer ---
@@ -3589,7 +3397,7 @@
       }
     }, 1000);
 
-    // Main Tab Switcher (Tracker / Forest / Aviary / Pasture / Marine / Insectarium)
+    // Main Tab Switcher (Tracker / Forest / Aviary / Pasture / Marine / Insects)
     document.querySelectorAll("#main-tabs .main-tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         activeTab = btn.dataset.tab;
@@ -3599,13 +3407,13 @@
         document.getElementById("tab-aviary").classList.toggle("active", activeTab === "aviary");
         document.getElementById("tab-pasture").classList.toggle("active", activeTab === "pasture");
         document.getElementById("tab-marine").classList.toggle("active", activeTab === "marine");
-        document.getElementById("tab-insectarium").classList.toggle("active", activeTab === "insectarium");
+        document.getElementById("tab-insects").classList.toggle("active", activeTab === "insects");
         const { trees, birds, farm, aqua, insects } = computeCompletedDays();
         if (activeTab === "forest") renderForestTab(trees);
         if (activeTab === "aviary") renderAviaryTab(birds);
         if (activeTab === "pasture") renderPastureTab(farm);
         if (activeTab === "marine") renderMarineTab(aqua);
-        if (activeTab === "insectarium") renderInsectTab(insects);
+        if (activeTab === "insects") renderInsectsTab(insects);
       });
     });
 
@@ -3622,15 +3430,7 @@
             : kind === "insect"
               ? INSECT_SPECIES
               : TREE_SPECIES;
-      lbl.textContent = kind === "bird"
-        ? "Bird"
-        : kind === "farm"
-          ? "Farm"
-          : kind === "aqua"
-            ? "Marine"
-            : kind === "insect"
-              ? "Insect"
-              : "Tree";
+      lbl.textContent = kind === "bird" ? "Bird" : kind === "farm" ? "Farm" : kind === "aqua" ? "Marine" : kind === "insect" ? "Insect" : "Tree";
       sel.innerHTML = list.map(item => `<option value="${item.id}">${escapeHtml(item.name)}</option>`).join("");
       const valid = list.some(i => i.id === selectedSpecies) ? selectedSpecies : list[0].id;
       sel.value = valid;
@@ -3922,8 +3722,7 @@
     document.getElementById("btn-export-csv").addEventListener("click", () => {
       const headers = ["id", "date", "startTime", "durationMins", "pages", "bookTitle", "bookAuthor", "chapter", "context", "format", "focus"];
       const rows = state.sessions.map(s => headers.map(h => `"${String(s[h] ?? "").replace(/"/g, '""')}"`).join(","));
-      downloadFile(`readlog-sessions-${todayStr(0)}.csv`, [headers.join(","), ...rows].join("
-"), "text/csv");
+      downloadFile(`readlog-sessions-${todayStr(0)}.csv`, [headers.join(","), ...rows].join("\n"), "text/csv");
     });
 
     document.getElementById("inp-import-json").addEventListener("change", (e) => {
