@@ -24,6 +24,7 @@
       --amber: #f59e0b;
       --amber-dim: rgba(245, 158, 11, 0.14);
       --red: #ef4444;
+      --red-dim: rgba(239, 68, 68, 0.14);
       --radius: 14px;
     }
 
@@ -311,8 +312,8 @@
     .btn {
       border: none;
       border-radius: 11px;
-      padding: 12px 14px;
-      font-size: 0.92rem;
+      padding: 11px 14px;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -320,6 +321,12 @@
       justify-content: center;
       gap: 6px;
       transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .btn-sm {
+      padding: 7px 10px;
+      font-size: 0.76rem;
+      border-radius: 8px;
     }
 
     .btn:active {
@@ -356,6 +363,114 @@
     .btn:disabled {
       opacity: 0.4;
       pointer-events: none;
+    }
+
+    /* Bookshelf / Library Section */
+    .bookshelf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .book-card {
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 11px;
+      padding: 11px 12px;
+    }
+
+    .book-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .book-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .book-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .book-pct {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--green);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      margin-right: 5px;
+    }
+
+    .status-reading {
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .status-havent_read {
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+    }
+
+    .status-dnf {
+      background: var(--red-dim);
+      color: #fca5a5;
+    }
+
+    .book-prog-wrap {
+      background: var(--surface);
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 7px 0 6px;
+    }
+
+    .book-prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.25s ease;
+    }
+
+    .book-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .book-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .link-btn {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .link-btn.danger {
+      color: #fca5a5;
     }
 
     /* Tallies Tabs & Line Chart */
@@ -612,6 +727,11 @@
       color: var(--green);
     }
 
+    .badge.blue {
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
     .session-right {
       text-align: right;
       flex-shrink: 0;
@@ -769,6 +889,15 @@
     </div>
   </section>
 
+  <!-- My Bookshelf / Library -->
+  <section class="card">
+    <div class="card-header">
+      <span class="card-title">My Bookshelf</span>
+      <button class="btn btn-secondary btn-sm" id="open-add-book-btn">+ Add Book</button>
+    </div>
+    <div class="bookshelf-list" id="bookshelf-list"></div>
+  </section>
+
   <!-- Multi-Timeframe Tallies + Line Graph -->
   <section class="card">
     <div class="card-header">
@@ -784,7 +913,6 @@
       <button class="tf-btn" data-tf="all">All-Time</button>
     </div>
 
-    <!-- Line Graph -->
     <div class="chart-card-box">
       <div class="chart-top-bar">
         <span class="subtitle" id="chart-caption" style="font-weight:600;">Cumulative Minutes Today</span>
@@ -860,10 +988,13 @@
           <label for="inp-pages">Pages Read</label>
           <input type="number" id="inp-pages" min="0" max="5000" step="1" placeholder="e.g. 12" />
         </div>
-        <div class="form-group full">
-          <label for="inp-book">Book Title (optional)</label>
-          <input type="text" id="inp-book" list="book-suggestions" placeholder="e.g. Atomic Habits" />
-          <datalist id="book-suggestions"></datalist>
+        <div class="form-group">
+          <label for="inp-book-select">Book (Most Recent First)</label>
+          <select id="inp-book-select"></select>
+        </div>
+        <div class="form-group">
+          <label for="inp-chapter">Chapter (manual)</label>
+          <input type="text" id="inp-chapter" placeholder="e.g. Ch. 4 or 12" />
         </div>
         <div class="form-group full">
           <label>Trigger / Context</label>
@@ -897,6 +1028,54 @@
         <div class="form-group full" style="margin-top: 6px; display: flex; gap: 8px;">
           <button type="button" class="btn btn-danger" id="btn-discard-timer" style="display:none; flex:1;">Discard</button>
           <button type="submit" class="btn btn-primary" style="flex:2;">Save Session</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Book Modal -->
+  <div class="modal-backdrop" id="book-modal">
+    <div class="modal">
+      <div class="modal-title">
+        <span id="book-modal-heading">Add Book to Bookshelf</span>
+        <button class="icon-btn" id="close-book-modal">✕</button>
+      </div>
+      <form id="book-form" class="form-grid">
+        <input type="hidden" id="book-edit-id" />
+        <div class="form-group full">
+          <label for="book-title">Book Title</label>
+          <input type="text" id="book-title" required placeholder="e.g. Deep Work" />
+        </div>
+        <div class="form-group">
+          <label for="book-genre">Genre</label>
+          <input type="text" id="book-genre" list="genre-suggestions" placeholder="e.g. Non-Fiction" />
+          <datalist id="genre-suggestions">
+            <option value="Non-Fiction"></option>
+            <option value="Fiction"></option>
+            <option value="Psychology"></option>
+            <option value="Finance & Trading"></option>
+            <option value="Philosophy"></option>
+            <option value="Sci-Fi / Fantasy"></option>
+          </datalist>
+        </div>
+        <div class="form-group">
+          <label for="book-status">Status</label>
+          <select id="book-status">
+            <option value="reading">Reading</option>
+            <option value="havent_read">Haven't Read</option>
+            <option value="dnf">DNF</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="book-total-pages">Total Pages in Book</label>
+          <input type="number" id="book-total-pages" min="1" max="10000" required placeholder="e.g. 300" />
+        </div>
+        <div class="form-group">
+          <label for="book-pages-read">Current Page / Pages Read</label>
+          <input type="number" id="book-pages-read" min="0" max="10000" value="0" />
+        </div>
+        <div class="form-group full" style="margin-top: 6px;">
+          <button type="submit" class="btn btn-primary" style="width:100%;">Save Book</button>
         </div>
       </form>
     </div>
@@ -961,7 +1140,7 @@
 
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         const swCode = `
-          const CACHE = 'readlog-v2';
+          const CACHE = 'readlog-v3';
           self.addEventListener('install', e => {
             e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])));
             self.skipWaiting();
@@ -986,10 +1165,12 @@
 
     // --- State Management ---
     const STORAGE_KEY = "readlog_sessions_v1";
+    const BOOKS_KEY = "readlog_books_v1";
     const SETTINGS_KEY = "readlog_settings_v2";
     const TIMER_KEY = "readlog_active_timer_v2";
 
     let sessions = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let books = JSON.parse(localStorage.getItem(BOOKS_KEY) || "[]");
     let settings = Object.assign({
       goalPages: 10,
       goalMinutes: 60,
@@ -1061,6 +1242,7 @@
 
     function saveAll() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions));
+      localStorage.setItem(BOOKS_KEY, JSON.stringify(books));
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
     }
 
@@ -1068,7 +1250,39 @@
       localStorage.setItem(TIMER_KEY, JSON.stringify(timerState));
     }
 
-    // --- Dynamic Tree Growth Renderer (Seed -> Sprout -> Sapling -> Young Tree -> Full Canopy Tree) ---
+    // --- Books & Most-Recent Ordering ---
+    function getMostRecentBookTitle() {
+      const sorted = [...sessions].sort((a, b) => `${b.date} ${b.startTime}`.localeCompare(`${a.date} ${a.startTime}`));
+      const latestSessionWithBook = sorted.find(s => s.book);
+      if (latestSessionWithBook) return latestSessionWithBook.book;
+      const readingBook = books.find(b => b.status === "reading");
+      if (readingBook) return readingBook.title;
+      return books[0] ? books[0].title : "";
+    }
+
+    function getOrderedBookOptions() {
+      const sortedSessions = [...sessions].sort((a, b) => `${b.date} ${b.startTime}`.localeCompare(`${a.date} ${a.startTime}`));
+      const recencyRank = new Map();
+      sortedSessions.forEach((s, idx) => {
+        if (s.book && !recencyRank.has(s.book)) {
+          recencyRank.set(s.book, idx);
+        }
+      });
+
+      const titleSet = new Set([
+        ...books.map(b => b.title),
+        ...sessions.map(s => s.book).filter(Boolean)
+      ]);
+
+      return Array.from(titleSet).sort((a, b) => {
+        const ra = recencyRank.has(a) ? recencyRank.get(a) : 999999;
+        const rb = recencyRank.has(b) ? recencyRank.get(b) : 999999;
+        if (ra !== rb) return ra - rb;
+        return a.localeCompare(b);
+      });
+    }
+
+    // --- Dynamic Tree Growth Renderer ---
     function renderGrowthTree(progressRatio) {
       const p = Math.max(0, Math.min(1, progressRatio));
       const svg = document.getElementById("tree-svg");
@@ -1356,6 +1570,117 @@
       renderGrowthTree(ratio);
     }
 
+    // --- Bookshelf Rendering & Management ---
+    function renderBookshelf() {
+      const container = document.getElementById("bookshelf-list");
+      if (books.length === 0) {
+        container.innerHTML = `<div class="empty-state">No books on your shelf yet. Tap <b>+ Add Book</b> to set genres, statuses (Reading, Haven't Read, DNF), and page counts.</div>`;
+        return;
+      }
+
+      const statusOrder = { reading: 0, havent_read: 1, dnf: 2 };
+      const statusLabels = { reading: "Reading", havent_read: "Haven't Read", dnf: "DNF" };
+      const sortedBooks = [...books].sort((a, b) => (statusOrder[a.status] ?? 9) - (statusOrder[b.status] ?? 9));
+
+      container.innerHTML = sortedBooks.map(b => {
+        const totalPages = Math.max(1, Number(b.totalPages) || 1);
+        const pagesRead = Math.max(0, Math.min(totalPages, Number(b.pagesRead) || 0));
+        const pct = Math.round((pagesRead / totalPages) * 100);
+        const stKey = b.status || "reading";
+        return `
+          <div class="book-card">
+            <div class="book-top">
+              <div>
+                <div class="book-name">${escapeHtml(b.title)}</div>
+                <div class="book-meta">
+                  <span class="status-pill status-${stKey}">${statusLabels[stKey] || "Reading"}</span>
+                  ${b.genre ? `<span>${escapeHtml(b.genre)}</span>` : "<span>Uncategorized</span>"}
+                </div>
+              </div>
+              <div class="book-pct">${pct}%</div>
+            </div>
+            <div class="book-prog-wrap">
+              <div class="book-prog-fill" style="width: ${pct}%;"></div>
+            </div>
+            <div class="book-footer">
+              <span>${pagesRead} / ${totalPages} pages (${Math.max(0, totalPages - pagesRead)} left)</span>
+              <div class="book-actions">
+                <button class="link-btn" onclick="openEditBookModal('${b.id}')">Edit</button>
+                <button class="link-btn danger" onclick="deleteBook('${b.id}')">Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.openAddBookModal = function() {
+      document.getElementById("book-modal-heading").textContent = "Add Book to Bookshelf";
+      document.getElementById("book-edit-id").value = "";
+      document.getElementById("book-title").value = "";
+      document.getElementById("book-genre").value = "";
+      document.getElementById("book-status").value = "reading";
+      document.getElementById("book-total-pages").value = "";
+      document.getElementById("book-pages-read").value = "0";
+      document.getElementById("book-modal").classList.add("open");
+    };
+
+    window.openEditBookModal = function(id) {
+      const book = books.find(b => b.id === id);
+      if (!book) return;
+      document.getElementById("book-modal-heading").textContent = "Edit Book";
+      document.getElementById("book-edit-id").value = book.id;
+      document.getElementById("book-title").value = book.title;
+      document.getElementById("book-genre").value = book.genre || "";
+      document.getElementById("book-status").value = book.status || "reading";
+      document.getElementById("book-total-pages").value = book.totalPages || 100;
+      document.getElementById("book-pages-read").value = book.pagesRead || 0;
+      document.getElementById("book-modal").classList.add("open");
+    };
+
+    window.deleteBook = function(id) {
+      if (!confirm("Remove this book from your bookshelf?")) return;
+      books = books.filter(b => b.id !== id);
+      saveAll();
+      renderBookshelf();
+    };
+
+    document.getElementById("open-add-book-btn").addEventListener("click", () => window.openAddBookModal());
+    document.getElementById("close-book-modal").addEventListener("click", () => {
+      document.getElementById("book-modal").classList.remove("open");
+    });
+
+    document.getElementById("book-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const editId = document.getElementById("book-edit-id").value;
+      const title = document.getElementById("book-title").value.trim();
+      if (!title) return;
+      const totalPages = Math.max(1, parseInt(document.getElementById("book-total-pages").value, 10) || 1);
+      const pagesRead = Math.max(0, Math.min(totalPages, parseInt(document.getElementById("book-pages-read").value, 10) || 0));
+      const genre = document.getElementById("book-genre").value.trim();
+      const status = document.getElementById("book-status").value;
+
+      if (editId) {
+        const idx = books.findIndex(b => b.id === editId);
+        if (idx !== -1) {
+          books[idx] = Object.assign({}, books[idx], { title, genre, status, totalPages, pagesRead });
+        }
+      } else {
+        books.push({
+          id: "bk_" + Date.now() + Math.random().toString(36).slice(2, 5),
+          title,
+          genre,
+          status,
+          totalPages,
+          pagesRead
+        });
+      }
+
+      saveAll();
+      document.getElementById("book-modal").classList.remove("open");
+      renderBookshelf();
+    });
+
     // --- Line Chart Builder ---
     function buildChartSeries(tf, filteredSessions, metric) {
       const now = new Date();
@@ -1531,6 +1856,7 @@
 
       document.getElementById("quick-daily-mins").value = settings.goalMinutes;
       updateDailyTreeAndGoal();
+      renderBookshelf();
 
       const filtered = filterSessionsByTimeframe(activeTimeframe);
       const rangeNames = {
@@ -1575,11 +1901,6 @@
       document.getElementById("tod-evening").textContent = formatDuration(tod.evening);
       document.getElementById("tod-night").textContent = formatDuration(tod.night);
 
-      const uniqueBooks = Array.from(new Set(sessions.map(s => s.book).filter(Boolean)));
-      document.getElementById("book-suggestions").innerHTML = uniqueBooks
-        .map(b => `<option value="${b.replace(/"/g, "&quot;")}"></option>`)
-        .join("");
-
       document.getElementById("total-logged-count").textContent = `${sessions.length} total`;
       const listEl = document.getElementById("session-list");
       const sorted = [...sessions].sort((a, b) => `${b.date} ${b.startTime}`.localeCompare(`${a.date} ${a.startTime}`));
@@ -1597,6 +1918,7 @@
               <div class="session-title">${escapeHtml(s.book || "Reading Session")}</div>
               <div class="session-sub">${s.date} at ${s.startTime} • ${escapeHtml(s.format || "Physical")}</div>
               <div class="session-badges">
+                ${s.chapter ? `<span class="badge blue">${escapeHtml(s.chapter)}</span>` : ""}
                 ${s.pages > 0 ? `<span class="badge green">${s.pages} pages</span>` : ""}
                 ${s.context ? `<span class="badge">${escapeHtml(s.context)}</span>` : ""}
                 ${s.focus ? `<span class="badge">${focusMap[s.focus] || ""}</span>` : ""}
@@ -1649,6 +1971,26 @@
     });
 
     // --- Log Modal Controls ---
+    function populateBookDropdown() {
+      const selectEl = document.getElementById("inp-book-select");
+      const ordered = getOrderedBookOptions();
+      const mostRecent = getMostRecentBookTitle();
+
+      if (ordered.length === 0) {
+        selectEl.innerHTML = `<option value="">(Add a book in My Bookshelf first)</option>`;
+        return;
+      }
+
+      selectEl.innerHTML = ordered.map((title, idx) => {
+        const tag = idx === 0 && mostRecent === title ? " (Most Recent)" : "";
+        return `<option value="${escapeHtml(title)}">${escapeHtml(title)}${tag}</option>`;
+      }).join("");
+
+      if (mostRecent) {
+        selectEl.value = mostRecent;
+      }
+    }
+
     function openLogModal({ fromTimer = false, date, startTime, duration } = {}) {
       isTimerCompletion = fromTimer;
       const now = new Date();
@@ -1658,8 +2000,10 @@
       document.getElementById("inp-start").value = useTime;
       document.getElementById("inp-duration").value = duration || 15;
       document.getElementById("inp-pages").value = "";
+      document.getElementById("inp-chapter").value = "";
 
-      // Auto-select Morning / Afternoon / Night Reading chip based on start time
+      populateBookDropdown();
+
       const hour = parseInt(useTime.split(":")[0], 10);
       const autoContext = hour >= 5 && hour < 12
         ? "Morning Reading"
@@ -1667,9 +2011,6 @@
       document.querySelectorAll("#context-chips .choice-chip").forEach(c => {
         c.classList.toggle("selected", c.dataset.val === autoContext);
       });
-
-      const lastWithBook = [...sessions].reverse().find(s => s.book);
-      document.getElementById("inp-book").value = lastWithBook ? lastWithBook.book : "";
 
       document.getElementById("btn-discard-timer").style.display = fromTimer ? "inline-flex" : "none";
       document.getElementById("log-modal").classList.add("open");
@@ -1685,19 +2026,37 @@
     document.getElementById("session-form").addEventListener("submit", e => {
       e.preventDefault();
       const selectedContext = document.querySelector("#context-chips .choice-chip.selected")?.dataset.val || "Morning Reading";
+      const bookTitle = document.getElementById("inp-book-select").value.trim();
+      const chapterVal = document.getElementById("inp-chapter").value.trim();
+      const pagesRead = Math.max(0, parseInt(document.getElementById("inp-pages").value, 10) || 0);
+
       const entry = {
         id: String(Date.now()) + Math.random().toString(36).slice(2, 6),
         date: document.getElementById("inp-date").value,
         startTime: document.getElementById("inp-start").value,
         duration: Math.max(1, parseInt(document.getElementById("inp-duration").value, 10) || 1),
-        pages: Math.max(0, parseInt(document.getElementById("inp-pages").value, 10) || 0),
-        book: document.getElementById("inp-book").value.trim(),
+        pages: pagesRead,
+        book: bookTitle,
+        chapter: chapterVal,
         context: selectedContext,
         format: document.getElementById("inp-format").value,
         focus: document.getElementById("inp-focus").value
       };
 
       sessions.push(entry);
+
+      if (bookTitle) {
+        const matchedBook = books.find(b => b.title.toLowerCase() === bookTitle.toLowerCase());
+        if (matchedBook) {
+          const total = Math.max(1, Number(matchedBook.totalPages) || 1);
+          const nextPages = Math.min(total, (Number(matchedBook.pagesRead) || 0) + pagesRead);
+          matchedBook.pagesRead = nextPages;
+          if (pagesRead > 0 && matchedBook.status === "havent_read") {
+            matchedBook.status = "reading";
+          }
+        }
+      }
+
       saveAll();
 
       if (isTimerCompletion) {
@@ -1753,17 +2112,18 @@
 
     document.getElementById("btn-export-json").addEventListener("click", () => {
       downloadFile(
-        JSON.stringify({ settings, sessions }, null, 2),
+        JSON.stringify({ settings, books, sessions }, null, 2),
         `readlog-backup-${toLocalDateStr(new Date())}.json`,
         "application/json"
       );
     });
 
     document.getElementById("btn-export-csv").addEventListener("click", () => {
-      const headers = ["Date", "StartTime", "DurationMins", "Pages", "Book", "Context", "Format", "Focus"];
+      const headers = ["Date", "StartTime", "DurationMins", "Pages", "Book", "Chapter", "Context", "Format", "Focus"];
       const rows = sessions.map(s => [
         s.date, s.startTime, s.duration, s.pages,
         `"${(s.book || "").replace(/"/g, '""')}"`,
+        `"${(s.chapter || "").replace(/"/g, '""')}"`,
         `"${(s.context || "").replace(/"/g, '""')}"`,
         `"${(s.format || "").replace(/"/g, '""')}"`,
         s.focus || ""
@@ -1780,10 +2140,11 @@
           const parsed = JSON.parse(ev.target.result);
           if (Array.isArray(parsed.sessions)) {
             sessions = parsed.sessions;
+            if (Array.isArray(parsed.books)) books = parsed.books;
             if (parsed.settings) settings = Object.assign(settings, parsed.settings);
             saveAll();
             renderDashboard();
-            alert(`Restored ${sessions.length} reading sessions.`);
+            alert(`Restored ${sessions.length} sessions and ${books.length} books.`);
           } else {
             alert("Invalid backup file format.");
           }
