@@ -514,6 +514,7 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .bookshelf-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 8px;margin-bottom:8px;scrollbar-width:thin}.bookshelf-tab{flex:0 0 auto;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);border-radius:8px;padding:7px 10px;font-size:.74rem;font-weight:700;cursor:pointer}.bookshelf-tab.active{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}.shelf-tools{display:flex;gap:7px;align-items:center;margin-bottom:8px}.book-card[draggable=true],.wishlist-card[draggable=true]{cursor:grab}.book-card.dragging,.wishlist-card.dragging{opacity:.45}.book-card.drag-over,.wishlist-card.drag-over{outline:2px dashed var(--accent);outline-offset:2px}.drag-handle{color:var(--text-muted);font-size:.72rem;margin-right:5px;user-select:none}.wishlist-card{background:var(--surface-2);border:1px solid rgba(255,255,255,.05);border-radius:11px;padding:11px 12px;margin-bottom:8px}.wishlist-title{font-size:.88rem;font-weight:700}.wishlist-meta{color:var(--text-muted);font-size:.74rem;margin-top:2px}.rest-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:10px}.rest-display{width:100%;text-align:center;color:var(--text-muted);font-size:.76rem;min-height:18px}
     /* Timer Section */
     .session-goal-bar {
       display: flex;
@@ -1209,20 +1210,13 @@
         <div class="timer-meta" id="timer-started-label">Tap Start when you open your book</div>
       </div>
 
-      <div class="timer-controls">
-        <button class="btn btn-primary" id="btn-start-pause">Start Reading</button>
-        <button class="btn btn-stop" id="btn-finish" disabled>Finish & Log</button>
-      </div>
+      <div class="timer-controls"><button class="btn btn-primary" id="btn-start-pause">Start Reading</button><button class="btn btn-stop" id="btn-finish" disabled>Finish & Log</button></div>
+      <div class="rest-controls"><label for="rest-time-mins">Rest time</label><input type="number" id="rest-time-mins" class="inline-num-input" min="1" max="180" value="5" aria-label="Rest time in minutes"/><span class="subtitle">min</span><button type="button" class="btn btn-secondary btn-sm" id="btn-start-rest">Start Rest</button><button type="button" class="btn btn-secondary btn-sm" id="btn-stop-rest">Reset</button><div class="rest-display" id="rest-display">Rest timer not running</div></div>
     </section>
 
     <!-- My Bookshelf / Library -->
-    <section class="card">
-      <div class="card-header">
-        <span class="card-title">My Bookshelf</span>
-        <button class="btn btn-secondary btn-sm" id="open-add-book-btn">+ Add Book</button>
-      </div>
-      <div class="bookshelf-list" id="bookshelf-list"></div>
-    </section>
+    <section class="card"><div class="card-header"><span class="card-title">My Bookshelf</span><button class="btn btn-secondary btn-sm" id="open-add-book-btn">+ Add Book</button></div><div class="shelf-tools"><button type="button" class="btn btn-secondary btn-sm" id="add-custom-shelf-btn">+ Add Shelf</button><span class="subtitle">Drag books to reorder</span></div><div class="bookshelf-tabs" id="bookshelf-tabs"></div><div class="bookshelf-list" id="bookshelf-list"></div></section>
+    <section class="card" id="wishlist-section"><div class="card-header"><span class="card-title">My Dream Library (Wishlist)</span><button class="btn btn-secondary btn-sm" id="open-add-wishlist-btn">+ Add Book</button></div><div class="subtitle" style="margin-bottom:9px;">Books you want to own or read in the future. Drag to arrange your list.</div><div id="wishlist-list"></div></section>
 
     <!-- Multi-Timeframe Tallies + Line Graph -->
     <section class="card">
@@ -1514,7 +1508,7 @@
         <span id="book-modal-heading">Add Book to Bookshelf</span>
         <button class="icon-btn" id="close-book-modal">✕</button>
       </div>
-      <form id="book-form" class="form-grid">
+      <form id="book-form" class="form-grid" novalidate>
         <input type="hidden" id="book-edit-id" />
         <div class="form-group full">
           <label for="book-title">Book Title</label>
@@ -1536,8 +1530,8 @@
             <option value="Sci-Fi / Fantasy"></option>
           </datalist>
         </div>
-        <div class="form-group">
-          <label for="book-status">Status</label>
+        <div class="form-group full"><label for="book-custom-shelf">Custom Shelf</label><select id="book-custom-shelf"><option value="">No custom shelf</option></select></div>
+        <div class="form-group"><label for="book-status">Status</label>
           <select id="book-status">
             <option value="reading">Reading</option>
             <option value="havent_read">Haven't Read</option>
@@ -1550,7 +1544,7 @@
         </div>
         <div class="form-group">
           <label for="book-total-pages">Total Pages in Book</label>
-          <input type="number" id="book-total-pages" min="1" max="10000" required placeholder="e.g. 300" />
+          <input type="number" id="book-total-pages" min="1" max="10000" placeholder="e.g. 300" />
         </div>
         <div class="form-group">
           <label for="book-pages-read">Current Page / Pages Read</label>
@@ -1562,6 +1556,18 @@
       </form>
     </div>
   </div>
+
+  <div class="modal-backdrop" id="shelf-modal">
+    <div class="modal">
+      <div class="modal-title"><span>Create a Custom Shelf</span><button class="icon-btn" id="close-shelf-modal" type="button">✕</button></div>
+      <form id="shelf-form" class="form-grid" novalidate>
+        <div class="form-group full"><label for="shelf-name-input">Shelf Name</label><input id="shelf-name-input" required maxlength="40" placeholder="e.g. Philosophy, History, Fiction" /></div>
+        <div class="form-group full"><button type="submit" class="btn btn-primary" style="width:100%;">Create Shelf</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="wishlist-modal"><div class="modal"><div class="modal-title"><span>Add to My Dream Library</span><button class="icon-btn" id="close-wishlist-modal">✕</button></div><form id="wishlist-form" class="form-grid" novalidate><div class="form-group full"><label for="wishlist-title-input">Book Title</label><input id="wishlist-title-input" required placeholder="Book you want in your library"/></div><div class="form-group"><label for="wishlist-author-input">Author</label><input id="wishlist-author-input" placeholder="Author name"/></div><div class="form-group"><label for="wishlist-genre-input">Genre</label><input id="wishlist-genre-input" placeholder="Optional"/></div><div class="form-group full"><label for="wishlist-notes-input">Notes (optional)</label><input id="wishlist-notes-input" placeholder="Edition, reason, etc."/></div><div class="form-group full"><button type="submit" class="btn btn-primary" style="width:100%;">Save to Wishlist</button></div></form></div></div>
 
   <!-- Settings & Backup Modal -->
   <div class="modal-backdrop" id="settings-modal">
@@ -1707,6 +1713,7 @@
           dailyGoalMins: 60,
           dailyGoalPages: 10,
           sessionGoalMins: 20,
+          restTimeMins: 5,
           companionKind: "tree", // tree | bird | farm | aqua
           treeSpecies: "oak",
           birdSpecies: "philippine_eagle",
@@ -1715,6 +1722,8 @@
           insectSpecies: "monarch_butterfly"
         },
         dayCompanions: {},
+        customShelves: [],
+        wishlist: [],
         books: [
           {
             id: "b_default_1",
@@ -1734,7 +1743,9 @@
           startedAt: null,
           startedDate: null,
           accumulatedMs: 0,
-          lastTickAt: null
+          lastTickAt: null,
+          restUntil: null,
+          restAlarmPlayedFor: null
         }
       };
     }
@@ -1773,6 +1784,8 @@
         return {
           settings: mergedSettings,
           dayCompanions,
+          customShelves: Array.isArray(parsed.customShelves) ? parsed.customShelves.filter(x => x && x.id && x.name) : [],
+          wishlist: Array.isArray(parsed.wishlist) ? parsed.wishlist : [],
           books: Array.isArray(parsed.books) ? parsed.books.map(b => ({
             ...b,
             author: b.author || "",
@@ -1796,7 +1809,13 @@
     let pendingTimerStartTime = "";
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        return true;
+      } catch (err) {
+        console.warn("ReadLog could not access browser storage; changes remain available for this session.", err);
+        return false;
+      }
     }
 
     function getTreeSpeciesName(id) {
@@ -1889,9 +1908,8 @@
       return "Haven't Read";
     }
 
-    function getOrderedBooks() {
-      return [...state.books].sort((a, b) => (b.lastReadAt || 0) - (a.lastReadAt || 0));
-    }
+    let activeBookshelf = "recent", draggedBookId = null, draggedWishlistId = null;
+    function getOrderedBooks() { return [...state.books].sort((a,b) => (Number.isFinite(a.sortOrder)?a.sortOrder:1e12)-(Number.isFinite(b.sortOrder)?b.sortOrder:1e12) || (b.lastReadAt||0)-(a.lastReadAt||0)); }
 
     // --- 5-Stage Tree Growth (25% Intervals, Mature at 100%) ---
     function getTreeStageIndex(ratio) {
@@ -3182,48 +3200,28 @@
     }
 
     // --- Bookshelf ---
-    function renderBookshelf() {
-      const wrap = document.getElementById("bookshelf-list");
-      const ordered = getOrderedBooks();
-      if (!ordered.length) {
-        wrap.innerHTML = `<div class="empty-state">No books on your shelf yet. Tap "+ Add Book" to start tracking.</div>`;
-        return;
-      }
-
-      wrap.innerHTML = ordered.map(b => {
-        const totalPages = Math.max(1, Number(b.totalPages) || 1);
-        const pagesRead = Math.max(0, Math.min(totalPages, Number(b.pagesRead) || 0));
-        const pct = Math.min(100, Math.round((pagesRead / totalPages) * 100));
-        const chaptersText = Number(b.totalChapters) > 0 ? ` • ${b.totalChapters} ch` : "";
-        const authorLine = b.author ? `<div class="book-author">${escapeHtml(b.author)}</div>` : "";
-        return `
-          <div class="book-card">
-            <div class="book-top">
-              <div>
-                <div class="book-name">${escapeHtml(b.title)}</div>
-                ${authorLine}
-                <div class="book-meta">
-                  <span class="status-pill status-${b.status || "reading"}">${statusLabel(b.status)}</span>
-                  <span>${escapeHtml(b.genre || "General")}${chaptersText}</span>
-                </div>
-              </div>
-              <div class="book-pct">${pct}%</div>
-            </div>
-            <div class="book-prog-wrap">
-              <div class="book-prog-fill" style="width:${pct}%"></div>
-            </div>
-            <div class="book-footer">
-              <span>${pagesRead} / ${totalPages} pages</span>
-              <div class="book-actions">
-                <button class="link-btn" onclick="quickAddPage('${b.id}')">+1p</button>
-                <button class="link-btn" onclick="openEditBookModal('${b.id}')">Edit</button>
-                <button class="link-btn danger" onclick="deleteBook('${b.id}')">Remove</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
+    function renderShelfTabs(){
+      const tabs=[{id:"recent",name:"Recent"},{id:"all",name:"All Books"},...state.customShelves];
+      const el=document.getElementById("bookshelf-tabs");
+      el.innerHTML=tabs.map(t=>`<button type="button" class="bookshelf-tab ${activeBookshelf===t.id?"active":""}" data-shelf-tab="${escapeHtml(t.id)}">${escapeHtml(t.name)}</button>`).join("");
+      el.querySelectorAll("[data-shelf-tab]").forEach(b=>b.addEventListener("click",()=>{activeBookshelf=b.dataset.shelfTab;renderBookshelf();}));
     }
+    function renderBookshelf(){
+      renderShelfTabs(); const wrap=document.getElementById("bookshelf-list"); let ordered=getOrderedBooks();
+      if(activeBookshelf==="recent") ordered=ordered.filter(b=>Number(b.lastReadAt)>0).sort((a,b)=>{const ar=Number.isFinite(a.recentOrder),br=Number.isFinite(b.recentOrder);if(ar&&br)return a.recentOrder-b.recentOrder;if(ar!==br)return ar?1:-1;return (b.lastReadAt||0)-(a.lastReadAt||0);});
+      else if(activeBookshelf!=="all") ordered=ordered.filter(b=>b.customShelfId===activeBookshelf);
+      if(!ordered.length){wrap.innerHTML=`<div class="empty-state">${activeBookshelf==="recent"?"No recently opened books yet.":"No books on this shelf yet. Add or assign books to this shelf."}</div>`;return;}
+      wrap.innerHTML=ordered.map(b=>{const total=Math.max(1,Number(b.totalPages)||1),read=Math.max(0,Math.min(total,Number(b.pagesRead)||0)),pct=Math.min(100,Math.round(read/total*100)),chapters=Number(b.totalChapters)>0?` • ${b.totalChapters} ch`:"",author=b.author?`<div class="book-author">${escapeHtml(b.author)}</div>`:"";return `<div class="book-card" draggable="true" data-book-id="${escapeHtml(b.id)}"><div class="book-top"><div><div class="book-name"><span class="drag-handle">⠿</span>${escapeHtml(b.title)}</div>${author}<div class="book-meta"><span class="status-pill status-${b.status||"reading"}">${statusLabel(b.status)}</span><span>${escapeHtml(b.genre||"General")}${chapters}</span></div></div><div class="book-pct">${pct}%</div></div><div class="book-prog-wrap"><div class="book-prog-fill" style="width:${pct}%"></div></div><div class="book-footer"><span>${read} / ${total} pages</span><div class="book-actions"><button class="link-btn" onclick="quickAddPage('${b.id}')">+1p</button><button class="link-btn" onclick="openEditBookModal('${b.id}')">Edit</button><button class="link-btn danger" onclick="deleteBook('${b.id}')">Remove</button></div></div></div>`;}).join("");
+      wrap.querySelectorAll(".book-card").forEach(c=>{c.addEventListener("dragstart",e=>{draggedBookId=c.dataset.bookId;c.classList.add("dragging");e.dataTransfer.effectAllowed="move";});c.addEventListener("dragend",()=>{draggedBookId=null;wrap.querySelectorAll(".book-card").forEach(x=>x.classList.remove("dragging","drag-over"));});c.addEventListener("dragover",e=>{e.preventDefault();if(c.dataset.bookId!==draggedBookId)c.classList.add("drag-over");});c.addEventListener("dragleave",()=>c.classList.remove("drag-over"));c.addEventListener("drop",e=>{e.preventDefault();c.classList.remove("drag-over");reorderBook(draggedBookId,c.dataset.bookId);});});
+    }
+    function reorderBook(from,to){if(!from||!to||from===to)return;let a=activeBookshelf==="recent"?getOrderedBooks().filter(b=>Number(b.lastReadAt)>0).sort((x,y)=>{const xr=Number.isFinite(x.recentOrder),yr=Number.isFinite(y.recentOrder);if(xr&&yr)return x.recentOrder-y.recentOrder;if(xr!==yr)return xr?1:-1;return (y.lastReadAt||0)-(x.lastReadAt||0);}):getOrderedBooks();const i=a.findIndex(x=>x.id===from),j=a.findIndex(x=>x.id===to);if(i<0||j<0)return;const [m]=a.splice(i,1);a.splice(j,0,m);a.forEach((b,k)=>{if(activeBookshelf==="recent")b.recentOrder=k;else b.sortOrder=k;});saveState();renderBookshelf();}
+    function renderWishlist(){const wrap=document.getElementById("wishlist-list");if(!state.wishlist.length){wrap.innerHTML=`<div class="empty-state">Your dream library is empty. Add books you hope to own or read.</div>`;return;}wrap.innerHTML=state.wishlist.map(w=>`<div class="wishlist-card" draggable="true" data-wishlist-id="${escapeHtml(w.id)}"><div class="book-top"><div><div class="wishlist-title"><span class="drag-handle">⠿</span>${escapeHtml(w.title)}</div><div class="wishlist-meta">${escapeHtml(w.author||"Author unknown")}${w.genre?" • "+escapeHtml(w.genre):""}</div>${w.notes?`<div class="wishlist-meta">${escapeHtml(w.notes)}</div>`:""}</div><button class="link-btn danger" onclick="removeWishlistBook('${w.id}')">Remove</button></div></div>`).join("");wrap.querySelectorAll(".wishlist-card").forEach(c=>{c.addEventListener("dragstart",e=>{draggedWishlistId=c.dataset.wishlistId;c.classList.add("dragging");e.dataTransfer.effectAllowed="move";});c.addEventListener("dragend",()=>{draggedWishlistId=null;wrap.querySelectorAll(".wishlist-card").forEach(x=>x.classList.remove("dragging","drag-over"));});c.addEventListener("dragover",e=>{e.preventDefault();if(c.dataset.wishlistId!==draggedWishlistId)c.classList.add("drag-over");});c.addEventListener("dragleave",()=>c.classList.remove("drag-over"));c.addEventListener("drop",e=>{e.preventDefault();c.classList.remove("drag-over");reorderWishlist(draggedWishlistId,c.dataset.wishlistId);});});}
+    function reorderWishlist(from,to){const i=state.wishlist.findIndex(w=>w.id===from),j=state.wishlist.findIndex(w=>w.id===to);if(i<0||j<0||i===j)return;const [x]=state.wishlist.splice(i,1);state.wishlist.splice(j,0,x);saveState();renderWishlist();}
+    window.removeWishlistBook=id=>{state.wishlist=state.wishlist.filter(w=>w.id!==id);saveState();renderWishlist();};
+    document.getElementById("add-custom-shelf-btn").addEventListener("click",()=>{document.getElementById("shelf-form").reset();document.getElementById("shelf-modal").classList.add("open");document.getElementById("shelf-name-input").focus();});
+    document.getElementById("close-shelf-modal").addEventListener("click",()=>document.getElementById("shelf-modal").classList.remove("open"));
+    document.getElementById("shelf-form").addEventListener("submit",e=>{e.preventDefault();const input=document.getElementById("shelf-name-input");const clean=input.value.trim();if(!clean){input.focus();return;}if(state.customShelves.some(x=>String(x.name).toLowerCase()===clean.toLowerCase())){input.setCustomValidity("A shelf with that name already exists.");input.reportValidity();input.setCustomValidity("");return;}const shelf={id:"shelf_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),name:clean};state.customShelves.push(shelf);activeBookshelf=shelf.id;saveState();renderBookShelfOptions();renderBookshelf();document.getElementById("shelf-modal").classList.remove("open");});
+    function renderBookShelfOptions(selected=""){const sel=document.getElementById("book-custom-shelf");if(!sel)return;sel.innerHTML=`<option value="">No custom shelf</option>`+state.customShelves.map(x=>`<option value="${escapeHtml(x.id)}">${escapeHtml(x.name)}</option>`).join("");sel.value=selected||"";}
 
     function escapeHtml(str) {
       return String(str || "").replace(/[&<>"']/g, m => ({
@@ -3236,6 +3234,7 @@
       if (!book) return;
       book.pagesRead = Math.min(Number(book.totalPages) || 9999, (Number(book.pagesRead) || 0) + 1);
       book.lastReadAt = Date.now();
+      book.recentOrder = null;
       saveState();
       renderAll();
     };
@@ -3294,6 +3293,37 @@
     };
 
     // --- Timer Logic ---
+    let restAlarmAudioContext = null;
+    function prepareRestAlarmAudio() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx && !restAlarmAudioContext) restAlarmAudioContext = new AudioCtx();
+        if (restAlarmAudioContext && restAlarmAudioContext.state === "suspended") restAlarmAudioContext.resume();
+      } catch (err) { console.warn("Rest alarm audio is unavailable.", err); }
+    }
+    function playRestAlarm() {
+      try {
+        prepareRestAlarmAudio();
+        const ctx = restAlarmAudioContext;
+        if (!ctx) return;
+        const start = ctx.currentTime + 0.03;
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.0001, start);
+        master.gain.linearRampToValueAtTime(0.22, start + 0.025);
+        master.gain.exponentialRampToValueAtTime(0.0001, start + 2.0);
+        master.connect(ctx.destination);
+        // Two inharmonic partials create a short, gentle bell tone.
+        [880, 1320].forEach((frequency, index) => {
+          const osc = ctx.createOscillator();
+          const partial = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(frequency, start);
+          partial.gain.setValueAtTime(index === 0 ? 0.75 : 0.25, start);
+          osc.connect(partial); partial.connect(master);
+          osc.start(start); osc.stop(start + 2.0);
+        });
+      } catch (err) { console.warn("Could not play the rest timer alarm.", err); }
+    }
     function updateTimerUI() {
       const elapsedMs = getElapsedMs();
       const elapsedSecs = Math.floor(elapsedMs / 1000);
@@ -3307,6 +3337,22 @@
       const metaEl = document.getElementById("timer-started-label");
       const goalStatusEl = document.getElementById("session-goal-status");
       const progFillEl = document.getElementById("session-prog-fill");
+      const restUntil = Number(state.timer.restUntil) || 0;
+      const restDisplay = document.getElementById("rest-display");
+      if (restUntil > Date.now()) {
+        restDisplay.textContent = `Rest remaining: ${fmtClock(Math.ceil((restUntil-Date.now())/1000))}`;
+      } else {
+        if (restUntil) {
+          if (Number(state.timer.restAlarmPlayedFor) !== restUntil) {
+            state.timer.restAlarmPlayedFor = restUntil;
+            playRestAlarm();
+          }
+          state.timer.restUntil = null;
+          saveState();
+        }
+        restDisplay.textContent = "Rest timer not running";
+      }
+      document.getElementById("rest-time-mins").value = state.settings.restTimeMins || 5;
 
       clockEl.textContent = fmtClock(elapsedSecs);
       clockEl.classList.remove("running", "goal-hit");
@@ -3391,11 +3437,10 @@
       openLogModal("timer", mins, pendingTimerStartTime);
     });
 
-    setInterval(() => {
-      if (state.timer.status === "running") {
-        updateTimerUI();
-      }
-    }, 1000);
+    document.getElementById("rest-time-mins").addEventListener("change",e=>{state.settings.restTimeMins=Math.max(1,Math.min(180,parseInt(e.target.value,10)||5));e.target.value=state.settings.restTimeMins;saveState();});
+    document.getElementById("btn-start-rest").addEventListener("click",()=>{prepareRestAlarmAudio();const mins=Math.max(1,Math.min(180,parseInt(document.getElementById("rest-time-mins").value,10)||5));state.settings.restTimeMins=mins;state.timer.restUntil=Date.now()+mins*60000;state.timer.restAlarmPlayedFor=null;saveState();updateTimerUI();});
+    document.getElementById("btn-stop-rest").addEventListener("click",()=>{state.timer.restUntil=null;saveState();updateTimerUI();});
+    setInterval(()=>{if(state.timer.status==="running"||state.timer.restUntil)updateTimerUI();},1000);
 
     // Main Tab Switcher (Tracker / Forest / Aviary / Pasture / Marine / Insects)
     document.querySelectorAll("#main-tabs .main-tab-btn").forEach(btn => {
@@ -3492,7 +3537,7 @@
     }
 
     function resetTimerToIdle() {
-      state.timer = { status: "idle", startedAt: null, startedDate: null, accumulatedMs: 0, lastTickAt: null };
+      state.timer = { status: "idle", startedAt: null, startedDate: null, accumulatedMs: 0, lastTickAt: null, restUntil: state.timer.restUntil || null };
       saveState();
       updateTimerUI();
     }
@@ -3538,6 +3583,7 @@
           bookTitle = bk.title;
           bookAuthor = bk.author || "";
           bk.lastReadAt = Date.now();
+          bk.recentOrder = null;
           if (pages > 0) {
             bk.pagesRead = Math.min(Number(bk.totalPages) || 99999, (Number(bk.pagesRead) || 0) + pages);
           }
@@ -3586,6 +3632,7 @@
       document.getElementById("book-total-chapters").value = "";
       document.getElementById("book-total-pages").value = "";
       document.getElementById("book-pages-read").value = "0";
+      renderBookShelfOptions("");
       document.getElementById("book-modal").classList.add("open");
     });
 
@@ -3601,6 +3648,7 @@
       document.getElementById("book-total-chapters").value = bk.totalChapters || "";
       document.getElementById("book-total-pages").value = bk.totalPages || 100;
       document.getElementById("book-pages-read").value = bk.pagesRead || 0;
+      renderBookShelfOptions(bk.customShelfId || "");
       document.getElementById("book-modal").classList.add("open");
     };
 
@@ -3610,47 +3658,31 @@
 
     document.getElementById("book-form").addEventListener("submit", (e) => {
       e.preventDefault();
+      const titleEl = document.getElementById("book-title");
+      const title = titleEl.value.trim();
+      if (!title) { titleEl.focus(); return; }
       const editId = document.getElementById("book-edit-id").value;
-      const title = document.getElementById("book-title").value.trim();
       const author = document.getElementById("book-author").value.trim();
       const genre = document.getElementById("book-genre").value.trim() || "General";
       const status = document.getElementById("book-status").value;
       const totalChapters = Math.max(0, parseInt(document.getElementById("book-total-chapters").value, 10) || 0);
       const totalPages = Math.max(1, parseInt(document.getElementById("book-total-pages").value, 10) || 1);
       const pagesRead = Math.max(0, Math.min(totalPages, parseInt(document.getElementById("book-pages-read").value, 10) || 0));
-
-      if (!title) return;
-
+      const customShelfId = document.getElementById("book-custom-shelf").value;
       if (editId) {
         const bk = state.books.find(b => b.id === editId);
-        if (bk) {
-          bk.title = title;
-          bk.author = author;
-          bk.genre = genre;
-          bk.status = status;
-          bk.totalChapters = totalChapters;
-          bk.totalPages = totalPages;
-          bk.pagesRead = pagesRead;
-          bk.lastReadAt = Date.now();
-        }
+        if (bk) Object.assign(bk, {title, author, genre, status, totalChapters, totalPages, pagesRead, customShelfId, lastReadAt: Date.now()});
       } else {
-        state.books.push({
-          id: "b_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-          title,
-          author,
-          genre,
-          status,
-          totalChapters,
-          totalPages,
-          pagesRead,
-          lastReadAt: Date.now()
-        });
+        state.books.push({id:"b_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),title,author,genre,status,totalChapters,totalPages,pagesRead,customShelfId,sortOrder:state.books.length,lastReadAt:Date.now()});
       }
-
       saveState();
       document.getElementById("book-modal").classList.remove("open");
       renderAll();
     });
+
+    document.getElementById("open-add-wishlist-btn").addEventListener("click",()=>{document.getElementById("wishlist-form").reset();document.getElementById("wishlist-modal").classList.add("open");});
+    document.getElementById("close-wishlist-modal").addEventListener("click",()=>document.getElementById("wishlist-modal").classList.remove("open"));
+    document.getElementById("wishlist-form").addEventListener("submit",e=>{e.preventDefault();const titleEl=document.getElementById("wishlist-title-input");const title=titleEl.value.trim();if(!title){titleEl.focus();return;}state.wishlist.push({id:"w_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),title,author:document.getElementById("wishlist-author-input").value.trim(),genre:document.getElementById("wishlist-genre-input").value.trim(),notes:document.getElementById("wishlist-notes-input").value.trim()});saveState();renderWishlist();document.getElementById("wishlist-modal").classList.remove("open");});
 
     // Settings & Backup Modal
     document.getElementById("open-settings-btn").addEventListener("click", () => {
@@ -3737,6 +3769,8 @@
             state = {
               settings: { ...def.settings, ...(imported.settings || {}) },
               dayCompanions: (imported.dayCompanions && typeof imported.dayCompanions === "object") ? imported.dayCompanions : {},
+              customShelves: Array.isArray(imported.customShelves) ? imported.customShelves : [],
+              wishlist: Array.isArray(imported.wishlist) ? imported.wishlist : [],
               books: Array.isArray(imported.books) ? imported.books : [],
               sessions: imported.sessions,
               timer: def.timer
@@ -3765,6 +3799,8 @@
       renderCompanionSelectorUI();
       updateTimerUI();
       renderBookshelf();
+      renderWishlist();
+      renderBookShelfOptions(document.getElementById("book-custom-shelf")?.value || "");
       renderTallies();
       renderSessions();
     }
