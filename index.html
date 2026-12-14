@@ -27,53 +27,10 @@
       --red-dim: rgba(239, 68, 68, 0.14);
       --cyan: #06b6d4;
       --cyan-dim: rgba(6, 182, 212, 0.16);
-      --violet: #a78bfa;
-      --violet-dim: rgba(167, 139, 250, 0.16);
+      --lime: #84cc16;
+      --lime-dim: rgba(132, 204, 22, 0.16);
       --radius: 14px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      --font-serif: Georgia, Cambria, "Times New Roman", serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --font-active: var(--font-sans);
-      --font-scale: 1;
     }
-
-    body[data-mode="light"] {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-2: #f1f5f9;
-      --border: #cbd5e1;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --accent-dim: rgba(56, 189, 248, 0.18);
-      --green-dim: rgba(16, 185, 129, 0.18);
-      --amber-dim: rgba(245, 158, 11, 0.18);
-      --red-dim: rgba(239, 68, 68, 0.16);
-      --cyan-dim: rgba(6, 182, 212, 0.18);
-      --violet-dim: rgba(167, 139, 250, 0.18);
-    }
-
-    body[data-mode="between"] {
-      --bg: #e7decb;
-      --surface: #f2eadc;
-      --surface-2: #e2d6c1;
-      --border: #c5b498;
-      --text: #1f1b16;
-      --text-muted: #5c5346;
-      --accent-dim: rgba(56, 189, 248, 0.2);
-      --green-dim: rgba(16, 185, 129, 0.2);
-      --amber-dim: rgba(245, 158, 11, 0.2);
-      --red-dim: rgba(239, 68, 68, 0.18);
-      --cyan-dim: rgba(6, 182, 212, 0.2);
-      --violet-dim: rgba(167, 139, 250, 0.2);
-    }
-
-    body[data-font="sans"] { --font-active: var(--font-sans); }
-    body[data-font="serif"] { --font-active: var(--font-serif); }
-    body[data-font="mono"] { --font-active: var(--font-mono); }
-
-    body[data-size="small"] { --font-scale: 0.92; }
-    body[data-size="medium"] { --font-scale: 1; }
-    body[data-size="large"] { --font-scale: 1.1; }
 
     * {
       box-sizing: border-box;
@@ -83,13 +40,12 @@
     }
 
     body {
-      font-family: var(--font-active);
-      font-size: calc(16px * var(--font-scale));
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
-      padding: 14px 14px 96px;
-      max-width: 560px;
+      padding: 14px 14px 92px;
+      max-width: 540px;
       margin: 0 auto;
     }
 
@@ -99,7 +55,6 @@
       align-items: center;
       margin-bottom: 10px;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
     .brand {
@@ -113,12 +68,12 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), var(--green));
+      background: linear-gradient(135deg, #0284c7, #10b981);
       display: grid;
       place-items: center;
       font-weight: 800;
       font-size: 16px;
-      color: #042f2e;
+      color: #fff;
       flex-shrink: 0;
     }
 
@@ -136,7 +91,7 @@
     .header-actions {
       display: flex;
       gap: 6px;
-      flex-wrap: wrap;
+      flex-shrink: 0;
     }
 
     .icon-btn {
@@ -145,22 +100,16 @@
       color: var(--text-muted);
       padding: 7px 10px;
       border-radius: 10px;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
-      font-family: inherit;
-    }
-
-    .icon-btn:hover {
-      color: var(--text);
-      border-color: var(--accent);
     }
 
     .icon-btn:active {
       transform: scale(0.97);
     }
 
-    /* Main Page Tabs */
+    /* Main Page Tabs (Tracker / Forest / Aviary / Pasture / Marine / Insectarium) */
     .main-tabs {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -168,7 +117,7 @@
       border: 1px solid var(--border);
       padding: 3px;
       border-radius: 12px;
-      gap: 3px;
+      gap: 2px;
       margin-bottom: 12px;
     }
 
@@ -178,7 +127,7 @@
       color: var(--text-muted);
       padding: 7px 2px;
       border-radius: 9px;
-      font-size: 0.66rem;
+      font-size: 0.62rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -187,13 +136,12 @@
       gap: 2px;
       white-space: nowrap;
       min-width: 0;
-      font-family: inherit;
     }
 
     .main-tab-btn.active {
       background: var(--surface-2);
       color: var(--text);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
     }
 
     .tab-panel {
@@ -228,7 +176,7 @@
       font-weight: 700;
     }
 
-    /* Daily Companion Growth Section */
+    /* Daily Companion Growth (Tree / Bird / Farm / Aqua / Insect) Section */
     .companion-toolbar {
       display: flex;
       align-items: center;
@@ -238,7 +186,7 @@
       background: var(--surface-2);
       padding: 7px 8px;
       border-radius: 10px;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.04);
       flex-wrap: wrap;
     }
 
@@ -261,7 +209,6 @@
       padding: 4px 6px;
       border-radius: 6px;
       cursor: pointer;
-      font-family: inherit;
     }
 
     .kind-btn.active {
@@ -285,7 +232,7 @@
 
     .species-select {
       width: auto;
-      min-width: 132px;
+      min-width: 126px;
       padding: 5px 7px;
       font-size: 0.74rem;
       font-weight: 700;
@@ -303,8 +250,8 @@
     }
 
     .tree-stage-box {
-      background: radial-gradient(circle at 50% 82%, var(--green-dim), var(--surface-2));
-      border: 1px solid var(--border);
+      background: radial-gradient(circle at 50% 82%, rgba(16, 185, 129, 0.16), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(16, 185, 129, 0.28);
       border-radius: 12px;
       height: 140px;
       display: flex;
@@ -317,44 +264,63 @@
     }
 
     .tree-stage-box.bird-mode {
-      background: radial-gradient(circle at 50% 78%, var(--accent-dim), var(--surface-2));
+      background: radial-gradient(circle at 50% 78%, rgba(56, 189, 248, 0.16), rgba(15, 23, 42, 0.92));
+      border-color: rgba(56, 189, 248, 0.3);
     }
 
     .tree-stage-box.farm-mode {
-      background: radial-gradient(circle at 50% 82%, var(--amber-dim), var(--surface-2));
+      background: radial-gradient(circle at 50% 82%, rgba(245, 158, 11, 0.16), rgba(15, 23, 42, 0.92));
+      border-color: rgba(245, 158, 11, 0.3);
     }
 
     .tree-stage-box.aqua-mode {
-      background: radial-gradient(circle at 50% 65%, var(--cyan-dim), var(--surface-2));
+      background: radial-gradient(circle at 50% 65%, rgba(6, 182, 212, 0.22), rgba(8, 30, 54, 0.95));
+      border-color: rgba(6, 182, 212, 0.38);
     }
 
     .tree-stage-box.insect-mode {
-      background: radial-gradient(circle at 50% 78%, var(--violet-dim), var(--surface-2));
+      background: radial-gradient(circle at 50% 78%, rgba(132, 204, 22, 0.18), rgba(15, 23, 42, 0.94));
+      border-color: rgba(132, 204, 22, 0.36);
     }
 
     .tree-stage-tag {
       position: absolute;
       top: 6px;
       left: 6px;
-      font-size: 0.56rem;
+      font-size: 0.58rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.02em;
       padding: 2px 6px;
       border-radius: 999px;
-      background: var(--surface);
+      background: rgba(15, 23, 42, 0.92);
       color: var(--green);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(16, 185, 129, 0.28);
       max-width: 120px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .tree-stage-box.bird-mode .tree-stage-tag { color: var(--accent); }
-    .tree-stage-box.farm-mode .tree-stage-tag { color: var(--amber); }
-    .tree-stage-box.aqua-mode .tree-stage-tag { color: var(--cyan); }
-    .tree-stage-box.insect-mode .tree-stage-tag { color: var(--violet); }
+    .tree-stage-box.bird-mode .tree-stage-tag {
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.32);
+    }
+
+    .tree-stage-box.farm-mode .tree-stage-tag {
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.32);
+    }
+
+    .tree-stage-box.aqua-mode .tree-stage-tag {
+      color: #67e8f9;
+      border-color: rgba(6, 182, 212, 0.42);
+    }
+
+    .tree-stage-box.insect-mode .tree-stage-tag {
+      color: #bef264;
+      border-color: rgba(132, 204, 22, 0.42);
+    }
 
     .tree-info-col {
       display: flex;
@@ -372,7 +338,7 @@
       background: var(--surface-2);
       border-radius: 10px;
       padding: 8px 10px;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.04);
     }
 
     .stat-label {
@@ -391,7 +357,6 @@
       background: var(--surface-2);
       border-radius: 10px;
       padding: 9px 10px;
-      border: 1px solid var(--border);
     }
 
     .daily-goal-top {
@@ -428,7 +393,6 @@
       height: 8px;
       border-radius: 999px;
       overflow: hidden;
-      border: 1px solid var(--border);
     }
 
     .progress-fill {
@@ -436,78 +400,6 @@
       background: linear-gradient(90deg, var(--accent), var(--green));
       width: 0%;
       transition: width 0.25s linear;
-    }
-
-    /* Figure Progression Diagram */
-    .progression-diagram {
-      margin-top: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 10px;
-    }
-
-    .progression-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 7px;
-      gap: 6px;
-    }
-
-    .progression-title {
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-    }
-
-    .progression-steps {
-      display: grid;
-      gap: 5px;
-    }
-
-    .progression-steps.cols-4 {
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    .progression-steps.cols-5 {
-      grid-template-columns: repeat(5, 1fr);
-    }
-
-    .prog-step-node {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 4px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .prog-step-node.done {
-      border-color: var(--green);
-      background: var(--green-dim);
-    }
-
-    .prog-step-node.active-step {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px var(--accent);
-    }
-
-    .prog-step-label {
-      font-size: 0.62rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.15;
-    }
-
-    .prog-step-pct {
-      font-size: 0.58rem;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
     }
 
     /* Collection Tab Styles */
@@ -522,7 +414,7 @@
       background: var(--surface-2);
       border-radius: 10px;
       padding: 10px;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.04);
     }
 
     .forest-grove-list {
@@ -533,7 +425,7 @@
 
     .grove-card {
       background: var(--surface-2);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.05);
       border-radius: 12px;
       padding: 12px;
     }
@@ -555,37 +447,72 @@
     }
 
     .grove-count-pill {
-      font-size: 0.62rem;
+      font-size: 0.58rem;
       font-weight: 800;
-      padding: 1px 5px;
+      padding: 1px 4px;
       border-radius: 999px;
       background: var(--green-dim);
       color: var(--green);
     }
 
-    .grove-count-pill.bird-pill { background: var(--accent-dim); color: var(--accent); }
-    .grove-count-pill.farm-pill { background: var(--amber-dim); color: var(--amber); }
-    .grove-count-pill.aqua-pill { background: var(--cyan-dim); color: var(--cyan); }
-    .grove-count-pill.insect-pill { background: var(--violet-dim); color: var(--violet); }
+    .grove-count-pill.bird-pill {
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .grove-count-pill.farm-pill {
+      background: var(--amber-dim);
+      color: var(--amber);
+    }
+
+    .grove-count-pill.aqua-pill {
+      background: var(--cyan-dim);
+      color: #67e8f9;
+    }
+
+    .grove-count-pill.insect-pill {
+      background: var(--lime-dim);
+      color: #bef264;
+    }
 
     .grove-trees-strip {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.14), rgba(15, 23, 42, 0.85));
+      border: 1px solid rgba(16, 185, 129, 0.2);
       border-radius: 10px;
       padding: 10px;
       min-height: 92px;
       align-items: flex-end;
     }
 
+    .grove-trees-strip.aviary-strip {
+      background: radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.14), rgba(15, 23, 42, 0.85));
+      border-color: rgba(56, 189, 248, 0.24);
+    }
+
+    .grove-trees-strip.pasture-strip {
+      background: radial-gradient(circle at 50% 88%, rgba(245, 158, 11, 0.14), rgba(15, 23, 42, 0.85));
+      border-color: rgba(245, 158, 11, 0.24);
+    }
+
+    .grove-trees-strip.marine-strip {
+      background: radial-gradient(circle at 50% 65%, rgba(6, 182, 212, 0.18), rgba(8, 26, 48, 0.9));
+      border-color: rgba(6, 182, 212, 0.32);
+    }
+
+    .grove-trees-strip.insectarium-strip {
+      background: radial-gradient(circle at 50% 85%, rgba(132, 204, 22, 0.16), rgba(15, 23, 42, 0.9));
+      border-color: rgba(132, 204, 22, 0.32);
+    }
+
     .mini-tree-item {
       display: flex;
       flex-direction: column;
       align-items: center;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.05);
       border-radius: 9px;
       padding: 6px 7px 5px;
       min-width: 74px;
@@ -612,12 +539,10 @@
       justify-content: space-between;
       gap: 8px;
       background: var(--surface-2);
-      border: 1px solid var(--border);
       padding: 8px 10px;
       border-radius: 10px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       font-size: 0.76rem;
-      flex-wrap: wrap;
     }
 
     .session-goal-inputs {
@@ -639,9 +564,13 @@
       color: var(--text);
     }
 
-    .timer-clock.running { color: var(--green); }
-    .timer-clock.resting { color: var(--amber); }
-    .timer-clock.goal-hit { color: var(--accent); }
+    .timer-clock.running {
+      color: var(--green);
+    }
+
+    .timer-clock.goal-hit {
+      color: var(--amber);
+    }
 
     .timer-meta {
       font-size: 0.78rem;
@@ -657,7 +586,6 @@
       overflow: hidden;
       margin: 8px auto 2px;
       max-width: 260px;
-      border: 1px solid var(--border);
     }
 
     .session-prog-fill {
@@ -667,21 +595,17 @@
       transition: width 0.25s linear;
     }
 
-    .session-prog-fill.resting {
-      background: var(--amber);
-    }
-
     .timer-controls {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
     .btn {
       border: none;
       border-radius: 11px;
-      padding: 11px 12px;
-      font-size: 0.86rem;
+      padding: 11px 14px;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -689,12 +613,11 @@
       justify-content: center;
       gap: 6px;
       transition: opacity 0.15s, transform 0.1s;
-      font-family: inherit;
     }
 
     .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.74rem;
+      padding: 7px 10px;
+      font-size: 0.76rem;
       border-radius: 8px;
     }
 
@@ -724,9 +647,9 @@
     }
 
     .btn-danger {
-      background: var(--red-dim);
-      color: var(--red);
-      border: 1px solid var(--border);
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.3);
     }
 
     .btn:disabled {
@@ -743,7 +666,7 @@
 
     .book-card {
       background: var(--surface-2);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.04);
       border-radius: 11px;
       padding: 11px 12px;
     }
@@ -796,10 +719,20 @@
       border-radius: 5px;
     }
 
-    .status-reading { background: var(--accent-dim); color: var(--accent); }
-    .status-havent_read { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); }
-    .status-finished { background: var(--green-dim); color: var(--green); }
-    .status-dnf { background: var(--red-dim); color: var(--red); }
+    .status-reading {
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .status-havent_read {
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+    }
+
+    .status-dnf {
+      background: var(--red-dim);
+      color: #fca5a5;
+    }
 
     .book-prog-wrap {
       background: var(--surface);
@@ -807,7 +740,6 @@
       border-radius: 999px;
       overflow: hidden;
       margin: 7px 0 6px;
-      border: 1px solid var(--border);
     }
 
     .book-prog-fill {
@@ -829,7 +761,6 @@
       display: flex;
       gap: 6px;
       flex-shrink: 0;
-      flex-wrap: wrap;
     }
 
     .link-btn {
@@ -840,11 +771,10 @@
       font-weight: 600;
       cursor: pointer;
       padding: 2px 4px;
-      font-family: inherit;
     }
 
     .link-btn.danger {
-      color: var(--red);
+      color: #fca5a5;
     }
 
     /* Tallies Tabs & Line Chart */
@@ -856,7 +786,6 @@
       border-radius: 10px;
       gap: 4px;
       margin-bottom: 12px;
-      border: 1px solid var(--border);
     }
 
     .tf-btn {
@@ -868,13 +797,12 @@
       font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
-      font-family: inherit;
     }
 
     .tf-btn.active {
       background: var(--surface);
       color: var(--accent);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
     }
 
     .chart-card-box {
@@ -882,7 +810,7 @@
       border-radius: 11px;
       padding: 10px 10px 8px;
       margin-bottom: 10px;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.04);
     }
 
     .chart-top-bar {
@@ -898,7 +826,6 @@
       border-radius: 7px;
       padding: 2px;
       gap: 2px;
-      border: 1px solid var(--border);
     }
 
     .metric-btn {
@@ -910,7 +837,6 @@
       padding: 3px 8px;
       border-radius: 5px;
       cursor: pointer;
-      font-family: inherit;
     }
 
     .metric-btn.active {
@@ -941,13 +867,27 @@
       background: var(--surface-2);
       border-radius: 10px;
       padding: 11px;
-      border: 1px solid var(--border);
     }
 
-    .tally-box .k { font-size: 0.72rem; color: var(--text-muted); }
-    .tally-box .v { font-size: 1.25rem; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
-    .tally-box .s { font-size: 0.7rem; color: var(--text-muted); margin-top: 1px; }
+    .tally-box .k {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
 
+    .tally-box .v {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tally-box .s {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Breakdown Bar */
     .dist-row {
       display: flex;
       gap: 6px;
@@ -957,99 +897,23 @@
     .dist-chip {
       flex: 1;
       background: var(--surface-2);
-      border: 1px solid var(--border);
       border-radius: 9px;
       padding: 7px 6px;
       text-align: center;
     }
 
-    .dist-chip .lbl { font-size: 0.66rem; color: var(--text-muted); display: block; }
-    .dist-chip .val { font-size: 0.82rem; font-weight: 700; }
-
-    /* Achievements */
-    .ach-filter-bar {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .ach-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .ach-item {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 11px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .ach-item.unlocked {
-      border-color: var(--green);
-    }
-
-    .ach-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .ach-title {
-      font-size: 0.86rem;
-      font-weight: 700;
-    }
-
-    .ach-desc {
-      font-size: 0.72rem;
+    .dist-chip .lbl {
+      font-size: 0.66rem;
       color: var(--text-muted);
-      margin-top: 1px;
+      display: block;
     }
 
-    .ach-prog-text {
-      font-size: 0.7rem;
+    .dist-chip .val {
+      font-size: 0.82rem;
       font-weight: 700;
-      color: var(--accent);
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
     }
 
-    .ach-item.unlocked .ach-prog-text {
-      color: var(--green);
-    }
-
-    /* Unlock Toast */
-    .unlock-toast {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%) translateY(130%);
-      width: calc(100% - 28px);
-      max-width: 520px;
-      background: var(--surface);
-      border: 1px solid var(--green);
-      border-radius: 13px;
-      padding: 11px 13px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      z-index: 70;
-      transition: transform 0.25s ease;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
-    }
-
-    .unlock-toast.show {
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* Forms & Sessions */
+    /* Forms & Inputs */
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1103,7 +967,6 @@
       font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
-      font-family: inherit;
     }
 
     .choice-chip.selected {
@@ -1112,46 +975,7 @@
       color: var(--accent);
     }
 
-    .palette-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .palette-btn {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 10px;
-      color: var(--text);
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .palette-btn.selected {
-      border-color: var(--accent);
-      background: var(--accent-dim);
-    }
-
-    .swatches {
-      display: inline-flex;
-      gap: 5px;
-      align-items: center;
-    }
-
-    .swatch {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-
+    /* Session History */
     .session-list {
       display: flex;
       flex-direction: column;
@@ -1160,7 +984,6 @@
 
     .session-item {
       background: var(--surface-2);
-      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
       display: flex;
@@ -1169,26 +992,61 @@
       gap: 10px;
     }
 
-    .session-main { min-width: 0; }
-    .session-title { font-size: 0.88rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .session-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
-    .session-badges { display: flex; gap: 5px; margin-top: 4px; flex-wrap: wrap; }
+    .session-main {
+      min-width: 0;
+    }
+
+    .session-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .session-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .session-badges {
+      display: flex;
+      gap: 5px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
 
     .badge {
       font-size: 0.66rem;
       padding: 2px 6px;
       border-radius: 5px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
       color: var(--text-muted);
       font-weight: 600;
     }
 
-    .badge.green { background: var(--green-dim); color: var(--green); border-color: transparent; }
-    .badge.blue { background: var(--accent-dim); color: var(--accent); border-color: transparent; }
+    .badge.green {
+      background: var(--green-dim);
+      color: var(--green);
+    }
 
-    .session-right { text-align: right; flex-shrink: 0; }
-    .session-dur { font-size: 0.92rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .badge.blue {
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .session-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .session-dur {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
 
     .del-btn {
       background: transparent;
@@ -1198,10 +1056,11 @@
       cursor: pointer;
       margin-top: 4px;
       padding: 2px 4px;
-      font-family: inherit;
     }
 
-    .del-btn:hover { color: var(--red); }
+    .del-btn:hover {
+      color: var(--red);
+    }
 
     /* Modal */
     .modal-backdrop {
@@ -1211,11 +1070,13 @@
       display: none;
       align-items: flex-end;
       justify-content: center;
-      z-index: 60;
+      z-index: 50;
       padding: 12px;
     }
 
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open {
+      display: flex;
+    }
 
     .modal {
       background: var(--surface);
@@ -1237,14 +1098,6 @@
       align-items: center;
     }
 
-    .milestone-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
     .empty-state {
       text-align: center;
       color: var(--text-muted);
@@ -1253,7 +1106,7 @@
     }
   </style>
 </head>
-<body data-mode="dark" data-font="sans" data-size="medium">
+<body>
 
   <header>
     <div class="brand">
@@ -1264,9 +1117,8 @@
       </div>
     </div>
     <div class="header-actions">
-      <button type="button" class="icon-btn" id="open-manual-btn">+ Manual</button>
-      <button type="button" class="icon-btn" id="open-appearance-btn">Appearance</button>
-      <button type="button" class="icon-btn" id="open-settings-btn">Goals & Backup</button>
+      <button class="icon-btn" id="open-manual-btn">+ Manual</button>
+      <button class="icon-btn" id="open-settings-btn">Goals & Backup</button>
     </div>
   </header>
 
@@ -1288,15 +1140,15 @@
       <span>Marine</span>
       <span class="grove-count-pill aqua-pill" id="header-marine-count">0</span>
     </button>
-    <button type="button" class="main-tab-btn" data-tab="insects">
+    <button type="button" class="main-tab-btn" data-tab="insectarium">
       <span>Insects</span>
-      <span class="grove-count-pill insect-pill" id="header-insect-count">0</span>
+      <span class="grove-count-pill insect-pill" id="header-insectarium-count">0</span>
     </button>
   </nav>
 
   <!-- TAB 1: TRACKER -->
   <div id="tab-tracker" class="tab-panel active">
-    <!-- Daily Companion Growth & Figure Progression -->
+    <!-- Daily Companion Growth (Tree / Bird / Farm / Aqua / Insect) & Streaks -->
     <section class="card">
       <div class="companion-toolbar">
         <div class="kind-toggle" id="companion-kind-toggle">
@@ -1349,14 +1201,6 @@
           </div>
         </div>
       </div>
-
-      <div class="progression-diagram">
-        <div class="progression-head">
-          <span class="progression-title">Growth Phase Diagram</span>
-          <span class="subtitle" id="progression-step-note">Progresses by phase</span>
-        </div>
-        <div class="progression-steps" id="progression-steps"></div>
-      </div>
     </section>
 
     <!-- Live Session Timer -->
@@ -1371,16 +1215,7 @@
         <div class="session-goal-inputs">
           <input type="number" id="session-target-mins" class="inline-num-input" min="0" max="600" value="20" />
           <span style="color: var(--text-muted);">min</span>
-          <span id="session-goal-status" style="margin-left:4px; font-weight:700; color:var(--accent);">20m left</span>
-        </div>
-      </div>
-
-      <div class="session-goal-bar">
-        <span style="color: var(--text-muted); font-weight: 600;">Manual Rest Time</span>
-        <div class="session-goal-inputs">
-          <input type="number" id="manual-rest-mins" class="inline-num-input" min="1" max="120" value="5" />
-          <span style="color: var(--text-muted);">min</span>
-          <span id="rest-goal-status" style="margin-left:4px; font-weight:700; color:var(--amber);">5m assigned</span>
+          <span id="session-goal-status" style="margin-left:6px; font-weight:700; color:var(--accent);">20m left</span>
         </div>
       </div>
 
@@ -1393,9 +1228,8 @@
       </div>
 
       <div class="timer-controls">
-        <button type="button" class="btn btn-primary" id="btn-start-pause">Start Reading</button>
-        <button type="button" class="btn btn-pause" id="btn-rest">Start Rest</button>
-        <button type="button" class="btn btn-stop" id="btn-finish" disabled>Finish & Log</button>
+        <button class="btn btn-primary" id="btn-start-pause">Start Reading</button>
+        <button class="btn btn-stop" id="btn-finish" disabled>Finish & Log</button>
       </div>
     </section>
 
@@ -1403,7 +1237,7 @@
     <section class="card">
       <div class="card-header">
         <span class="card-title">My Bookshelf</span>
-        <button type="button" class="btn btn-secondary btn-sm" id="open-add-book-btn">+ Add Book</button>
+        <button class="btn btn-secondary btn-sm" id="open-add-book-btn">+ Add Book</button>
       </div>
       <div class="bookshelf-list" id="bookshelf-list"></div>
     </section>
@@ -1416,11 +1250,11 @@
       </div>
 
       <div class="timeframe-tabs" id="timeframe-tabs">
-        <button type="button" class="tf-btn active" data-tf="day">Day</button>
-        <button type="button" class="tf-btn" data-tf="week">Week</button>
-        <button type="button" class="tf-btn" data-tf="month">Month</button>
-        <button type="button" class="tf-btn" data-tf="year">Year</button>
-        <button type="button" class="tf-btn" data-tf="all">All-Time</button>
+        <button class="tf-btn active" data-tf="day">Day</button>
+        <button class="tf-btn" data-tf="week">Week</button>
+        <button class="tf-btn" data-tf="month">Month</button>
+        <button class="tf-btn" data-tf="year">Year</button>
+        <button class="tf-btn" data-tf="all">All-Time</button>
       </div>
 
       <div class="chart-card-box">
@@ -1465,27 +1299,13 @@
       </div>
     </section>
 
-    <!-- Achievements -->
-    <section class="card" id="achievements-card">
-      <div class="card-header">
-        <span class="card-title">Achievements</span>
-        <span class="subtitle" id="ach-count-label">0 unlocked</span>
-      </div>
-      <div class="ach-filter-bar" id="ach-filter-bar">
-        <button type="button" class="choice-chip selected" data-filter="all">All</button>
-        <button type="button" class="choice-chip" data-filter="unlocked">Unlocked</button>
-        <button type="button" class="choice-chip" data-filter="in_progress">In Progress</button>
-      </div>
-      <div class="ach-list" id="ach-list"></div>
-    </section>
-
     <!-- Recent Sessions -->
     <section class="card">
       <div class="card-header">
         <span class="card-title">Recent Sessions</span>
-        <span class="subtitle" id="total-logged-count">0 total</span>
+        <span class="subtitle" id="recent-count-label">0 logged</span>
       </div>
-      <div class="session-list" id="session-list"></div>
+      <div class="session-list" id="recent-sessions-list"></div>
     </section>
   </div>
 
@@ -1493,15 +1313,29 @@
   <div id="tab-forest" class="tab-panel">
     <section class="card">
       <div class="card-header">
-        <span class="card-title">Your Forest Overview</span>
-        <span class="subtitle">100% Daily Goal = 1 Mature Companion</span>
+        <span class="card-title">My Reading Forest</span>
+        <span class="subtitle">100% daily goal = 1 grown tree</span>
       </div>
-      <div class="forest-summary-grid" id="forest-summary-grid"></div>
+      <div class="forest-summary-grid">
+        <div class="forest-stat">
+          <span class="stat-label">Total Trees</span>
+          <span class="stat-val" id="forest-total-trees" style="color: var(--green);">0</span>
+        </div>
+        <div class="forest-stat">
+          <span class="stat-label">Species Grown</span>
+          <span class="stat-val" id="forest-species-count" style="color: var(--accent);">0</span>
+        </div>
+        <div class="forest-stat">
+          <span class="stat-label">Goal Minutes</span>
+          <span class="stat-val" id="forest-total-mins" style="color: var(--amber);">0m</span>
+        </div>
+      </div>
     </section>
+
     <section class="card">
       <div class="card-header">
-        <span class="card-title">Forest Grove</span>
-        <span class="subtitle" id="forest-grove-total">0 grown</span>
+        <span class="card-title">Groves by Species</span>
+        <span class="subtitle" id="forest-filter-note">All completed goal days</span>
       </div>
       <div class="forest-grove-list" id="forest-grove-list"></div>
     </section>
@@ -1511,8 +1345,29 @@
   <div id="tab-aviary" class="tab-panel">
     <section class="card">
       <div class="card-header">
-        <span class="card-title">Aviary Collection</span>
-        <span class="subtitle">100% Daily Goal = 1 Bird Companion</span>
+        <span class="card-title">My Reading Aviary</span>
+        <span class="subtitle">100% daily goal = 1 grown bird</span>
+      </div>
+      <div class="forest-summary-grid">
+        <div class="forest-stat">
+          <span class="stat-label">Total Birds</span>
+          <span class="stat-val" id="aviary-total-birds" style="color: var(--accent);">0</span>
+        </div>
+        <div class="forest-stat">
+          <span class="stat-label">Species Raised</span>
+          <span class="stat-val" id="aviary-species-count" style="color: var(--green);">0</span>
+        </div>
+        <div class="forest-stat">
+          <span class="stat-label">Goal Minutes</span>
+          <span class="stat-val" id="aviary-total-mins" style="color: var(--amber);">0m</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Perches by Species</span>
+        <span class="subtitle">All completed bird goal days</span>
       </div>
       <div class="forest-grove-list" id="aviary-grove-list"></div>
     </section>
@@ -1522,8 +1377,29 @@
   <div id="tab-pasture" class="tab-panel">
     <section class="card">
       <div class="card-header">
-        <span class="card-title">Pasture Collection</span>
-        <span class="subtitle">100% Daily Goal = 1 Farm Companion</span>
+        <span class="card-title">My Reading Pasture</span>
+        <span class="subtitle">100% daily goal = 1 grown farm animal</span>
+      </div>
+      <div class="forest-summary-grid">
+        <div class="forest-stat">
+          <span class="stat-label">Total Animals</span>
+          <span class="stat-val" id="pasture-total-animals" style="color: var(--amber);">0</span>
+        </div>
+        <div class="forest-stat">
+          <span class="stat-label">Species Raised</span>
+          <span class="stat-val" id="pasture-species-count" style="color: var(--green);">0</span>
+        </div>
+        <div class="forest-stat">
+          <span class="stat-label">Goal Minutes</span>
+          <span class="stat-val" id="pasture-total-mins" style="color: var(--accent);">0m</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Paddocks by Species</span>
+        <span class="subtitle">All completed farm goal days</span>
       </div>
       <div class="forest-grove-list" id="pasture-grove-list"></div>
     </section>
@@ -1533,91 +1409,119 @@
   <div id="tab-marine" class="tab-panel">
     <section class="card">
       <div class="card-header">
-        <span class="card-title">Marine Collection</span>
-        <span class="subtitle">100% Daily Goal = 1 Marine Companion</span>
+        <span class="card-title">My Reading Marine</span>
+        <span class="subtitle">100% daily goal = 1 grown marine creature</span>
+      </div>
+      <div class="forest-summary-grid">
+        <div class="forest-stat">
+          <span class="stat-label">Total Creatures</span>
+          <span class="stat-val" id="marine-total-creatures" style="color: #67e8f9;">0</span>
+        </div>
+        <div class="forest-stat">
+          <span class="stat-label">Species Raised</span>
+          <span class="stat-val" id="marine-species-count" style="color: var(--green);">0</span>
+        </div>
+        <div class="forest-stat">
+          <span class="stat-label">Goal Minutes</span>
+          <span class="stat-val" id="marine-total-mins" style="color: var(--amber);">0m</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Reefs & Zones by Species</span>
+        <span class="subtitle">All completed marine goal days</span>
       </div>
       <div class="forest-grove-list" id="marine-grove-list"></div>
     </section>
   </div>
 
-  <!-- TAB 6: INSECTS -->
-  <div id="tab-insects" class="tab-panel">
+  <!-- TAB 6: INSECTARIUM -->
+  <div id="tab-insectarium" class="tab-panel">
     <section class="card">
       <div class="card-header">
-        <span class="card-title">Insectarium Collection</span>
-        <span class="subtitle">Progresses every 33.33% · 100% = Adult</span>
+        <span class="card-title">My Reading Insectarium</span>
+        <span class="subtitle">100% daily goal = 1 grown insect</span>
       </div>
-      <div class="forest-grove-list" id="insect-grove-list"></div>
+      <div class="forest-summary-grid">
+        <div class="forest-stat">
+          <span class="stat-label">Total Insects</span>
+          <span class="stat-val" id="insectarium-total-insects" style="color: #bef264;">0</span>
+        </div>
+        <div class="forest-stat">
+          <span class="stat-label">Species Raised</span>
+          <span class="stat-val" id="insectarium-species-count" style="color: var(--green);">0</span>
+        </div>
+        <div class="forest-stat">
+          <span class="stat-label">Goal Minutes</span>
+          <span class="stat-val" id="insectarium-total-mins" style="color: var(--amber);">0m</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Habitats by Species</span>
+        <span class="subtitle">All completed insect goal days</span>
+      </div>
+      <div class="forest-grove-list" id="insectarium-grove-list"></div>
     </section>
   </div>
 
-  <!-- UNLOCK TOAST -->
-  <div class="unlock-toast" id="unlock-toast" role="status" aria-live="polite">
-    <div style="min-width:0;">
-      <div style="font-size:0.66rem; font-weight:800; color:var(--green); text-transform:uppercase;">Achievement Unlocked</div>
-      <div id="toast-title" style="font-size:0.86rem; font-weight:700;">—</div>
-      <div id="toast-desc" class="subtitle">—</div>
-    </div>
-    <div style="display:flex; gap:6px; flex-shrink:0;">
-      <button type="button" class="btn btn-primary btn-sm" id="toast-share-btn">Share</button>
-      <button type="button" class="btn btn-secondary btn-sm" id="toast-close-btn">✕</button>
-    </div>
-  </div>
-
-  <!-- MODAL: LOG / MANUAL SESSION -->
-  <div class="modal-backdrop" id="log-modal">
+  <!-- MODAL: FINISH / LOG SESSION -->
+  <div class="modal-backdrop" id="session-modal">
     <div class="modal">
       <div class="modal-title">
-        <span id="log-modal-title">Log Reading Session</span>
-        <button type="button" class="icon-btn" id="close-log-modal">✕</button>
+        <span id="session-modal-title">Log Reading Session</span>
+        <button class="icon-btn" id="close-session-modal">✕</button>
       </div>
-      <form id="log-session-form">
+      <form id="session-form">
         <div class="form-grid">
           <div class="form-group full">
-            <label for="session-book-select">Book (from Bookshelf)</label>
-            <select id="session-book-select"></select>
+            <label for="sess-book-select">Book</label>
+            <select id="sess-book-select"></select>
           </div>
-          <div class="form-group full">
-            <label for="session-book-title">Or Book Title</label>
-            <input type="text" id="session-book-title" placeholder="e.g., Piranesi" required />
-          </div>
+
           <div class="form-group">
-            <label for="session-minutes">Duration (minutes)</label>
-            <input type="number" id="session-minutes" min="1" max="1440" required />
+            <label for="sess-date">Date</label>
+            <input type="date" id="sess-date" required />
           </div>
+
           <div class="form-group">
-            <label for="session-rest-minutes">Rest Taken (minutes)</label>
-            <input type="number" id="session-rest-minutes" min="0" max="480" value="0" />
+            <label for="sess-duration-mins">Duration (minutes)</label>
+            <input type="number" id="sess-duration-mins" min="1" max="1440" required />
           </div>
+
           <div class="form-group">
-            <label for="session-pages">Pages Read</label>
-            <input type="number" id="session-pages" min="0" max="2000" value="0" />
+            <label for="sess-start-page">Start Page</label>
+            <input type="number" id="sess-start-page" min="0" placeholder="e.g. 45" />
           </div>
+
           <div class="form-group">
-            <label for="session-chapters">Chapters Completed</label>
-            <input type="number" id="session-chapters" min="0" max="200" value="0" />
+            <label for="sess-end-page">End Page</label>
+            <input type="number" id="sess-end-page" min="0" placeholder="e.g. 62" />
           </div>
-          <div class="form-group">
-            <label for="session-date">Date</label>
-            <input type="date" id="session-date" required />
-          </div>
-          <div class="form-group">
-            <label for="session-time">Start Time</label>
-            <input type="time" id="session-time" required />
-          </div>
+
           <div class="form-group full">
             <label>Focus Rating</label>
-            <div class="chip-group" id="focus-chip-group">
-              <button type="button" class="choice-chip" data-val="1">1 Light</button>
-              <button type="button" class="choice-chip" data-val="2">2 Steady</button>
+            <div class="chip-group" id="focus-chips">
+              <button type="button" class="choice-chip" data-val="1">1 Distracted</button>
+              <button type="button" class="choice-chip" data-val="2">2 Fair</button>
               <button type="button" class="choice-chip selected" data-val="3">3 Good</button>
               <button type="button" class="choice-chip" data-val="4">4 Deep</button>
-              <button type="button" class="choice-chip" data-val="5">5 Immersed</button>
+              <button type="button" class="choice-chip" data-val="5">5 Flow</button>
             </div>
           </div>
-          <div class="form-group full" style="margin-top:6px; display:flex; gap:8px;">
-            <button type="button" class="btn btn-secondary" style="flex:1;" id="cancel-log-btn">Cancel</button>
+
+          <div class="form-group full">
+            <label for="sess-notes">Notes (optional)</label>
+            <input type="text" id="sess-notes" placeholder="Key takeaway, chapter, or thought..." />
+          </div>
+
+          <div class="form-group full" style="margin-top: 4px; display:flex; gap:8px;">
             <button type="submit" class="btn btn-primary" style="flex:1;">Save Session</button>
+            <button type="button" class="btn btn-danger" id="discard-session-btn">Discard</button>
           </div>
         </div>
       </form>
@@ -1628,94 +1532,46 @@
   <div class="modal-backdrop" id="book-modal">
     <div class="modal">
       <div class="modal-title">
-        <span id="book-modal-title">Add Book to Bookshelf</span>
-        <button type="button" class="icon-btn" id="close-book-modal">✕</button>
+        <span id="book-modal-title">Add Book to Shelf</span>
+        <button class="icon-btn" id="close-book-modal">✕</button>
       </div>
       <form id="book-form">
         <input type="hidden" id="book-edit-id" />
         <div class="form-grid">
           <div class="form-group full">
-            <label for="book-title-input">Title</label>
-            <input type="text" id="book-title-input" placeholder="Book title" required />
+            <label for="book-title-input">Book Title</label>
+            <input type="text" id="book-title-input" placeholder="e.g. Atomic Habits" required />
           </div>
-          <div class="form-group">
+
+          <div class="form-group full">
             <label for="book-author-input">Author</label>
-            <input type="text" id="book-author-input" placeholder="Author name" />
+            <input type="text" id="book-author-input" placeholder="e.g. James Clear" />
           </div>
-          <div class="form-group">
-            <label for="book-genre-input">Genre</label>
-            <input type="text" id="book-genre-input" placeholder="e.g., Fantasy, Science, History" />
-          </div>
+
           <div class="form-group">
             <label for="book-total-pages-input">Total Pages</label>
-            <input type="number" id="book-total-pages-input" min="1" max="10000" value="300" required />
+            <input type="number" id="book-total-pages-input" min="1" placeholder="e.g. 320" required />
           </div>
+
           <div class="form-group">
             <label for="book-current-page-input">Current Page</label>
-            <input type="number" id="book-current-page-input" min="0" max="10000" value="0" required />
+            <input type="number" id="book-current-page-input" min="0" value="0" required />
           </div>
+
           <div class="form-group full">
-            <label for="book-status-select">Status</label>
-            <select id="book-status-select">
+            <label for="book-status-input">Status</label>
+            <select id="book-status-input">
               <option value="reading">Reading</option>
               <option value="havent_read">Haven't Read</option>
-              <option value="finished">Finished</option>
               <option value="dnf">DNF (Did Not Finish)</option>
             </select>
           </div>
-          <div class="form-group full" style="margin-top:6px; display:flex; gap:8px;">
-            <button type="button" class="btn btn-secondary" style="flex:1;" id="cancel-book-btn">Cancel</button>
-            <button type="submit" class="btn btn-primary" style="flex:1;">Save Book</button>
+
+          <div class="form-group full" style="margin-top: 4px;">
+            <button type="submit" class="btn btn-primary" style="width:100%;">Save Book</button>
           </div>
         </div>
       </form>
-    </div>
-  </div>
-
-  <!-- MODAL: APPEARANCE -->
-  <div class="modal-backdrop" id="appearance-modal">
-    <div class="modal">
-      <div class="modal-title">
-        <span>Change Appearance</span>
-        <button type="button" class="icon-btn" id="close-appearance-modal">✕</button>
-      </div>
-      <div class="form-grid">
-        <div class="form-group full">
-          <label>Brightness Mode</label>
-          <div class="chip-group" id="app-mode-group">
-            <button type="button" class="choice-chip" data-mode="light">Light Mode</button>
-            <button type="button" class="choice-chip" data-mode="between">In Between</button>
-            <button type="button" class="choice-chip selected" data-mode="dark">Dark Mode</button>
-          </div>
-        </div>
-
-        <div class="form-group full">
-          <label>Color Palette (Primary + Secondary)</label>
-          <div class="palette-list" id="app-palette-list"></div>
-        </div>
-
-        <div class="form-group">
-          <label>Font</label>
-          <div class="chip-group" id="app-font-group">
-            <button type="button" class="choice-chip selected" data-font="sans">System Sans</button>
-            <button type="button" class="choice-chip" data-font="serif">Serif</button>
-            <button type="button" class="choice-chip" data-font="mono">Monospace</button>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>Font Size</label>
-          <div class="chip-group" id="app-size-group">
-            <button type="button" class="choice-chip" data-size="small">Small</button>
-            <button type="button" class="choice-chip selected" data-size="medium">Medium</button>
-            <button type="button" class="choice-chip" data-size="large">Large</button>
-          </div>
-        </div>
-
-        <div class="form-group full" style="margin-top:6px;">
-          <button type="button" class="btn btn-primary" id="done-appearance-btn">Done</button>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -1723,184 +1579,167 @@
   <div class="modal-backdrop" id="settings-modal">
     <div class="modal">
       <div class="modal-title">
-        <span>Goals & Backup</span>
-        <button type="button" class="icon-btn" id="close-settings-modal">✕</button>
+        <span>Goals & Offline Backup</span>
+        <button class="icon-btn" id="close-settings-modal">✕</button>
       </div>
       <div class="form-grid">
         <div class="form-group">
-          <label for="settings-daily-goal">Daily Reading Goal (min)</label>
-          <input type="number" id="settings-daily-goal" min="1" max="720" />
+          <label for="set-daily-mins">Daily Goal (minutes)</label>
+          <input type="number" id="set-daily-mins" min="1" max="720" />
         </div>
         <div class="form-group">
-          <label for="settings-session-target">Session Target (min)</label>
-          <input type="number" id="settings-session-target" min="0" max="600" />
+          <label for="set-session-mins">Default Session Target (min)</label>
+          <input type="number" id="set-session-mins" min="0" max="600" />
         </div>
-        <div class="form-group full">
-          <label for="settings-rest-target">Manual Rest Time (min)</label>
-          <input type="number" id="settings-rest-target" min="1" max="120" />
+        <div class="form-group full" style="margin-top: 4px;">
+          <button type="button" class="btn btn-primary" id="save-settings-btn" style="width:100%;">Save Goals</button>
         </div>
-        <div class="form-group full" style="margin-top:4px; display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-secondary" style="flex:1;" id="export-json-btn">Export JSON</button>
-          <button type="button" class="btn btn-secondary" style="flex:1;" id="export-csv-btn">Export CSV</button>
-          <button type="button" class="btn btn-secondary" style="flex:1;" id="import-json-btn">Import JSON</button>
-          <input type="file" id="import-json-input" accept="application/json" style="display:none;" />
-        </div>
-        <div class="form-group full" style="margin-top:6px; display:flex; gap:8px;">
-          <button type="button" class="btn btn-danger" id="reset-data-btn">Reset Data</button>
-          <button type="button" class="btn btn-primary" style="flex:1;" id="save-settings-btn">Save Goals</button>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- MODAL: MILESTONE SHARE CARD -->
-  <div class="modal-backdrop" id="milestone-modal">
-    <div class="modal">
-      <div class="modal-title">
-        <span>Milestone Summary</span>
-        <button type="button" class="icon-btn" id="close-milestone-modal">✕</button>
-      </div>
-      <div class="milestone-box">
-        <div style="font-size:0.68rem; font-weight:800; color:var(--accent); text-transform:uppercase;">ReadLog</div>
-        <div id="milestone-title" style="font-size:1.05rem; font-weight:800; margin-top:4px;">—</div>
-        <div id="milestone-desc" class="subtitle" style="margin-top:2px;">—</div>
-        <div id="milestone-stats" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:12px;"></div>
-      </div>
-      <div style="display:flex; gap:8px;">
-        <button type="button" class="btn btn-primary" style="flex:1;" id="download-milestone-png">Download Card</button>
-        <button type="button" class="btn btn-secondary" style="flex:1;" id="copy-milestone-text">Copy Text</button>
+        <div class="form-group full" style="margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--border);">
+          <label>JSON Backup & Restore</label>
+          <div style="display:flex; gap:8px; margin-top:4px;">
+            <button type="button" class="btn btn-secondary" id="export-json-btn" style="flex:1;">Export JSON</button>
+            <button type="button" class="btn btn-secondary" id="import-json-btn" style="flex:1;">Import JSON</button>
+            <input type="file" id="import-file-input" accept="application/json" style="display:none;" />
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    (() => {
-      const STORAGE_KEY = "readlog_tracker_v1";
+    (function () {
+      const STORAGE_KEY = 'readlog_v1_data';
 
-      const PALETTES = [
-        { id: "paper_ink", name: "Paper & Ink", primary: "#2B4C7E", secondary: "#C97A2B" },
-        { id: "moss_terracotta", name: "Moss & Terracotta", primary: "#2F6F4E", secondary: "#C86D51" },
-        { id: "slate_ochre", name: "Slate & Ochre", primary: "#3B5266", secondary: "#B88B3A" },
-        { id: "berry_sage", name: "Berry & Sage", primary: "#6E4466", secondary: "#5E8068" },
-        { id: "cobalt_coral", name: "Cobalt & Coral", primary: "#2C5AA0", secondary: "#D16B54" }
-      ];
-
-      const SPECIES = {
-        tree: [
-          { id: "oak", name: "Oak" },
-          { id: "pine", name: "Pine" },
-          { id: "birch", name: "Birch" },
-          { id: "maple", name: "Maple" }
-        ],
-        bird: [
-          { id: "robin", name: "Robin" },
-          { id: "wren", name: "Wren" },
-          { id: "owl", name: "Owl" },
-          { id: "finch", name: "Finch" }
-        ],
-        farm: [
-          { id: "wheat", name: "Wheat" },
-          { id: "sunflower", name: "Sunflower" },
-          { id: "sheep", name: "Sheep" },
-          { id: "goat", name: "Goat" }
-        ],
-        aqua: [
-          { id: "kelp", name: "Kelp" },
-          { id: "coral", name: "Coral" },
-          { id: "turtle", name: "Sea Turtle" },
-          { id: "ray", name: "Manta Ray" }
-        ],
-        insect: [
-          { id: "monarch_butterfly", name: "Monarch Butterfly" },
-          { id: "hercules_beetle", name: "Hercules Beetle" },
-          { id: "orchid_mantis", name: "Orchid Mantis" },
-          { id: "periodical_cicada", name: "Periodical Cicada" },
-          { id: "blue_morpho_butterfly", name: "Blue Morpho Butterfly" }
-        ]
+      const TREE_SPECIES = {
+        oak: { name: 'Oak', stages: ['1. Seed', '2. Sprout', '3. Sapling', '4. Mighty Oak'] },
+        pine: { name: 'Pine', stages: ['1. Seed', '2. Needle Sprout', '3. Young Fir', '4. Alpine Pine'] },
+        sakura: { name: 'Sakura', stages: ['1. Seed', '2. Bud Sprout', '3. Leafy Tree', '4. Bloom Sakura'] },
+        baobab: { name: 'Baobab', stages: ['1. Seed', '2. Root Sprout', '3. Thick Trunk', '4. Ancient Baobab'] }
       };
 
-      const INSECT_PHASES = [
-        { pct: 0, label: "Egg" },
-        { pct: 33.33, label: "Larva / Nymph" },
-        { pct: 66.66, label: "Pupa / Sub-Adult" },
-        { pct: 100, label: "Adult" }
-      ];
+      const BIRD_SPECIES = {
+        robin: { name: 'Robin', stages: ['1. Egg', '2. Hatchling', '3. Fledgling', '4. Song Robin'] },
+        owl: { name: 'Owl', stages: ['1. Egg', '2. Owlet', '3. Branch Owl', '4. Night Owl'] },
+        kingfisher: { name: 'Kingfisher', stages: ['1. Egg', '2. Chick', '3. River Chick', '4. Kingfisher'] },
+        eagle: { name: 'Eagle', stages: ['1. Egg', '2. Eaglet', '3. Cliff Eaglet', '4. Soaring Eagle'] }
+      };
 
-      const STANDARD_PHASES = [
-        { pct: 0, label: "Seed" },
-        { pct: 25, label: "Germination" },
-        { pct: 50, label: "Sprout" },
-        { pct: 75, label: "Sapling" },
-        { pct: 100, label: "Mature" }
-      ];
+      const FARM_SPECIES = {
+        cow: { name: 'Cow', stages: ['1. Calf', '2. Young Calf', '3. Heifer', '4. Pasture Cow'] },
+        sheep: { name: 'Sheep', stages: ['1. Lamb', '2. Spring Lamb', '3. Woolly Sheep', '4. Flock Sheep'] },
+        pig: { name: 'Pig', stages: ['1. Piglet', '2. Pink Piglet', '3. Young Hog', '4. Meadow Pig'] },
+        chicken: { name: 'Chicken', stages: ['1. Egg', '2. Chick', '3. Pullet', '4. Rooster / Hen'] }
+      };
 
-      const ACHIEVEMENTS = [
-        { id: "first_page", title: "First Page Logged", desc: "Complete your first reading session.", target: 1, unit: "session" },
-        { id: "habit_3", title: "Habit Chain: 3 Days", desc: "Hit your daily reading goal for 3 consecutive days.", target: 3, unit: "days" },
-        { id: "habit_7", title: "Habit Chain: 7 Days", desc: "Hit your daily reading goal for 7 consecutive days.", target: 7, unit: "days" },
-        { id: "habit_14", title: "Habit Chain: 14 Days", desc: "Hit your daily reading goal for 14 consecutive days.", target: 14, unit: "days" },
-        { id: "habit_30", title: "Habit Chain: 30 Days", desc: "Hit your daily reading goal for 30 consecutive days.", target: 30, unit: "days" },
-        { id: "habit_100", title: "Habit Chain: 100 Days", desc: "Hit your daily reading goal for 100 consecutive days.", target: 100, unit: "days" },
-        { id: "time_10h", title: "Time Milestone: 10 Hours", desc: "Reach 10 hours of cumulative reading time.", target: 600, unit: "min" },
-        { id: "time_50h", title: "Time Milestone: 50 Hours", desc: "Reach 50 hours of cumulative reading time.", target: 3000, unit: "min" },
-        { id: "time_100h", title: "Time Milestone: 100 Hours", desc: "Reach 100 hours of cumulative reading time.", target: 6000, unit: "min" },
-        { id: "time_500h", title: "Time Milestone: 500 Hours", desc: "Reach 500 hours of cumulative reading time.", target: 30000, unit: "min" },
-        { id: "over_150", title: "Daily Overachiever: 150%", desc: "Hit 150% of your daily reading goal in a single day.", target: 150, unit: "% goal" },
-        { id: "over_200", title: "Daily Overachiever: 200%", desc: "Hit 200% of your daily reading goal in a single day.", target: 200, unit: "% goal" },
-        { id: "books_1", title: "Cover to Cover: 1 Book", desc: "Finish 1 book on your bookshelf.", target: 1, unit: "books" },
-        { id: "books_5", title: "Cover to Cover: 5 Books", desc: "Finish 5 books on your bookshelf.", target: 5, unit: "books" },
-        { id: "books_12", title: "Cover to Cover: 12 Books", desc: "Finish 12 books on your bookshelf.", target: 12, unit: "books" },
-        { id: "books_25", title: "Cover to Cover: 25 Books", desc: "Finish 25 books on your bookshelf.", target: 25, unit: "books" },
-        { id: "genre_3", title: "Genre Hopper: 3 Genres", desc: "Read books across 3 different genres.", target: 3, unit: "genres" },
-        { id: "genre_5", title: "Genre Hopper: 5 Genres", desc: "Read books across 5 different genres.", target: 5, unit: "genres" },
-        { id: "genre_8", title: "Genre Hopper: 8 Genres", desc: "Read books across 8 different genres.", target: 8, unit: "genres" },
-        { id: "chapter_steady", title: "Chapter Steady", desc: "Log multiple sessions or chapters on a single book.", target: 1, unit: "book" },
-        { id: "mindful_dnf", title: "Mindful DNF", desc: "Mark a book as DNF (Did Not Finish).", target: 1, unit: "book" },
-        { id: "tod_regular", title: "Time-of-Day Regular", desc: "Log 3 sessions in a single time-of-day slot.", target: 3, unit: "sessions" },
-        { id: "target_finisher", title: "Target Finisher", desc: "Hit or exceed your custom session target 3 times.", target: 3, unit: "times" },
-        { id: "pages_500", title: "Page Turner: 500 Pages", desc: "Reach 500 total pages read.", target: 500, unit: "pages" },
-        { id: "pages_1000", title: "Page Turner: 1,000 Pages", desc: "Reach 1,000 total pages read.", target: 1000, unit: "pages" },
-        { id: "pages_5000", title: "Page Turner: 5,000 Pages", desc: "Reach 5,000 total pages read.", target: 5000, unit: "pages" },
-        { id: "pages_10000", title: "Page Turner: 10,000 Pages", desc: "Reach 10,000 total pages read.", target: 10000, unit: "pages" },
-        { id: "backup_pro", title: "Backup Pro", desc: "Export a JSON or CSV backup.", target: 1, unit: "backup" }
-      ];
+      const AQUA_SPECIES = {
+        clownfish: { name: 'Clownfish', stages: ['1. Egg Cluster', '2. Larva', '3. Juvenile', '4. Clownfish'] },
+        seahorse: { name: 'Seahorse', stages: ['1. Fry', '2. Baby Seahorse', '3. Coral Seahorse', '4. Adult Seahorse'] },
+        turtle: { name: 'Sea Turtle', stages: ['1. Hatchling Egg', '2. Hatchling', '3. Juvenile Turtle', '4. Ocean Turtle'] },
+        dolphin: { name: 'Dolphin', stages: ['1. Calf', '2. Young Calf', '3. Lagoon Dolphin', '4. Bottlenose Dolphin'] }
+      };
 
-      function todayKey(d = new Date()) {
-        const y = d.getFullYear();
-        const m = String(d.getMonth() + 1).padStart(2, "0");
-        const day = String(d.getDate()).padStart(2, "0");
-        return `${y}-${m}-${day}`;
-      }
+      const INSECT_SPECIES = {
+        monarch: { name: 'Monarch Butterfly', stages: ['1. Egg', '2. Larva / Nymph', '3. Pupa / Sub-Adult', '4. Adult'] },
+        hercules: { name: 'Hercules Beetle', stages: ['1. Egg', '2. Larva / Nymph', '3. Pupa / Sub-Adult', '4. Adult'] },
+        orchid_mantis: { name: 'Orchid Mantis', stages: ['1. Egg', '2. Larva / Nymph', '3. Pupa / Sub-Adult', '4. Adult'] },
+        periodical_cicada: { name: 'Periodical Cicada', stages: ['1. Egg', '2. Larva / Nymph', '3. Pupa / Sub-Adult', '4. Adult'] },
+        blue_morpho: { name: 'Blue Morpho Butterfly', stages: ['1. Egg', '2. Larva / Nymph', '3. Pupa / Sub-Adult', '4. Adult'] }
+      };
 
-      function nowTimeStr(d = new Date()) {
-        return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+      const KIND_CONFIG = {
+        tree: {
+          label: 'Tree',
+          speciesMap: TREE_SPECIES,
+          defaultSpecies: 'oak',
+          tabId: 'forest',
+          countElId: 'header-forest-count',
+          stageBoxClass: '',
+          goalPrefix: 'Daily',
+          goalSuffix: 'Goal'
+        },
+        bird: {
+          label: 'Bird',
+          speciesMap: BIRD_SPECIES,
+          defaultSpecies: 'robin',
+          tabId: 'aviary',
+          countElId: 'header-aviary-count',
+          stageBoxClass: 'bird-mode',
+          goalPrefix: 'Daily',
+          goalSuffix: 'Goal'
+        },
+        farm: {
+          label: 'Farm',
+          speciesMap: FARM_SPECIES,
+          defaultSpecies: 'cow',
+          tabId: 'pasture',
+          countElId: 'header-pasture-count',
+          stageBoxClass: 'farm-mode',
+          goalPrefix: 'Daily',
+          goalSuffix: 'Goal'
+        },
+        aqua: {
+          label: 'Aqua',
+          speciesMap: AQUA_SPECIES,
+          defaultSpecies: 'clownfish',
+          tabId: 'marine',
+          countElId: 'header-marine-count',
+          stageBoxClass: 'aqua-mode',
+          goalPrefix: 'Daily',
+          goalSuffix: 'Goal'
+        },
+        insect: {
+          label: 'Insect',
+          speciesMap: INSECT_SPECIES,
+          defaultSpecies: 'monarch',
+          tabId: 'insectarium',
+          countElId: 'header-insectarium-count',
+          stageBoxClass: 'insect-mode',
+          goalPrefix: 'Daily',
+          goalSuffix: 'Goal'
+        }
+      };
+
+      function todayKey(offsetDays = 0) {
+        const d = new Date();
+        d.setDate(d.getDate() + offsetDays);
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
       }
 
       function defaultState() {
         return {
-          dailyGoalMins: 60,
-          sessionTargetMins: 20,
-          manualRestMins: 5,
-          companionKind: "tree",
-          companionSpecies: {
-            tree: "oak",
-            bird: "robin",
-            farm: "wheat",
-            aqua: "kelp",
-            insect: "monarch_butterfly"
+          settings: {
+            dailyGoalMins: 60,
+            defaultSessionMins: 20,
+            companionKind: 'tree',
+            selectedSpeciesByKind: {
+              tree: 'oak',
+              bird: 'robin',
+              farm: 'cow',
+              aqua: 'clownfish',
+              insect: 'monarch'
+            }
           },
-          appearance: {
-            mode: "dark",
-            palette: "moss_terracotta",
-            font: "sans",
-            size: "medium"
-          },
-          books: [],
+          books: [
+            {
+              id: 'b_default_1',
+              title: 'Atomic Habits',
+              author: 'James Clear',
+              totalPages: 320,
+              currentPage: 0,
+              status: 'reading'
+            }
+          ],
           sessions: [],
-          achievements: {
-            unlocked: {},
-            backupCount: 0,
-            targetHits: 0
+          dailyCompanions: {},
+          timer: {
+            status: 'idle', // idle | running | paused
+            accumulatedMs: 0,
+            lastStartTs: null,
+            sessionTargetMins: 20
           }
         };
       }
@@ -1909,1217 +1748,1170 @@
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return defaultState();
-          const p = JSON.parse(raw);
+          const parsed = JSON.parse(raw);
           const def = defaultState();
           return {
-            ...def,
-            ...p,
-            companionSpecies: { ...def.companionSpecies, ...(p.companionSpecies || {}) },
-            appearance: { ...def.appearance, ...(p.appearance || {}) },
-            books: Array.isArray(p.books) ? p.books : [],
-            sessions: Array.isArray(p.sessions) ? p.sessions : [],
-            achievements: {
-              ...def.achievements,
-              ...(p.achievements || {}),
-              unlocked: { ...(p.achievements?.unlocked || {}) }
-            }
+            settings: {
+              ...def.settings,
+              ...(parsed.settings || {}),
+              selectedSpeciesByKind: {
+                ...def.settings.selectedSpeciesByKind,
+                ...((parsed.settings && parsed.settings.selectedSpeciesByKind) || {})
+              }
+            },
+            books: Array.isArray(parsed.books) ? parsed.books : def.books,
+            sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+            dailyCompanions: parsed.dailyCompanions && typeof parsed.dailyCompanions === 'object' ? parsed.dailyCompanions : {},
+            timer: { ...def.timer, ...(parsed.timer || {}) }
           };
-        } catch {
+        } catch (e) {
           return defaultState();
         }
       }
 
       let state = loadState();
-
-      let timerMode = "idle"; // "idle" | "reading" | "paused_reading" | "resting" | "paused_rest"
-      let readingElapsedSecs = 0;
-      let restRemainingSecs = (Number(state.manualRestMins) || 5) * 60;
-      let restUsedSecs = 0;
-      let lastTickMs = null;
-      let currentFocus = 3;
-      let activeTimeframe = "day";
-      let activeChartMetric = "minutes";
-      let activeAchFilter = "all";
-      let activeMilestoneId = null;
-      let toastTimeout = null;
+      let activeMainTab = 'tracker';
+      let activeTimeframe = 'day';
+      let activeChartMetric = 'minutes';
+      let selectedFocusRating = 3;
+      let pendingSessionDraft = null;
 
       function saveState() {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       }
 
-      function applyAppearance() {
-        const app = state.appearance;
-        const pal = PALETTES.find((p) => p.id === app.palette) || PALETTES[1];
-        document.body.setAttribute("data-mode", app.mode);
-        document.body.setAttribute("data-font", app.font);
-        document.body.setAttribute("data-size", app.size);
-        document.documentElement.style.setProperty("--accent", pal.primary);
-        document.documentElement.style.setProperty("--green", pal.secondary);
-        saveState();
+      function formatDurationShort(totalSecs) {
+        const mins = Math.round(totalSecs / 60);
+        if (mins < 60) return `${mins}m`;
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        return m > 0 ? `${h}h ${m}m` : `${h}h`;
       }
 
-      function escapeHtml(str) {
-        return String(str || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
+      function formatClock(ms) {
+        const totalSecs = Math.max(0, Math.floor(ms / 1000));
+        const h = Math.floor(totalSecs / 3600);
+        const m = Math.floor((totalSecs % 3600) / 60);
+        const s = totalSecs % 60;
+        return [h, m, s].map(v => String(v).padStart(2, '0')).join(':');
       }
 
-      function formatHMS(totalSecs) {
-        const s = Math.max(0, Math.floor(totalSecs));
-        const h = Math.floor(s / 3600);
-        const m = Math.floor((s % 3600) / 60);
-        const sec = s % 60;
-        return [h, m, sec].map((n) => String(n).padStart(2, "0")).join(":");
-      }
-
-      function formatMins(mins) {
-        const m = Math.round(mins);
-        if (m < 60) return `${m}m`;
-        const h = Math.floor(m / 60);
-        const rem = m % 60;
-        return rem ? `${h}h ${rem}m` : `${h}h`;
-      }
-
-      function getMinutesByDay() {
-        const map = {};
-        for (const s of state.sessions) {
-          if (!s.date) continue;
-          map[s.date] = (map[s.date] || 0) + (Number(s.minutes) || 0);
+      function getCurrentTimerMs() {
+        let ms = state.timer.accumulatedMs || 0;
+        if (state.timer.status === 'running' && state.timer.lastStartTs) {
+          ms += Math.max(0, Date.now() - state.timer.lastStartTs);
         }
-        return map;
+        return ms;
       }
 
-      function computeStreaks(dayMap) {
-        const goal = Math.max(1, Number(state.dailyGoalMins) || 60);
-        const days = Object.keys(dayMap).filter((d) => dayMap[d] >= goal).sort();
-        let best = 0;
-        let run = 0;
-        let prev = null;
-        for (const dStr of days) {
-          const dt = new Date(dStr + "T12:00:00");
-          if (!prev) run = 1;
-          else run = Math.round((dt - prev) / 86400000) === 1 ? run + 1 : 1;
-          if (run > best) best = run;
-          prev = dt;
-        }
-
-        let current = 0;
-        const today = new Date();
-        const cursor = new Date(today);
-        if ((dayMap[todayKey(today)] || 0) < goal) {
-          cursor.setDate(cursor.getDate() - 1);
-        }
-        while ((dayMap[todayKey(cursor)] || 0) >= goal) {
-          current += 1;
-          cursor.setDate(cursor.getDate() - 1);
-        }
-        return { current, best };
+      function getMinutesForDate(dateStr) {
+        const secs = state.sessions
+          .filter(s => s.date === dateStr)
+          .reduce((acc, s) => acc + (Number(s.durationSecs) || 0), 0);
+        return secs / 60;
       }
 
-      function computeAchievementValues() {
-        const dayMap = getMinutesByDay();
-        const streaks = computeStreaks(dayMap);
-        const totalMins = state.sessions.reduce((acc, s) => acc + (Number(s.minutes) || 0), 0);
-        const totalPages = state.sessions.reduce((acc, s) => acc + (Number(s.pages) || 0), 0);
-        const goal = Math.max(1, Number(state.dailyGoalMins) || 60);
-        const maxGoalPct = Object.values(dayMap).reduce((mx, m) => Math.max(mx, Math.round((m / goal) * 100)), 0);
-
-        const finishedBooks = state.books.filter((b) => b.status === "finished").length;
-        const dnfBooks = state.books.filter((b) => b.status === "dnf").length;
-        const genres = new Set(
-          state.books
-            .filter((b) => (b.currentPage || 0) > 0 || b.status === "finished" || b.status === "reading")
-            .map((b) => (b.genre || "").trim().toLowerCase())
-            .filter(Boolean)
-        );
-
-        const bookSessions = {};
-        const bookChapters = {};
-        const slots = { morning: 0, afternoon: 0, evening: 0, night: 0 };
-        for (const s of state.sessions) {
-          if (s.bookId) {
-            bookSessions[s.bookId] = (bookSessions[s.bookId] || 0) + 1;
-            bookChapters[s.bookId] = (bookChapters[s.bookId] || 0) + (Number(s.chapters) || 0);
-          }
-          const hr = Number((s.time || "12:00").split(":")[0]);
-          if (hr >= 5 && hr < 12) slots.morning += 1;
-          else if (hr >= 12 && hr < 17) slots.afternoon += 1;
-          else if (hr >= 17 && hr < 22) slots.evening += 1;
-          else slots.night += 1;
-        }
-
-        const steadyBooks = Object.keys(bookSessions).filter(
-          (id) => bookSessions[id] >= 2 || (bookChapters[id] || 0) >= 2
-        ).length;
-        const maxSlot = Math.max(slots.morning, slots.afternoon, slots.evening, slots.night);
-
-        return {
-          first_page: Math.min(1, state.sessions.length),
-          habit_3: Math.min(3, streaks.best),
-          habit_7: Math.min(7, streaks.best),
-          habit_14: Math.min(14, streaks.best),
-          habit_30: Math.min(30, streaks.best),
-          habit_100: Math.min(100, streaks.best),
-          time_10h: Math.min(600, Math.round(totalMins)),
-          time_50h: Math.min(3000, Math.round(totalMins)),
-          time_100h: Math.min(6000, Math.round(totalMins)),
-          time_500h: Math.min(30000, Math.round(totalMins)),
-          over_150: Math.min(150, maxGoalPct),
-          over_200: Math.min(200, maxGoalPct),
-          books_1: Math.min(1, finishedBooks),
-          books_5: Math.min(5, finishedBooks),
-          books_12: Math.min(12, finishedBooks),
-          books_25: Math.min(25, finishedBooks),
-          genre_3: Math.min(3, genres.size),
-          genre_5: Math.min(5, genres.size),
-          genre_8: Math.min(8, genres.size),
-          chapter_steady: Math.min(1, steadyBooks),
-          mindful_dnf: Math.min(1, dnfBooks),
-          tod_regular: Math.min(3, maxSlot),
-          target_finisher: Math.min(3, Number(state.achievements.targetHits) || 0),
-          pages_500: Math.min(500, totalPages),
-          pages_1000: Math.min(1000, totalPages),
-          pages_5000: Math.min(5000, totalPages),
-          pages_10000: Math.min(10000, totalPages),
-          backup_pro: Math.min(1, Number(state.achievements.backupCount) || 0)
-        };
+      // Progress phase advances after every 33.33% (0% -> stage 0, >=33.33% -> stage 1, >=66.66% -> stage 2, >=99.99% -> stage 3)
+      function getStageIndexFromPct(pct) {
+        if (pct >= 99.99) return 3;
+        if (pct >= 66.66) return 2;
+        if (pct >= 33.33) return 1;
+        return 0;
       }
 
-      function syncAchievements() {
-        const vals = computeAchievementValues();
-        const unlockedNow = [];
-        const today = todayKey();
-        for (const a of ACHIEVEMENTS) {
-          if ((vals[a.id] ?? 0) >= a.target && !state.achievements.unlocked[a.id]) {
-            state.achievements.unlocked[a.id] = today;
-            unlockedNow.push(a);
-          }
-        }
-        if (unlockedNow.length) {
+      function syncTodayCompanion(minsToday, goalMins) {
+        const key = todayKey(0);
+        const kind = state.settings.companionKind || 'tree';
+        const speciesMap = KIND_CONFIG[kind].speciesMap;
+        const selectedSpecies = state.settings.selectedSpeciesByKind[kind] || KIND_CONFIG[kind].defaultSpecies;
+        const species = speciesMap[selectedSpecies] ? selectedSpecies : KIND_CONFIG[kind].defaultSpecies;
+        const pct = goalMins > 0 ? (minsToday / goalMins) * 100 : 0;
+        const completed = pct >= 100;
+
+        if (minsToday > 0 || state.dailyCompanions[key]) {
+          const prev = state.dailyCompanions[key] || {};
+          state.dailyCompanions[key] = {
+            ...prev,
+            date: key,
+            kind,
+            species,
+            goalMins,
+            completed: prev.completed || completed
+          };
           saveState();
-          showUnlockToast(unlockedNow[0]);
         }
-        return vals;
+        return { kind, species, pct, completed };
       }
 
-      function showUnlockToast(ach) {
-        const el = document.getElementById("unlock-toast");
-        document.getElementById("toast-title").textContent = ach.title;
-        document.getElementById("toast-desc").textContent = ach.desc;
-        document.getElementById("toast-share-btn").onclick = () => openMilestoneModal(ach.id);
-        el.classList.add("show");
-        clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => el.classList.remove("show"), 5500);
-      }
-
-      function openMilestoneModal(achId) {
-        const ach = ACHIEVEMENTS.find((a) => a.id === achId) || ACHIEVEMENTS[0];
-        activeMilestoneId = ach.id;
-        const streaks = computeStreaks(getMinutesByDay());
-        const finished = state.books.filter((b) => b.status === "finished").length;
-        const totalMins = state.sessions.reduce((acc, s) => acc + (Number(s.minutes) || 0), 0);
-
-        document.getElementById("milestone-title").textContent = ach.title;
-        document.getElementById("milestone-desc").textContent = ach.desc;
-        document.getElementById("milestone-stats").innerHTML = `
-          <div class="stat-pill"><span class="stat-label">Best Streak</span><span class="stat-val">${streaks.best}d</span></div>
-          <div class="stat-pill"><span class="stat-label">Finished</span><span class="stat-val">${finished}</span></div>
-          <div class="stat-pill"><span class="stat-label">Total Time</span><span class="stat-val">${formatMins(totalMins)}</span></div>
-        `;
-        document.getElementById("milestone-modal").classList.add("open");
-      }
-
-      function getPhasesForKind(kind) {
-        return kind === "insect" ? INSECT_PHASES : STANDARD_PHASES;
-      }
-
-      function getPhaseIndex(kind, pct) {
-        const phases = getPhasesForKind(kind);
-        let idx = 0;
-        phases.forEach((ph, i) => {
-          if (pct >= ph.pct) idx = i;
-        });
-        return idx;
-      }
-
-      function renderCompanionSvg(svgEl, kind, pct) {
-        const p = Math.max(0, pct);
-        if (kind === "insect") {
-          const step = getPhaseIndex("insect", p);
-          if (step === 0) {
-            svgEl.innerHTML = `<ellipse cx="65" cy="76" rx="14" ry="18" fill="rgba(167,139,250,0.35)" stroke="#a78bfa" stroke-width="2.5"/><circle cx="60" cy="70" r="3" fill="#ede9fe"/>`;
-          } else if (step === 1) {
-            svgEl.innerHTML = `<path d="M32 78 Q48 64 65 76 Q82 88 98 72" stroke="#a78bfa" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="98" cy="72" r="7" fill="#38bdf8"/>`;
-          } else if (step === 2) {
-            svgEl.innerHTML = `<path d="M65 34 C82 46 82 84 65 98 C48 84 48 46 65 34 Z" fill="rgba(167,139,250,0.4)" stroke="#a78bfa" stroke-width="2.5"/><line x1="65" y1="44" x2="65" y2="88" stroke="#ede9fe" stroke-width="1.5" stroke-dasharray="3 3"/>`;
-          } else {
-            svgEl.innerHTML = `<ellipse cx="38" cy="56" rx="22" ry="14" transform="rotate(-18 38 56)" fill="#a78bfa"/><ellipse cx="92" cy="56" rx="22" ry="14" transform="rotate(18 92 56)" fill="#a78bfa"/><ellipse cx="42" cy="78" rx="16" ry="11" transform="rotate(15 42 78)" fill="#38bdf8"/><ellipse cx="88" cy="78" rx="16" ry="11" transform="rotate(-15 88 78)" fill="#38bdf8"/><rect x="62" y="46" width="6" height="42" rx="3" fill="#f8fafc"/>`;
-          }
-          return;
-        }
-
-        if (kind === "tree") {
-          if (p < 25) {
-            svgEl.innerHTML = `<ellipse cx="65" cy="96" rx="14" ry="8" fill="#92400e"/><path d="M65 88 V76" stroke="#10b981" stroke-width="3" stroke-linecap="round"/><ellipse cx="65" cy="73" rx="6" ry="4" fill="#34d399"/>`;
-          } else if (p < 50) {
-            svgEl.innerHTML = `<path d="M65 98 V66" stroke="#78350f" stroke-width="4" stroke-linecap="round"/><circle cx="65" cy="60" r="11" fill="#10b981"/><circle cx="56" cy="65" r="7" fill="#34d399"/>`;
-          } else if (p < 75) {
-            svgEl.innerHTML = `<path d="M65 100 V54" stroke="#78350f" stroke-width="5" stroke-linecap="round"/><circle cx="65" cy="46" r="18" fill="#10b981"/><circle cx="51" cy="54" r="12" fill="#059669"/><circle cx="79" cy="54" r="12" fill="#34d399"/>`;
-          } else {
-            svgEl.innerHTML = `<path d="M65 102 V46" stroke="#78350f" stroke-width="6" stroke-linecap="round"/><circle cx="65" cy="38" r="24" fill="#10b981"/><circle cx="46" cy="48" r="15" fill="#059669"/><circle cx="84" cy="48" r="15" fill="#059669"/><circle cx="55" cy="34" r="5" fill="#fbbf24"/><circle cx="76" cy="44" r="5" fill="#f87171"/>`;
-          }
-        } else if (kind === "bird") {
-          if (p < 25) {
-            svgEl.innerHTML = `<ellipse cx="65" cy="76" rx="18" ry="22" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/><path d="M52 68 L60 73 L68 67 L78 72" stroke="#64748b" stroke-width="2" fill="none"/>`;
-          } else if (p < 60) {
-            svgEl.innerHTML = `<circle cx="65" cy="72" r="16" fill="#38bdf8"/><circle cx="70" cy="68" r="3" fill="#0f172a"/><polygon points="80,71 90,74 80,77" fill="#f59e0b"/>`;
-          } else {
-            svgEl.innerHTML = `<path d="M22 64 Q44 38 65 60 Q86 38 108 64 Q86 58 65 72 Q44 58 22 64 Z" fill="#38bdf8"/><circle cx="65" cy="66" r="10" fill="#0284c7"/>`;
-          }
-        } else if (kind === "farm") {
-          if (p < 35) {
-            svgEl.innerHTML = `<path d="M40 96 Q65 86 90 96" stroke="#92400e" stroke-width="4" fill="none"/><path d="M65 90 V72" stroke="#84cc16" stroke-width="3"/><ellipse cx="60" cy="74" rx="7" ry="4" fill="#a3e635"/>`;
-          } else if (p < 75) {
-            svgEl.innerHTML = `<path d="M65 98 V46" stroke="#65a30d" stroke-width="4" stroke-linecap="round"/><circle cx="65" cy="40" r="11" fill="#f59e0b"/>`;
-          } else {
-            svgEl.innerHTML = `<ellipse cx="65" cy="68" rx="24" ry="17" fill="#f8fafc"/><circle cx="88" cy="56" r="11" fill="#f8fafc"/><polygon points="98,55 108,58 98,61" fill="#f59e0b"/><path d="M48 84 V98 M58 85 V98 M74 85 V98 M82 84 V98" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>`;
-          }
-        } else {
-          if (p < 35) {
-            svgEl.innerHTML = `<path d="M50 98 Q44 74 54 54" stroke="#06b6d4" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M74 98 Q82 78 72 62" stroke="#22d3ee" stroke-width="4" fill="none" stroke-linecap="round"/>`;
-          } else if (p < 75) {
-            svgEl.innerHTML = `<path d="M36 68 Q65 44 94 68 Q65 92 36 68 Z" fill="#06b6d4"/><polygon points="36,68 22,56 22,80" fill="#0891b2"/>`;
-          } else {
-            svgEl.innerHTML = `<ellipse cx="65" cy="66" rx="22" ry="15" fill="#22d3ee"/><circle cx="88" cy="62" r="9" fill="#22d3ee"/><path d="M54 80 L48 92 M74 80 L80 92" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>`;
-          }
-        }
-      }
-
-      function renderCompanion() {
-        const dayMap = getMinutesByDay();
-        const todayMins = dayMap[todayKey()] || 0;
-        const goal = Math.max(1, Number(state.dailyGoalMins) || 60);
-        const pct = Math.round((todayMins / goal) * 100);
-        const kind = state.companionKind;
-        const list = SPECIES[kind] || SPECIES.tree;
-        const spId = state.companionSpecies[kind] || list[0].id;
-        const spObj = list.find((s) => s.id === spId) || list[0];
-
-        const sel = document.getElementById("companion-species-select");
-        sel.innerHTML = list.map((s) => `<option value="${s.id}" ${s.id === spObj.id ? "selected" : ""}>${s.name}</option>`).join("");
-
-        const box = document.getElementById("companion-stage-box");
-        box.className = `tree-stage-box ${kind}-mode`;
-
-        const phases = getPhasesForKind(kind);
-        const pIdx = getPhaseIndex(kind, pct);
-        document.getElementById("companion-stage-label").textContent = `${pIdx + 1}. ${phases[pIdx].label}`;
-        renderCompanionSvg(document.getElementById("companion-svg"), kind, pct);
-
-        const streaks = computeStreaks(dayMap);
-        document.getElementById("current-streak").textContent = `${streaks.current}d`;
-        document.getElementById("best-streak").textContent = `${streaks.best}d`;
-
-        document.getElementById("daily-goal-title").textContent = `Daily ${spObj.name} Goal`;
-        document.getElementById("today-goal-pct").textContent = `${pct}%`;
-        document.getElementById("today-progress-bar").style.width = `${Math.min(100, pct)}%`;
-        document.getElementById("today-goal-text").textContent = `${Math.round(todayMins)}m / ${goal}m`;
-        document.getElementById("quick-daily-mins").value = goal;
-
-        const stepsEl = document.getElementById("progression-steps");
-        stepsEl.className = `progression-steps ${phases.length === 4 ? "cols-4" : "cols-5"}`;
-        document.getElementById("progression-step-note").textContent =
-          kind === "insect" ? "Every 33.33% advances phase" : "Steps up toward 100%";
-
-        stepsEl.innerHTML = phases
-          .map((ph, idx) => {
-            const done = pct >= ph.pct;
-            const cur = idx === pIdx;
-            const pctLabel = Number.isInteger(ph.pct) ? `${ph.pct}%` : `${ph.pct}%`;
-            return `
-              <div class="prog-step-node ${done ? "done" : ""} ${cur ? "active-step" : ""}">
-                <span class="prog-step-label">${escapeHtml(ph.label)}</span>
-                <span class="prog-step-pct">${pctLabel}</span>
-              </div>
+      function renderCompanionSvg(svgEl, kind, species, stageIdx) {
+        if (kind === 'tree') {
+          if (stageIdx === 0) {
+            svgEl.innerHTML = `
+              <ellipse cx="65" cy="102" rx="44" ry="8" fill="#14532d" opacity="0.7"/>
+              <ellipse cx="65" cy="94" rx="10" ry="7" fill="#a16207" stroke="#ca8a04" stroke-width="1.5"/>
+              <path d="M63 87 Q65 82 67 87" stroke="#4ade80" stroke-width="2" fill="none" stroke-linecap="round"/>
             `;
-          })
-          .join("");
-      }
-
-      function updateTimer() {
-        const clock = document.getElementById("timer-clock");
-        const badge = document.getElementById("timer-status-badge");
-        const meta = document.getElementById("timer-started-label");
-        const prog = document.getElementById("session-prog-fill");
-        const targetMins = Math.max(0, Number(state.sessionTargetMins) || 0);
-        const restMins = Math.max(1, Number(state.manualRestMins) || 5);
-
-        document.getElementById("rest-goal-status").textContent = `${restMins}m assigned`;
-
-        if (timerMode === "resting" || timerMode === "paused_rest") {
-          clock.textContent = formatHMS(restRemainingSecs);
-          clock.className = "timer-clock resting";
-          badge.textContent = timerMode === "resting" ? "Resting" : "Rest Paused";
-          prog.className = "session-prog-fill resting";
-          const totalRest = restMins * 60;
-          prog.style.width = `${Math.min(100, ((totalRest - restRemainingSecs) / Math.max(1, totalRest)) * 100)}%`;
-          meta.textContent = `Manual rest (${restMins}m) · Reading elapsed: ${formatHMS(readingElapsedSecs)}`;
-          document.getElementById("btn-start-pause").textContent = "Resume Reading";
-          document.getElementById("btn-rest").textContent = timerMode === "resting" ? "Pause Rest" : "Resume Rest";
-          document.getElementById("btn-finish").disabled = readingElapsedSecs < 1;
+          } else if (stageIdx === 1) {
+            svgEl.innerHTML = `
+              <ellipse cx="65" cy="102" rx="44" ry="8" fill="#14532d" opacity="0.7"/>
+              <path d="M65 98 L65 72" stroke="#854d0e" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="58" cy="70" rx="10" ry="6" transform="rotate(-22 58 70)" fill="#22c55e"/>
+              <ellipse cx="72" cy="68" rx="10" ry="6" transform="rotate(22 72 68)" fill="#4ade80"/>
+            `;
+          } else if (stageIdx === 2) {
+            svgEl.innerHTML = `
+              <ellipse cx="65" cy="104" rx="46" ry="8" fill="#14532d" opacity="0.75"/>
+              <path d="M65 100 L65 56" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
+              <path d="M65 76 L50 64 M65 70 L80 58" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="65" cy="48" r="22" fill="#16a34a"/>
+              <circle cx="50" cy="58" r="15" fill="#22c55e"/>
+              <circle cx="80" cy="56" r="15" fill="#22c55e"/>
+            `;
+          } else {
+            const blossom = species === 'sakura';
+            const c1 = blossom ? '#f472b6' : '#15803d';
+            const c2 = blossom ? '#fbcfe8' : '#22c55e';
+            const c3 = blossom ? '#ec4899' : '#4ade80';
+            svgEl.innerHTML = `
+              <ellipse cx="65" cy="106" rx="50" ry="8" fill="#14532d" opacity="0.8"/>
+              <path d="M65 102 L65 48" stroke="#78350f" stroke-width="8" stroke-linecap="round"/>
+              <path d="M65 74 L44 56 M65 66 L86 52" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="65" cy="38" r="26" fill="${c1}"/>
+              <circle cx="44" cy="48" r="18" fill="${c2}"/>
+              <circle cx="86" cy="46" r="18" fill="${c2}"/>
+              <circle cx="65" cy="28" r="16" fill="${c3}"/>
+            `;
+          }
           return;
         }
 
-        clock.textContent = formatHMS(readingElapsedSecs);
-        prog.className = "session-prog-fill";
-        const hit = targetMins > 0 && readingElapsedSecs >= targetMins * 60;
+        if (kind === 'bird') {
+          const palette = {
+            robin: { body: '#ea580c', wing: '#78350f', belly: '#fb923c' },
+            owl: { body: '#92400e', wing: '#451a03', belly: '#fde68a' },
+            kingfisher: { body: '#0284c7', wing: '#0369a1', belly: '#f97316' },
+            eagle: { body: '#451a03', wing: '#292524', belly: '#ffffff' }
+          }[species] || { body: '#0284c7', wing: '#0369a1', belly: '#38bdf8' };
 
-        if (timerMode === "reading") {
-          clock.className = hit ? "timer-clock goal-hit" : "timer-clock running";
-          badge.textContent = "Reading";
-          document.getElementById("btn-start-pause").textContent = "Pause";
-          document.getElementById("btn-rest").textContent = "Start Rest";
-          document.getElementById("btn-finish").disabled = false;
-        } else if (timerMode === "paused_reading") {
-          clock.className = "timer-clock";
-          badge.textContent = "Paused";
-          document.getElementById("btn-start-pause").textContent = "Resume";
-          document.getElementById("btn-rest").textContent = "Start Rest";
-          document.getElementById("btn-finish").disabled = readingElapsedSecs < 1;
-        } else {
-          clock.className = "timer-clock";
-          badge.textContent = "Ready";
-          document.getElementById("btn-start-pause").textContent = "Start Reading";
-          document.getElementById("btn-rest").textContent = "Start Rest";
-          document.getElementById("btn-finish").disabled = true;
+          if (stageIdx === 0) {
+            svgEl.innerHTML = `
+              <ellipse cx="65" cy="102" rx="42" ry="7" fill="#1e293b"/>
+              <ellipse cx="65" cy="84" rx="16" ry="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+              <path d="M53 80 Q65 86 77 80" stroke="#94a3b8" stroke-width="1.5" fill="none" stroke-dasharray="3 2"/>
+            `;
+          } else if (stageIdx === 1) {
+            svgEl.innerHTML = `
+              <ellipse cx="65" cy="102" rx="42" ry="7" fill="#1e293b"/>
+              <circle cx="65" cy="80" r="16" fill="${palette.belly}"/>
+              <circle cx="65" cy="63" r="12" fill="${palette.belly}"/>
+              <path d="M58 52 L56 46 M65 51 L65 45 M72 52 L74 46" stroke="${palette.wing}" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="61" cy="61" r="2" fill="#0f172a"/><circle cx="69" cy="61" r="2" fill="#0f172a"/>
+              <polygon points="64,64 68,64 66,69" fill="#f59e0b"/>
+            `;
+          } else if (stageIdx === 2) {
+            svgEl.innerHTML = `
+              <line x1="25" y1="96" x2="105" y2="96" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="65" cy="78" rx="18" ry="15" fill="${palette.body}"/>
+              <ellipse cx="69" cy="80" rx="10" ry="9" fill="${palette.belly}"/>
+              <circle cx="65" cy="58" r="12" fill="${palette.body}"/>
+              <path d="M56 75 Q66 86 76 74" fill="${palette.wing}"/>
+              <circle cx="69" cy="56" r="2.2" fill="#0f172a"/>
+              <polygon points="76,57 83,60 76,63" fill="#f59e0b"/>
+            `;
+          } else {
+            svgEl.innerHTML = `
+              <line x1="20" y1="98" x2="110" y2="98" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M46 86 L34 102 L52 92 Z" fill="${palette.wing}"/>
+              <ellipse cx="65" cy="74" rx="21" ry="17" fill="${palette.body}"/>
+              <ellipse cx="70" cy="76" rx="12" ry="11" fill="${palette.belly}"/>
+              <circle cx="67" cy="51" r="13.5" fill="${palette.body}"/>
+              <path d="M54 70 Q67 86 80 69" fill="${palette.wing}"/>
+              <circle cx="71" cy="49" r="2.4" fill="#0f172a"/><circle cx="72" cy="48.2" r="0.8" fill="#fff"/>
+              <polygon points="80,50 89,53.5 80,57" fill="#f59e0b"/>
+            `;
+          }
+          return;
         }
 
-        if (targetMins > 0) {
-          prog.style.width = `${Math.min(100, (readingElapsedSecs / (targetMins * 60)) * 100)}%`;
-          const rem = Math.max(0, Math.ceil((targetMins * 60 - readingElapsedSecs) / 60));
-          document.getElementById("session-goal-status").textContent = hit ? "Target met" : `${rem}m left`;
-          meta.textContent = hit ? `Session target (${targetMins}m) reached` : `Session target: ${targetMins}m`;
-        } else {
-          prog.style.width = "0%";
-          document.getElementById("session-goal-status").textContent = "Open";
-          meta.textContent = "Open reading session";
-        }
-      }
+        if (kind === 'farm') {
+          const c = {
+            cow: { main: '#f8fafc', spot: '#1e293b', accent: '#f9a8d4' },
+            sheep: { main: '#f1f5f9', spot: '#334155', accent: '#cbd5e1' },
+            pig: { main: '#f472b6', spot: '#ec4899', accent: '#fbcfe8' },
+            chicken: { main: '#fef08a', spot: '#ef4444', accent: '#f59e0b' }
+          }[species] || { main: '#f8fafc', spot: '#1e293b', accent: '#f9a8d4' };
 
-      function tickTimer() {
-        if (!lastTickMs) return;
-        const now = Date.now();
-        const delta = Math.max(0, (now - lastTickMs) / 1000);
-        lastTickMs = now;
-        if (timerMode === "reading") {
-          readingElapsedSecs += delta;
-        } else if (timerMode === "resting") {
-          restRemainingSecs -= delta;
-          restUsedSecs += delta;
-          if (restRemainingSecs <= 0) {
-            restRemainingSecs = 0;
-            timerMode = "paused_reading";
-            lastTickMs = null;
+          if (stageIdx === 0) {
+            svgEl.innerHTML = `
+              <ellipse cx="65" cy="102" rx="44" ry="7" fill="#365314"/>
+              <ellipse cx="65" cy="84" rx="16" ry="15" fill="${c.main}"/>
+              <circle cx="61" cy="82" r="2" fill="#0f172a"/><circle cx="69" cy="82" r="2" fill="#0f172a"/>
+              <ellipse cx="65" cy="88" rx="6" ry="4" fill="${c.accent}"/>
+            `;
+          } else if (stageIdx === 1) {
+            svgEl.innerHTML = `
+              <ellipse cx="65" cy="102" rx="44" ry="7" fill="#365314"/>
+              <rect x="47" y="68" width="34" height="20" rx="9" fill="${c.main}"/>
+              <circle cx="56" cy="76" r="5" fill="${c.spot}"/>
+              <circle cx="80" cy="66" r="10" fill="${c.main}"/>
+              <path d="M51 86 L51 99 M74 86 L74 99" stroke="${c.main}" stroke-width="4" stroke-linecap="round"/>
+            `;
+          } else if (stageIdx === 2) {
+            svgEl.innerHTML = `
+              <ellipse cx="65" cy="103" rx="46" ry="7" fill="#365314"/>
+              <rect x="42" y="60" width="42" height="24" rx="11" fill="${c.main}"/>
+              <circle cx="54" cy="70" r="6" fill="${c.spot}"/><circle cx="71" cy="74" r="5" fill="${c.spot}"/>
+              <circle cx="85" cy="56" r="11.5" fill="${c.main}"/>
+              <path d="M48 82 L48 99 M57 82 L57 99 M72 82 L72 99 M80 82 L80 99" stroke="${c.main}" stroke-width="4.5" stroke-linecap="round"/>
+            `;
+          } else {
+            svgEl.innerHTML = `
+              <ellipse cx="65" cy="104" rx="48" ry="8" fill="#365314"/>
+              <rect x="38" y="54" width="48" height="28" rx="12" fill="${c.main}"/>
+              <circle cx="52" cy="65" r="7" fill="${c.spot}"/><circle cx="70" cy="70" r="6.5" fill="${c.spot}"/>
+              <rect x="78" y="42" width="22" height="20" rx="8" fill="${c.main}"/>
+              <ellipse cx="90" cy="56" rx="7" ry="5" fill="${c.accent}"/>
+              <circle cx="86" cy="48" r="2.2" fill="#0f172a"/><circle cx="94" cy="48" r="2.2" fill="#0f172a"/>
+              <path d="M45 80 L45 100 M55 80 L55 100 M71 80 L71 100 M80 80 L80 100" stroke="${c.main}" stroke-width="5" stroke-linecap="round"/>
+            `;
+          }
+          return;
+        }
+
+        if (kind === 'aqua') {
+          const palette = {
+            clownfish: { main: '#f97316', stripe: '#ffffff', edge: '#0f172a' },
+            seahorse: { main: '#fbbf24', stripe: '#f59e0b', edge: '#b45309' },
+            turtle: { main: '#10b981', stripe: '#047857', edge: '#6ee7b7' },
+            dolphin: { main: '#38bdf8', stripe: '#bae6fd', edge: '#0284c7' }
+          }[species] || { main: '#06b6d4', stripe: '#a5f3fc', edge: '#0e7490' };
+
+          if (stageIdx === 0) {
+            svgEl.innerHTML = `
+              <circle cx="56" cy="72" r="7" fill="${palette.main}" opacity="0.9"/>
+              <circle cx="70" cy="68" r="8" fill="${palette.stripe}" opacity="0.85"/>
+              <circle cx="64" cy="82" r="6.5" fill="${palette.main}" opacity="0.9"/>
+              <circle cx="88" cy="45" r="3" fill="#67e8f9" opacity="0.6"/>
+              <circle cx="94" cy="34" r="2" fill="#67e8f9" opacity="0.5"/>
+            `;
+          } else if (stageIdx === 1) {
+            svgEl.innerHTML = `
+              <ellipse cx="64" cy="70" rx="14" ry="9" fill="${palette.main}"/>
+              <path d="M50 70 L40 63 L40 77 Z" fill="${palette.stripe}"/>
+              <circle cx="72" cy="68" r="2" fill="#0f172a"/>
+              <circle cx="88" cy="48" r="3.5" fill="#67e8f9" opacity="0.65"/>
+            `;
+          } else if (stageIdx === 2) {
+            svgEl.innerHTML = `
+              <ellipse cx="65" cy="68" rx="22" ry="13" fill="${palette.main}" stroke="${palette.edge}" stroke-width="1.5"/>
+              <path d="M43 68 L29 58 L29 78 Z" fill="${palette.stripe}"/>
+              <path d="M62 55 L68 44 L73 55 Z" fill="${palette.stripe}"/>
+              <circle cx="79" cy="65" r="2.4" fill="#0f172a"/><circle cx="79.8" cy="64.2" r="0.8" fill="#fff"/>
+            `;
+          } else {
+            svgEl.innerHTML = `
+              <ellipse cx="66" cy="66" rx="28" ry="16" fill="${palette.main}" stroke="${palette.edge}" stroke-width="1.8"/>
+              <path d="M38 66 L21 53 L21 79 Z" fill="${palette.stripe}"/>
+              <path d="M60 50 L68 35 L75 50 Z" fill="${palette.stripe}"/>
+              <path d="M63 78 L55 91 L71 81 Z" fill="${palette.stripe}"/>
+              <circle cx="85" cy="62" r="2.8" fill="#0f172a"/><circle cx="86" cy="61" r="1" fill="#fff"/>
+              <circle cx="102" cy="40" r="3" fill="#67e8f9" opacity="0.7"/>
+              <circle cx="108" cy="28" r="2" fill="#67e8f9" opacity="0.5"/>
+            `;
+          }
+          return;
+        }
+
+        // kind === 'insect' (4 stages: 1. Egg, 2. Larva/Nymph, 3. Pupa/Sub-Adult, 4. Adult)
+        const insectPalette = {
+          monarch: { primary: '#f97316', secondary: '#1e293b', highlight: '#fde047' },
+          hercules: { primary: '#84cc16', secondary: '#3f6212', highlight: '#ecfccb' },
+          orchid_mantis: { primary: '#f472b6', secondary: '#fdf2f8', highlight: '#fbcfe8' },
+          periodical_cicada: { primary: '#d97706', secondary: '#1c1917', highlight: '#ef4444' },
+          blue_morpho: { primary: '#38bdf8', secondary: '#0284c7', highlight: '#bae6fd' }
+        }[species] || { primary: '#84cc16', secondary: '#3f6212', highlight: '#ecfccb' };
+
+        if (stageIdx === 0) {
+          // 1. Egg
+          svgEl.innerHTML = `
+            <ellipse cx="65" cy="102" rx="44" ry="7" fill="#365314" opacity="0.75"/>
+            <ellipse cx="65" cy="82" rx="13" ry="17" fill="${insectPalette.highlight}" stroke="${insectPalette.primary}" stroke-width="2"/>
+            <path d="M56 76 Q65 72 74 76 M55 84 Q65 80 75 84 M57 92 Q65 89 73 92" stroke="${insectPalette.primary}" stroke-width="1.2" fill="none" opacity="0.75"/>
+          `;
+        } else if (stageIdx === 1) {
+          // 2. Larva / Nymph
+          svgEl.innerHTML = `
+            <ellipse cx="65" cy="102" rx="44" ry="7" fill="#365314" opacity="0.75"/>
+            <path d="M34 86 Q48 70 64 84 Q80 96 96 78" stroke="${insectPalette.primary}" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <path d="M44 77 L44 83 M56 79 L56 85 M72 86 L72 92 M84 85 L84 91" stroke="${insectPalette.secondary}" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="96" cy="78" r="7" fill="${insectPalette.secondary}"/>
+            <path d="M99 73 L105 66 M101 75 L108 72" stroke="${insectPalette.highlight}" stroke-width="1.8" stroke-linecap="round"/>
+          `;
+        } else if (stageIdx === 2) {
+          // 3. Pupa / Sub-Adult
+          svgEl.innerHTML = `
+            <line x1="65" y1="22" x2="65" y2="42" stroke="#a3e635" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M65 42 C82 46, 84 78, 65 96 C46 78, 48 46, 65 42 Z" fill="${insectPalette.primary}" stroke="${insectPalette.secondary}" stroke-width="2"/>
+            <path d="M54 58 L76 58 M52 70 L78 70 M55 82 L75 82" stroke="${insectPalette.highlight}" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+          `;
+        } else {
+          // 4. Adult
+          if (species === 'monarch' || species === 'blue_morpho') {
+            svgEl.innerHTML = `
+              <path d="M63 62 C36 32, 16 42, 26 66 C32 78, 48 74, 63 66 Z" fill="${insectPalette.primary}" stroke="${insectPalette.secondary}" stroke-width="2.2"/>
+              <path d="M67 62 C94 32, 114 42, 104 66 C98 78, 82 74, 67 66 Z" fill="${insectPalette.primary}" stroke="${insectPalette.secondary}" stroke-width="2.2"/>
+              <path d="M63 68 C42 70, 34 88, 48 94 C56 97, 61 84, 63 72 Z" fill="${insectPalette.secondary}"/>
+              <path d="M67 68 C88 70, 96 88, 82 94 C74 97, 69 84, 67 72 Z" fill="${insectPalette.secondary}"/>
+              <ellipse cx="65" cy="68" rx="3.5" ry="18" fill="${insectPalette.secondary}"/>
+              <path d="M63 50 Q56 38 50 38 M67 50 Q74 38 80 38" stroke="${insectPalette.highlight}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            `;
+          } else {
+            svgEl.innerHTML = `
+              <ellipse cx="65" cy="74" rx="14" ry="20" fill="${insectPalette.primary}" stroke="${insectPalette.secondary}" stroke-width="2"/>
+              <line x1="65" y1="54" x2="65" y2="94" stroke="${insectPalette.secondary}" stroke-width="2"/>
+              <circle cx="65" cy="50" r="8" fill="${insectPalette.secondary}"/>
+              <path d="M63 43 Q57 30 62 24 M67 43 Q73 30 68 24" stroke="${insectPalette.highlight}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <path d="M51 64 L36 56 M51 74 L34 74 M51 84 L38 94 M79 64 L94 56 M79 74 L96 74 M79 84 L92 94" stroke="${insectPalette.secondary}" stroke-width="2.2" stroke-linecap="round"/>
+            `;
           }
         }
-        updateTimer();
       }
 
-      function populateBooks() {
-        const sel = document.getElementById("session-book-select");
-        const cur = sel.value;
-        sel.innerHTML = `<option value="">— Free / Unlisted Book —</option>` +
-          state.books.map((b) => `<option value="${b.id}">${escapeHtml(b.title)}</option>`).join("");
-        if (cur) sel.value = cur;
+      function populateSpeciesSelect() {
+        const kind = state.settings.companionKind || 'tree';
+        const cfg = KIND_CONFIG[kind];
+        const selectEl = document.getElementById('companion-species-select');
+        const currentSp = state.settings.selectedSpeciesByKind[kind] || cfg.defaultSpecies;
+
+        selectEl.innerHTML = Object.entries(cfg.speciesMap)
+          .map(([key, val]) => `<option value="${key}" ${key === currentSp ? 'selected' : ''}>${val.name}</option>`)
+          .join('');
+      }
+
+      function renderDailyAndStreaks() {
+        const kind = state.settings.companionKind || 'tree';
+        const cfg = KIND_CONFIG[kind];
+        const goalMins = Math.max(1, Number(state.settings.dailyGoalMins) || 60);
+        const minsToday = getMinutesForDate(todayKey(0));
+        const { species, pct } = syncTodayCompanion(minsToday, goalMins);
+
+        const speciesObj = cfg.speciesMap[species] || cfg.speciesMap[cfg.defaultSpecies];
+        const stageIdx = getStageIndexFromPct(pct);
+
+        document.querySelectorAll('#companion-kind-toggle .kind-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.kind === kind);
+        });
+
+        const stageBox = document.getElementById('companion-stage-box');
+        stageBox.className = `tree-stage-box ${cfg.stageBoxClass}`.trim();
+
+        document.getElementById('companion-stage-label').textContent = speciesObj.stages[stageIdx];
+        document.getElementById('daily-goal-title').textContent = `${cfg.goalPrefix} ${speciesObj.name} ${cfg.goalSuffix}`;
+        renderCompanionSvg(document.getElementById('companion-svg'), kind, species, stageIdx);
+
+        const clampedPct = Math.min(100, Math.round(pct));
+        document.getElementById('today-goal-pct').textContent = `${clampedPct}%`;
+        document.getElementById('today-progress-bar').style.width = `${clampedPct}%`;
+        document.getElementById('today-goal-text').textContent = `${Math.round(minsToday)}m / ${goalMins}m`;
+        document.getElementById('quick-daily-mins').value = goalMins;
+
+        // Streaks
+        let currentStreak = 0;
+        let checkOffset = 0;
+        while (getMinutesForDate(todayKey(-checkOffset)) >= goalMins) {
+          currentStreak++;
+          checkOffset++;
+        }
+
+        const dayMinsMap = {};
+        state.sessions.forEach(s => {
+          dayMinsMap[s.date] = (dayMinsMap[s.date] || 0) + (Number(s.durationSecs) || 0) / 60;
+        });
+        const sortedDays = Object.keys(dayMinsMap).sort();
+        let bestStreak = 0;
+        let runStreak = 0;
+        let prevDate = null;
+        sortedDays.forEach(dStr => {
+          if (dayMinsMap[dStr] >= goalMins) {
+            if (prevDate) {
+              const diffDays = (new Date(dStr + 'T00:00:00') - new Date(prevDate + 'T00:00:00')) / 86400000;
+              runStreak = diffDays === 1 ? runStreak + 1 : 1;
+            } else {
+              runStreak = 1;
+            }
+            bestStreak = Math.max(bestStreak, runStreak);
+            prevDate = dStr;
+          } else {
+            runStreak = 0;
+            prevDate = null;
+          }
+        });
+
+        document.getElementById('current-streak').textContent = `${currentStreak}d`;
+        document.getElementById('best-streak').textContent = `${Math.max(bestStreak, currentStreak)}d`;
+        document.getElementById('header-date').textContent = new Date().toLocaleDateString(undefined, {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric'
+        });
+      }
+
+      function renderCollections() {
+        const goalMins = Math.max(1, Number(state.settings.dailyGoalMins) || 60);
+        const completedEntries = Object.values(state.dailyCompanions).filter(entry => entry && entry.completed);
+
+        const byKind = {
+          tree: completedEntries.filter(e => (e.kind || 'tree') === 'tree'),
+          bird: completedEntries.filter(e => e.kind === 'bird'),
+          farm: completedEntries.filter(e => e.kind === 'farm'),
+          aqua: completedEntries.filter(e => e.kind === 'aqua'),
+          insect: completedEntries.filter(e => e.kind === 'insect')
+        };
+
+        document.getElementById('header-forest-count').textContent = byKind.tree.length;
+        document.getElementById('header-aviary-count').textContent = byKind.bird.length;
+        document.getElementById('header-pasture-count').textContent = byKind.farm.length;
+        document.getElementById('header-marine-count').textContent = byKind.aqua.length;
+        document.getElementById('header-insectarium-count').textContent = byKind.insect.length;
+
+        renderCollectionTab('tree', byKind.tree, {
+          totalId: 'forest-total-trees',
+          speciesId: 'forest-species-count',
+          minsId: 'forest-total-mins',
+          listId: 'forest-grove-list',
+          stripClass: ''
+        }, goalMins);
+
+        renderCollectionTab('bird', byKind.bird, {
+          totalId: 'aviary-total-birds',
+          speciesId: 'aviary-species-count',
+          minsId: 'aviary-total-mins',
+          listId: 'aviary-grove-list',
+          stripClass: 'aviary-strip'
+        }, goalMins);
+
+        renderCollectionTab('farm', byKind.farm, {
+          totalId: 'pasture-total-animals',
+          speciesId: 'pasture-species-count',
+          minsId: 'pasture-total-mins',
+          listId: 'pasture-grove-list',
+          stripClass: 'pasture-strip'
+        }, goalMins);
+
+        renderCollectionTab('aqua', byKind.aqua, {
+          totalId: 'marine-total-creatures',
+          speciesId: 'marine-species-count',
+          minsId: 'marine-total-mins',
+          listId: 'marine-grove-list',
+          stripClass: 'marine-strip'
+        }, goalMins);
+
+        renderCollectionTab('insect', byKind.insect, {
+          totalId: 'insectarium-total-insects',
+          speciesId: 'insectarium-species-count',
+          minsId: 'insectarium-total-mins',
+          listId: 'insectarium-grove-list',
+          stripClass: 'insectarium-strip'
+        }, goalMins);
+      }
+
+      function renderCollectionTab(kind, items, ids, defaultGoalMins) {
+        const cfg = KIND_CONFIG[kind];
+        const uniqueSpecies = new Set(items.map(i => i.species));
+        const totalMins = items.reduce((sum, i) => sum + (Number(i.goalMins) || defaultGoalMins), 0);
+
+        document.getElementById(ids.totalId).textContent = items.length;
+        document.getElementById(ids.speciesId).textContent = uniqueSpecies.size;
+        document.getElementById(ids.minsId).textContent = `${totalMins}m`;
+
+        const listEl = document.getElementById(ids.listId);
+        if (!items.length) {
+          listEl.innerHTML = `<div class="empty-state">Hit 100% of your daily ${cfg.label.toLowerCase()} reading goal to grow your first one here.</div>`;
+          return;
+        }
+
+        const grouped = {};
+        items.forEach(item => {
+          const sp = item.species || cfg.defaultSpecies;
+          if (!grouped[sp]) grouped[sp] = [];
+          grouped[sp].push(item);
+        });
+
+        listEl.innerHTML = Object.entries(grouped).map(([spKey, entries]) => {
+          const spObj = cfg.speciesMap[spKey] || { name: spKey, stages: ['1', '2', '3', '4. Adult'] };
+          const cardsHtml = entries
+            .sort((a, b) => (a.date > b.date ? -1 : 1))
+            .map((entry, idx) => {
+              const svgId = `col_svg_${kind}_${spKey}_${idx}`;
+              setTimeout(() => {
+                const el = document.getElementById(svgId);
+                if (el) renderCompanionSvg(el, kind, spKey, 3);
+              }, 0);
+              return `
+                <div class="mini-tree-item">
+                  <svg id="${svgId}" viewBox="0 0 130 120" width="56" height="52"></svg>
+                  <span class="mini-tree-goal">${Number(entry.goalMins) || defaultGoalMins}m</span>
+                  <span class="mini-tree-date">${entry.date}</span>
+                </div>
+              `;
+            })
+            .join('');
+
+          return `
+            <div class="grove-card">
+              <div class="grove-header">
+                <span class="grove-title">${spObj.name}</span>
+                <span class="grove-count-pill">${entries.length} grown</span>
+              </div>
+              <div class="grove-trees-strip ${ids.stripClass}">${cardsHtml}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderTimer() {
+        const ms = getCurrentTimerMs();
+        const clockEl = document.getElementById('timer-clock');
+        clockEl.textContent = formatClock(ms);
+
+        const targetMins = Math.max(0, Number(state.timer.sessionTargetMins) || 0);
+        const targetMs = targetMins * 60000;
+        const statusEl = document.getElementById('timer-status-badge');
+        const metaEl = document.getElementById('timer-started-label');
+        const btnStartPause = document.getElementById('btn-start-pause');
+        const btnFinish = document.getElementById('btn-finish');
+        const goalStatusEl = document.getElementById('session-goal-status');
+        const progFillEl = document.getElementById('session-prog-fill');
+
+        clockEl.classList.remove('running', 'goal-hit');
+        if (state.timer.status === 'running') {
+          clockEl.classList.add('running');
+          statusEl.textContent = 'Reading';
+          btnStartPause.textContent = 'Pause';
+          btnStartPause.className = 'btn btn-pause';
+          btnFinish.disabled = false;
+          metaEl.textContent = 'Session in progress...';
+        } else if (state.timer.status === 'paused') {
+          statusEl.textContent = 'Paused';
+          btnStartPause.textContent = 'Resume';
+          btnStartPause.className = 'btn btn-primary';
+          btnFinish.disabled = false;
+          metaEl.textContent = 'Paused — resume or finish to log';
+        } else {
+          statusEl.textContent = 'Ready';
+          btnStartPause.textContent = 'Start Reading';
+          btnStartPause.className = 'btn btn-primary';
+          btnFinish.disabled = ms < 1000;
+          metaEl.textContent = ms >= 1000 ? 'Ready to log elapsed time' : 'Tap Start when you open your book';
+        }
+
+        if (targetMs > 0) {
+          const pct = Math.min(100, (ms / targetMs) * 100);
+          progFillEl.style.width = `${pct}%`;
+          const remMs = targetMs - ms;
+          if (remMs <= 0) {
+            goalStatusEl.textContent = 'Target reached!';
+            goalStatusEl.style.color = 'var(--amber)';
+            if (state.timer.status === 'running') clockEl.classList.add('goal-hit');
+          } else {
+            const remMins = Math.ceil(remMs / 60000);
+            goalStatusEl.textContent = `${remMins}m left`;
+            goalStatusEl.style.color = 'var(--accent)';
+          }
+        } else {
+          progFillEl.style.width = '0%';
+          goalStatusEl.textContent = 'No target';
+          goalStatusEl.style.color = 'var(--text-muted)';
+        }
       }
 
       function renderBookshelf() {
-        populateBooks();
-        const el = document.getElementById("bookshelf-list");
+        const listEl = document.getElementById('bookshelf-list');
         if (!state.books.length) {
-          el.innerHTML = `<div class="empty-state">No books on your shelf yet. Add a book to track progress.</div>`;
+          listEl.innerHTML = `<div class="empty-state">No books yet. Tap "+ Add Book" to start your bookshelf.</div>`;
           return;
         }
-        const statusMap = {
-          reading: "Reading",
-          havent_read: "Haven't Read",
-          finished: "Finished",
-          dnf: "DNF"
-        };
-        el.innerHTML = state.books
-          .map((b) => {
-            const total = Math.max(1, Number(b.totalPages) || 1);
-            const cur = Math.min(total, Math.max(0, Number(b.currentPage) || 0));
-            const pct = Math.round((cur / total) * 100);
-            return `
-              <div class="book-card">
-                <div class="book-top">
-                  <div>
-                    <div class="book-name">${escapeHtml(b.title)}</div>
-                    ${b.author ? `<div class="book-author">${escapeHtml(b.author)}</div>` : ""}
-                    <div class="book-meta">
-                      <span class="status-pill status-${b.status || "reading"}">${statusMap[b.status] || "Reading"}</span>
-                      ${b.genre ? `<span>· ${escapeHtml(b.genre)}</span>` : ""}
-                      <span>· ${cur} / ${total} pp</span>
-                    </div>
+
+        listEl.innerHTML = state.books.map(book => {
+          const total = Math.max(1, Number(book.totalPages) || 1);
+          const cur = Math.max(0, Math.min(total, Number(book.currentPage) || 0));
+          const pct = Math.round((cur / total) * 100);
+          const statusLabel = {
+            reading: 'Reading',
+            havent_read: "Haven't Read",
+            dnf: 'DNF'
+          }[book.status] || 'Reading';
+
+          return `
+            <div class="book-card">
+              <div class="book-top">
+                <div>
+                  <div class="book-name">${escapeHtml(book.title)}</div>
+                  ${book.author ? `<div class="book-author">${escapeHtml(book.author)}</div>` : ''}
+                  <div class="book-meta">
+                    <span class="status-pill status-${book.status}">${statusLabel}</span>
+                    <span>Page ${cur} / ${total}</span>
                   </div>
-                  <div class="book-pct">${pct}%</div>
                 </div>
-                <div class="book-prog-wrap">
-                  <div class="book-prog-fill" style="width:${pct}%"></div>
-                </div>
-                <div class="book-footer">
-                  <span>Updated ${escapeHtml(b.updatedAt || todayKey())}</span>
-                  <div class="book-actions">
-                    ${b.status !== "dnf" ? `<button type="button" class="link-btn" data-dnf="${b.id}">Mark DNF</button>` : ""}
-                    <button type="button" class="link-btn" data-edit="${b.id}">Edit</button>
-                    <button type="button" class="link-btn danger" data-del="${b.id}">Remove</button>
-                  </div>
+                <div class="book-pct">${pct}%</div>
+              </div>
+              <div class="book-prog-wrap">
+                <div class="book-prog-fill" style="width:${pct}%"></div>
+              </div>
+              <div class="book-footer">
+                <span>${Math.max(0, total - cur)} pages left</span>
+                <div class="book-actions">
+                  <button type="button" class="link-btn" onclick="window.__editBook('${book.id}')">Edit</button>
+                  <button type="button" class="link-btn danger" onclick="window.__deleteBook('${book.id}')">Delete</button>
                 </div>
               </div>
-            `;
-          })
-          .join("");
+            </div>
+          `;
+        }).join('');
       }
 
-      function getFilteredSessions() {
+      function filterSessionsByTimeframe(tf) {
         const now = new Date();
-        const tKey = todayKey(now);
-        const year = now.getFullYear();
-        const month = now.getMonth();
-        const wk = new Date(now);
-        wk.setDate(now.getDate() - 6);
-        const wkKey = todayKey(wk);
+        const todayStr = todayKey(0);
+        if (tf === 'all') return state.sessions;
+        if (tf === 'day') return state.sessions.filter(s => s.date === todayStr);
 
-        return state.sessions.filter((s) => {
-          if (!s.date) return false;
-          if (activeTimeframe === "day") return s.date === tKey;
-          if (activeTimeframe === "week") return s.date >= wkKey && s.date <= tKey;
-          if (activeTimeframe === "month") {
-            const [y, m] = s.date.split("-").map(Number);
-            return y === year && m - 1 === month;
-          }
-          if (activeTimeframe === "year") {
-            const [y] = s.date.split("-").map(Number);
-            return y === year;
-          }
-          return true;
-        });
+        if (tf === 'week') {
+          const cutoff = new Date(now);
+          cutoff.setDate(cutoff.getDate() - 6);
+          const cutStr = cutoff.toISOString().slice(0, 10);
+          return state.sessions.filter(s => s.date >= cutStr && s.date <= todayStr);
+        }
+        if (tf === 'month') {
+          const prefix = todayStr.slice(0, 7);
+          return state.sessions.filter(s => s.date.startsWith(prefix));
+        }
+        if (tf === 'year') {
+          const prefix = todayStr.slice(0, 4);
+          return state.sessions.filter(s => s.date.startsWith(prefix));
+        }
+        return state.sessions;
       }
 
       function renderTallies() {
-        const list = getFilteredSessions();
-        const mins = list.reduce((a, s) => a + (Number(s.minutes) || 0), 0);
-        const pages = list.reduce((a, s) => a + (Number(s.pages) || 0), 0);
-        const cnt = list.length;
-        const avg = cnt ? Math.round(mins / cnt) : 0;
-        const pace = mins > 0 ? ((pages / mins) * 60).toFixed(1) : "0.0";
-        const fVals = list.map((s) => Number(s.focus)).filter((n) => n > 0);
-        const avgFocus = fVals.length ? (fVals.reduce((a, b) => a + b, 0) / fVals.length).toFixed(1) : "—";
-        const days = new Set(list.map((s) => s.date));
-        const dAvg = days.size ? Math.round(mins / days.size) : 0;
+        const filtered = filterSessionsByTimeframe(activeTimeframe);
+        const rangeLabels = {
+          day: 'Today',
+          week: 'Last 7 Days',
+          month: 'This Month',
+          year: 'This Year',
+          all: 'All-Time'
+        };
+        document.getElementById('tally-range-label').textContent = rangeLabels[activeTimeframe] || 'Today';
 
-        const tfLabels = { day: "Today", week: "Last 7 Days", month: "This Month", year: "This Year", all: "All-Time" };
-        document.getElementById("tally-range-label").textContent = tfLabels[activeTimeframe];
-        document.getElementById("tally-time").textContent = formatMins(mins);
-        document.getElementById("tally-sessions").textContent = `${cnt} session${cnt === 1 ? "" : "s"}`;
-        document.getElementById("tally-pages").textContent = String(pages);
-        document.getElementById("tally-pace").textContent = `${pace} pages/hr`;
-        document.getElementById("tally-avg").textContent = formatMins(avg);
-        document.getElementById("tally-focus").textContent = `Avg focus: ${avgFocus}`;
-        document.getElementById("tally-daily-avg").textContent = formatMins(dAvg);
-        document.getElementById("tally-active-days").textContent = `${days.size} active day${days.size === 1 ? "" : "s"}`;
+        const totalSecs = filtered.reduce((acc, s) => acc + (Number(s.durationSecs) || 0), 0);
+        const totalPages = filtered.reduce((acc, s) => acc + (Number(s.pagesRead) || 0), 0);
+        const count = filtered.length;
+        const avgSecs = count > 0 ? totalSecs / count : 0;
+        const hours = totalSecs / 3600;
+        const pace = hours > 0 ? (totalPages / hours).toFixed(1) : '0.0';
 
-        const tod = { morning: 0, afternoon: 0, evening: 0, night: 0 };
-        for (const s of list) {
-          const hr = Number((s.time || "12:00").split(":")[0]);
-          const m = Number(s.minutes) || 0;
-          if (hr >= 5 && hr < 12) tod.morning += m;
-          else if (hr >= 12 && hr < 17) tod.afternoon += m;
-          else if (hr >= 17 && hr < 22) tod.evening += m;
-          else tod.night += m;
-        }
-        document.getElementById("tod-morning").textContent = formatMins(tod.morning);
-        document.getElementById("tod-afternoon").textContent = formatMins(tod.afternoon);
-        document.getElementById("tod-evening").textContent = formatMins(tod.evening);
-        document.getElementById("tod-night").textContent = formatMins(tod.night);
+        const focusList = filtered.map(s => Number(s.focusRating)).filter(n => n >= 1 && n <= 5);
+        const avgFocus = focusList.length ? (focusList.reduce((a, b) => a + b, 0) / focusList.length).toFixed(1) : '—';
 
-        document.getElementById("chart-caption").textContent =
-          `Cumulative ${activeChartMetric === "pages" ? "Pages" : "Minutes"} (${tfLabels[activeTimeframe]})`;
+        const activeDaysSet = new Set(filtered.map(s => s.date));
+        const activeDays = activeDaysSet.size;
+        const dailyAvgMins = activeDays > 0 ? Math.round((totalSecs / 60) / activeDays) : 0;
 
-        const chartEl = document.getElementById("tally-line-chart");
-        const sorted = [...list].sort((a, b) => `${a.date} ${a.time || ""}`.localeCompare(`${b.date} ${b.time || ""}`));
-        if (!sorted.length) {
-          chartEl.innerHTML = `<div class="empty-state" style="padding:48px 8px;">No sessions in this range yet</div>`;
-          return;
-        }
+        document.getElementById('tally-time').textContent = formatDurationShort(totalSecs);
+        document.getElementById('tally-sessions').textContent = `${count} ${count === 1 ? 'session' : 'sessions'}`;
+        document.getElementById('tally-pages').textContent = totalPages;
+        document.getElementById('tally-pace').textContent = `${pace} pages/hr`;
+        document.getElementById('tally-avg').textContent = formatDurationShort(avgSecs);
+        document.getElementById('tally-focus').textContent = `Avg focus: ${avgFocus}`;
+        document.getElementById('tally-daily-avg').textContent = `${dailyAvgMins}m`;
+        document.getElementById('tally-active-days').textContent = `${activeDays} active ${activeDays === 1 ? 'day' : 'days'}`;
 
-        let run = 0;
-        const series = sorted.map((s) => {
-          run += activeChartMetric === "pages" ? (Number(s.pages) || 0) : (Number(s.minutes) || 0);
-          return run;
+        // Time of day distribution
+        const todSecs = { morning: 0, afternoon: 0, evening: 0, night: 0 };
+        filtered.forEach(s => {
+          const h = typeof s.hour === 'number' ? s.hour : 12;
+          const dur = Number(s.durationSecs) || 0;
+          if (h >= 5 && h < 12) todSecs.morning += dur;
+          else if (h >= 12 && h < 17) todSecs.afternoon += dur;
+          else if (h >= 17 && h < 22) todSecs.evening += dur;
+          else todSecs.night += dur;
         });
-        const maxV = Math.max(1, ...series);
-        const w = 480;
-        const h = 130;
-        const coords = series.map((v, i) => [
-          series.length === 1 ? w / 2 : (i / (series.length - 1)) * (w - 24) + 12,
-          h - 18 - (v / maxV) * (h - 32)
-        ]);
-        const line = coords.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
-        const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
-        const green = getComputedStyle(document.documentElement).getPropertyValue("--green").trim();
 
-        chartEl.innerHTML = `
+        document.getElementById('tod-morning').textContent = formatDurationShort(todSecs.morning);
+        document.getElementById('tod-afternoon').textContent = formatDurationShort(todSecs.afternoon);
+        document.getElementById('tod-evening').textContent = formatDurationShort(todSecs.evening);
+        document.getElementById('tod-night').textContent = formatDurationShort(todSecs.night);
+
+        renderLineChart(filtered);
+      }
+
+      function renderLineChart(filteredSessions) {
+        const metricLabel = activeChartMetric === 'pages' ? 'Pages' : 'Minutes';
+        const tfLabel = { day: 'Today', week: 'Last 7 Days', month: 'This Month', year: 'This Year', all: 'All-Time' }[activeTimeframe] || '';
+        document.getElementById('chart-caption').textContent = `Cumulative ${metricLabel} (${tfLabel})`;
+
+        const sorted = [...filteredSessions].sort((a, b) => (a.date > b.date ? 1 : a.date < b.date ? -1 : (a.createdAt || 0) - (b.createdAt || 0)));
+        const points = [];
+        let running = 0;
+
+        if (!sorted.length) {
+          points.push({ xLabel: 'Start', y: 0 });
+          points.push({ xLabel: 'Now', y: 0 });
+        } else {
+          points.push({ xLabel: sorted[0].date.slice(5), y: 0 });
+          sorted.forEach(s => {
+            const inc = activeChartMetric === 'pages' ? (Number(s.pagesRead) || 0) : Math.round((Number(s.durationSecs) || 0) / 60);
+            running += inc;
+            points.push({ xLabel: s.date.slice(5), y: running });
+          });
+        }
+
+        const w = 460;
+        const h = 135;
+        const padL = 34;
+        const padR = 12;
+        const padT = 12;
+        const padB = 22;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+        const maxY = Math.max(10, ...points.map(p => p.y));
+
+        const coords = points.map((p, idx) => {
+          const x = padL + (points.length === 1 ? plotW / 2 : (idx / (points.length - 1)) * plotW);
+          const y = padT + plotH - (p.y / maxY) * plotH;
+          return { x, y, ...p };
+        });
+
+        const linePath = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
+        const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${coords[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
+
+        const circles = coords.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.2" fill="#38bdf8"/>`).join('');
+
+        document.getElementById('tally-line-chart').innerHTML = `
           <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
-            <line x1="12" y1="${h - 18}" x2="${w - 12}" y2="${h - 18}" stroke="var(--border)" stroke-width="1" />
-            <polyline fill="none" stroke="${accent}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${line}" />
-            ${coords.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="${green}" />`).join("")}
+            <defs>
+              <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32"/>
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0"/>
+              </linearGradient>
+            </defs>
+            <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="#334155" stroke-width="1"/>
+            <line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="${padL - 5}" y="${padT + 4}" fill="#94a3b8" font-size="9" text-anchor="end">${maxY}</text>
+            <text x="${padL - 5}" y="${padT + plotH}" fill="#94a3b8" font-size="9" text-anchor="end">0</text>
+            <path d="${areaPath}" fill="url(#areaGrad)"/>
+            <path d="${linePath}" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            ${circles}
+            <text x="${coords[0].x.toFixed(1)}" y="${h - 4}" fill="#94a3b8" font-size="9" text-anchor="start">${coords[0].xLabel}</text>
+            <text x="${coords[coords.length - 1].x.toFixed(1)}" y="${h - 4}" fill="#94a3b8" font-size="9" text-anchor="end">${coords[coords.length - 1].xLabel}</text>
           </svg>
         `;
       }
 
-      function renderAchievements(valsMap) {
-        const vals = valsMap || computeAchievementValues();
-        const unlockedTotal = ACHIEVEMENTS.filter((a) => Boolean(state.achievements.unlocked[a.id])).length;
-        document.getElementById("ach-count-label").textContent = `${unlockedTotal} / ${ACHIEVEMENTS.length} unlocked`;
+      function renderRecentSessions() {
+        const listEl = document.getElementById('recent-sessions-list');
+        document.getElementById('recent-count-label').textContent = `${state.sessions.length} logged`;
 
-        const filtered = ACHIEVEMENTS.filter((a) => {
-          const isUnl = Boolean(state.achievements.unlocked[a.id]);
-          if (activeAchFilter === "unlocked") return isUnl;
-          if (activeAchFilter === "in_progress") return !isUnl;
-          return true;
-        });
-
-        document.getElementById("ach-list").innerHTML = filtered
-          .map((a) => {
-            const isUnl = Boolean(state.achievements.unlocked[a.id]);
-            const cur = vals[a.id] ?? 0;
-            const pct = Math.min(100, Math.round((cur / Math.max(1, a.target)) * 100));
-            return `
-              <div class="ach-item ${isUnl ? "unlocked" : ""}">
-                <div class="ach-top">
-                  <div>
-                    <div class="ach-title">${escapeHtml(a.title)}</div>
-                    <div class="ach-desc">${escapeHtml(a.desc)}</div>
-                  </div>
-                  <span class="ach-prog-text">${isUnl ? "Unlocked" : `${cur} / ${a.target} ${a.unit}`}</span>
-                </div>
-                <div class="progress-wrap">
-                  <div class="progress-fill" style="width:${isUnl ? 100 : pct}%"></div>
-                </div>
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <span class="subtitle">${isUnl ? `Completed ${state.achievements.unlocked[a.id]}` : `${pct}% progress`}</span>
-                  <button type="button" class="link-btn" data-share-ach="${a.id}">Share Card</button>
-                </div>
-              </div>
-            `;
-          })
-          .join("");
-      }
-
-      function renderSessions() {
-        const el = document.getElementById("session-list");
-        document.getElementById("total-logged-count").textContent = `${state.sessions.length} total`;
         if (!state.sessions.length) {
-          el.innerHTML = `<div class="empty-state">No sessions logged yet.</div>`;
+          listEl.innerHTML = `<div class="empty-state">No reading sessions logged yet. Use the timer or tap "+ Manual".</div>`;
           return;
         }
-        el.innerHTML = [...state.sessions]
-          .reverse()
-          .slice(0, 20)
-          .map((s) => `
+
+        const recent = [...state.sessions].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 15);
+        listEl.innerHTML = recent.map(s => {
+          const pagesBadge = s.pagesRead > 0 ? `<span class="badge green">+${s.pagesRead} pages</span>` : '';
+          const focusBadge = s.focusRating ? `<span class="badge blue">Focus ${s.focusRating}/5</span>` : '';
+          return `
             <div class="session-item">
               <div class="session-main">
-                <div class="session-title">${escapeHtml(s.bookTitle || "Untitled")}</div>
-                <div class="session-sub">${escapeHtml(s.date)} · ${escapeHtml(s.time || "")}${s.pages ? ` · ${s.pages} pp` : ""}${s.restMinutes ? ` · ${s.restMinutes}m rest` : ""}</div>
+                <div class="session-title">${escapeHtml(s.bookTitle || 'Reading Session')}</div>
+                <div class="session-sub">${s.date}${s.notes ? ` · ${escapeHtml(s.notes)}` : ''}</div>
                 <div class="session-badges">
-                  ${s.chapters ? `<span class="badge blue">${s.chapters} ch</span>` : ""}
-                  ${s.focus ? `<span class="badge green">Focus ${s.focus}/5</span>` : ""}
+                  ${pagesBadge}
+                  ${focusBadge}
                 </div>
               </div>
               <div class="session-right">
-                <div class="session-dur">${formatMins(s.minutes)}</div>
-                <button type="button" class="del-btn" data-del-session="${s.id}">Delete</button>
+                <div class="session-dur">${formatDurationShort(s.durationSecs || 0)}</div>
+                <button type="button" class="del-btn" onclick="window.__deleteSession('${s.id}')">Delete</button>
               </div>
             </div>
-          `)
-          .join("");
+          `;
+        }).join('');
       }
 
-      function renderCollections() {
-        const dayMap = getMinutesByDay();
-        const goal = Math.max(1, Number(state.dailyGoalMins) || 60);
-        const goalDays = Object.entries(dayMap).filter(([, m]) => m >= goal).sort((a, b) => a[0].localeCompare(b[0]));
-        const totalMins = state.sessions.reduce((a, s) => a + (Number(s.minutes) || 0), 0);
-
-        document.getElementById("header-forest-count").textContent = String(goalDays.length);
-        document.getElementById("header-aviary-count").textContent = String(goalDays.length);
-        document.getElementById("header-pasture-count").textContent = String(goalDays.length);
-        document.getElementById("header-marine-count").textContent = String(goalDays.length);
-        document.getElementById("header-insect-count").textContent = String(goalDays.length);
-        document.getElementById("forest-grove-total").textContent = `${goalDays.length} grown`;
-
-        document.getElementById("forest-summary-grid").innerHTML = `
-          <div class="forest-stat"><span class="stat-label">Goal Days</span><span class="stat-val" style="color:var(--green);">${goalDays.length}</span></div>
-          <div class="forest-stat"><span class="stat-label">Total Time</span><span class="stat-val" style="color:var(--accent);">${formatMins(totalMins)}</span></div>
-          <div class="forest-stat"><span class="stat-label">Bookshelf</span><span class="stat-val">${state.books.length}</span></div>
-        `;
-
-        const sections = [
-          { elId: "forest-grove-list", kind: "tree" },
-          { elId: "aviary-grove-list", kind: "bird" },
-          { elId: "pasture-grove-list", kind: "farm" },
-          { elId: "marine-grove-list", kind: "aqua" },
-          { elId: "insect-grove-list", kind: "insect" }
-        ];
-
-        for (const sec of sections) {
-          const speciesArr = SPECIES[sec.kind];
-          document.getElementById(sec.elId).innerHTML = speciesArr
-            .map((sp, idx) => {
-              const items = goalDays.filter((_, i) => i % speciesArr.length === idx);
-              return `
-                <div class="grove-card">
-                  <div class="grove-header">
-                    <span class="grove-title">${escapeHtml(sp.name)}</span>
-                    <span class="grove-count-pill">${items.length}</span>
-                  </div>
-                  <div class="grove-trees-strip">
-                    ${
-                      items.length
-                        ? items
-                            .map(([dStr, m]) => `
-                              <div class="mini-tree-item">
-                                <span class="mini-tree-goal">${Math.round(m)}m</span>
-                                <span class="mini-tree-date">${dStr.slice(5)}</span>
-                              </div>
-                            `)
-                            .join("")
-                        : `<div class="empty-state" style="width:100%; padding:10px;">Reach 100% of your daily goal to grow ${escapeHtml(sp.name)}.</div>`
-                    }
-                  </div>
-                </div>
-              `;
-            })
-            .join("");
-        }
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
       }
 
       function renderAll() {
-        const vals = syncAchievements();
-        renderCompanion();
-        updateTimer();
+        populateSpeciesSelect();
+        renderDailyAndStreaks();
+        renderCollections();
+        renderTimer();
         renderBookshelf();
         renderTallies();
-        renderAchievements(vals);
-        renderSessions();
-        renderCollections();
+        renderRecentSessions();
       }
 
-      // Tabs
-      document.getElementById("main-tabs").addEventListener("click", (e) => {
-        const btn = e.target.closest(".main-tab-btn");
+      // Main Tab Navigation
+      document.getElementById('main-tabs').addEventListener('click', e => {
+        const btn = e.target.closest('.main-tab-btn');
         if (!btn) return;
-        document.querySelectorAll(".main-tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
-        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${btn.dataset.tab}`));
+        activeMainTab = btn.dataset.tab;
+        document.querySelectorAll('.main-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === activeMainTab));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${activeMainTab}`));
+        if (activeMainTab !== 'tracker') {
+          renderCollections();
+        }
       });
 
-      // Companion controls
-      document.getElementById("companion-kind-toggle").addEventListener("click", (e) => {
-        const btn = e.target.closest(".kind-btn");
+      // Companion Kind Toggle
+      document.getElementById('companion-kind-toggle').addEventListener('click', e => {
+        const btn = e.target.closest('.kind-btn');
         if (!btn) return;
-        state.companionKind = btn.dataset.kind;
-        document.querySelectorAll(".kind-btn").forEach((b) => b.classList.toggle("active", b === btn));
-        saveState();
-        renderCompanion();
-      });
-
-      document.getElementById("companion-species-select").addEventListener("change", (e) => {
-        state.companionSpecies[state.companionKind] = e.target.value;
-        saveState();
-        renderCompanion();
-      });
-
-      document.getElementById("quick-daily-mins").addEventListener("change", (e) => {
-        state.dailyGoalMins = Math.max(1, Math.min(720, Number(e.target.value) || 60));
+        const kind = btn.dataset.kind;
+        if (!KIND_CONFIG[kind]) return;
+        state.settings.companionKind = kind;
+        if (!state.settings.selectedSpeciesByKind[kind]) {
+          state.settings.selectedSpeciesByKind[kind] = KIND_CONFIG[kind].defaultSpecies;
+        }
         saveState();
         renderAll();
       });
 
-      // Timer controls
-      document.getElementById("session-target-mins").addEventListener("change", (e) => {
-        state.sessionTargetMins = Math.max(0, Math.min(600, Number(e.target.value) || 0));
+      // Species Picker
+      document.getElementById('companion-species-select').addEventListener('change', e => {
+        const kind = state.settings.companionKind || 'tree';
+        state.settings.selectedSpeciesByKind[kind] = e.target.value;
         saveState();
-        updateTimer();
+        renderAll();
       });
 
-      document.getElementById("manual-rest-mins").addEventListener("change", (e) => {
-        const m = Math.max(1, Math.min(120, Number(e.target.value) || 5));
-        state.manualRestMins = m;
-        if (timerMode !== "resting" && timerMode !== "paused_rest") {
-          restRemainingSecs = m * 60;
+      // Quick Daily Goal Input
+      document.getElementById('quick-daily-mins').addEventListener('change', e => {
+        const val = Math.max(1, Math.min(720, Number(e.target.value) || 60));
+        state.settings.dailyGoalMins = val;
+        saveState();
+        renderAll();
+      });
+
+      // Session Target Input
+      document.getElementById('session-target-mins').addEventListener('change', e => {
+        const val = Math.max(0, Math.min(600, Number(e.target.value) || 0));
+        state.timer.sessionTargetMins = val;
+        saveState();
+        renderTimer();
+      });
+
+      // Timer Start / Pause / Resume
+      document.getElementById('btn-start-pause').addEventListener('click', () => {
+        if (state.timer.status === 'running') {
+          state.timer.accumulatedMs = getCurrentTimerMs();
+          state.timer.lastStartTs = null;
+          state.timer.status = 'paused';
+        } else {
+          state.timer.lastStartTs = Date.now();
+          state.timer.status = 'running';
         }
         saveState();
-        updateTimer();
+        renderTimer();
       });
 
-      document.getElementById("btn-start-pause").addEventListener("click", () => {
-        if (timerMode === "reading") {
-          tickTimer();
-          timerMode = "paused_reading";
-          lastTickMs = null;
-        } else {
-          timerMode = "reading";
-          lastTickMs = Date.now();
-        }
-        updateTimer();
-      });
+      // Finish Timer -> Open Session Modal
+      document.getElementById('btn-finish').addEventListener('click', () => {
+        const ms = getCurrentTimerMs();
+        state.timer.accumulatedMs = 0;
+        state.timer.lastStartTs = null;
+        state.timer.status = 'idle';
+        saveState();
+        renderTimer();
 
-      document.getElementById("btn-rest").addEventListener("click", () => {
-        if (timerMode === "resting") {
-          tickTimer();
-          timerMode = "paused_rest";
-          lastTickMs = null;
-        } else {
-          if (timerMode === "reading") tickTimer();
-          if (restRemainingSecs <= 0) {
-            restRemainingSecs = Math.max(1, Number(state.manualRestMins) || 5) * 60;
-          }
-          timerMode = "resting";
-          lastTickMs = Date.now();
-        }
-        updateTimer();
-      });
-
-      document.getElementById("btn-finish").addEventListener("click", () => {
-        tickTimer();
-        openLogModal({
-          minutes: Math.max(1, Math.round(readingElapsedSecs / 60)),
-          restMinutes: Math.round(restUsedSecs / 60) || (Number(state.manualRestMins) || 0)
+        const mins = Math.max(1, Math.round(ms / 60000));
+        openSessionModal({
+          date: todayKey(0),
+          durationMins: mins,
+          fromTimer: true
         });
       });
 
-      // Session modal
-      function openLogModal(prefill = {}) {
-        populateBooks();
-        const active = state.books.find((b) => b.status === "reading");
-        document.getElementById("session-book-select").value = prefill.bookId || active?.id || "";
-        document.getElementById("session-book-title").value = prefill.bookTitle || active?.title || "";
-        document.getElementById("session-minutes").value = prefill.minutes || state.sessionTargetMins || 20;
-        document.getElementById("session-rest-minutes").value = prefill.restMinutes ?? 0;
-        document.getElementById("session-pages").value = prefill.pages ?? 0;
-        document.getElementById("session-chapters").value = prefill.chapters ?? 0;
-        document.getElementById("session-date").value = prefill.date || todayKey();
-        document.getElementById("session-time").value = prefill.time || nowTimeStr();
-        currentFocus = prefill.focus || 3;
-        document.querySelectorAll("#focus-chip-group .choice-chip").forEach((c) => {
-          c.classList.toggle("selected", Number(c.dataset.val) === currentFocus);
+      // Manual Session Button
+      document.getElementById('open-manual-btn').addEventListener('click', () => {
+        openSessionModal({
+          date: todayKey(0),
+          durationMins: state.timer.sessionTargetMins || 20,
+          fromTimer: false
         });
-        document.getElementById("log-modal").classList.add("open");
+      });
+
+      function openSessionModal({ date, durationMins, fromTimer }) {
+        pendingSessionDraft = { fromTimer };
+        const sel = document.getElementById('sess-book-select');
+        sel.innerHTML = state.books.length
+          ? state.books.map(b => `<option value="${b.id}">${escapeHtml(b.title)}</option>`).join('')
+          : `<option value="">General Reading</option>`;
+
+        const activeBook = state.books.find(b => b.status === 'reading') || state.books[0];
+        if (activeBook) sel.value = activeBook.id;
+
+        document.getElementById('sess-date').value = date;
+        document.getElementById('sess-duration-mins').value = durationMins;
+        document.getElementById('sess-start-page').value = activeBook ? activeBook.currentPage : '';
+        document.getElementById('sess-end-page').value = '';
+        document.getElementById('sess-notes').value = '';
+        selectedFocusRating = 3;
+        document.querySelectorAll('#focus-chips .choice-chip').forEach(ch => {
+          ch.classList.toggle('selected', Number(ch.dataset.val) === 3);
+        });
+
+        document.getElementById('session-modal').classList.add('open');
       }
 
-      document.getElementById("open-manual-btn").addEventListener("click", () => openLogModal());
-      document.getElementById("close-log-modal").addEventListener("click", () => document.getElementById("log-modal").classList.remove("open"));
-      document.getElementById("cancel-log-btn").addEventListener("click", () => document.getElementById("log-modal").classList.remove("open"));
-
-      document.getElementById("session-book-select").addEventListener("change", (e) => {
-        const b = state.books.find((item) => item.id === e.target.value);
-        if (b) document.getElementById("session-book-title").value = b.title;
+      document.getElementById('close-session-modal').addEventListener('click', () => {
+        document.getElementById('session-modal').classList.remove('open');
       });
 
-      document.getElementById("focus-chip-group").addEventListener("click", (e) => {
-        const chip = e.target.closest(".choice-chip");
+      document.getElementById('discard-session-btn').addEventListener('click', () => {
+        document.getElementById('session-modal').classList.remove('open');
+      });
+
+      document.getElementById('focus-chips').addEventListener('click', e => {
+        const chip = e.target.closest('.choice-chip');
         if (!chip) return;
-        currentFocus = Number(chip.dataset.val);
-        document.querySelectorAll("#focus-chip-group .choice-chip").forEach((c) => c.classList.toggle("selected", c === chip));
+        selectedFocusRating = Number(chip.dataset.val) || 3;
+        document.querySelectorAll('#focus-chips .choice-chip').forEach(ch => {
+          ch.classList.toggle('selected', ch === chip);
+        });
       });
 
-      document.getElementById("log-session-form").addEventListener("submit", (e) => {
+      document.getElementById('session-form').addEventListener('submit', e => {
         e.preventDefault();
-        const bookId = document.getElementById("session-book-select").value;
-        const bookTitle = document.getElementById("session-book-title").value.trim() || "Untitled";
-        const minutes = Math.max(1, Number(document.getElementById("session-minutes").value) || 1);
-        const restMinutes = Math.max(0, Number(document.getElementById("session-rest-minutes").value) || 0);
-        const pages = Math.max(0, Number(document.getElementById("session-pages").value) || 0);
-        const chapters = Math.max(0, Number(document.getElementById("session-chapters").value) || 0);
-        const date = document.getElementById("session-date").value || todayKey();
-        const time = document.getElementById("session-time").value || nowTimeStr();
+        const bookId = document.getElementById('sess-book-select').value;
+        const book = state.books.find(b => b.id === bookId);
+        const dateStr = document.getElementById('sess-date').value || todayKey(0);
+        const durMins = Math.max(1, Number(document.getElementById('sess-duration-mins').value) || 1);
+        const startP = document.getElementById('sess-start-page').value !== '' ? Number(document.getElementById('sess-start-page').value) : null;
+        const endP = document.getElementById('sess-end-page').value !== '' ? Number(document.getElementById('sess-end-page').value) : null;
+        const notes = document.getElementById('sess-notes').value.trim();
 
-        if (state.sessionTargetMins > 0 && minutes >= state.sessionTargetMins) {
-          state.achievements.targetHits = (Number(state.achievements.targetHits) || 0) + 1;
+        let pagesRead = 0;
+        if (endP !== null && startP !== null) {
+          pagesRead = Math.max(0, endP - startP);
+        } else if (endP !== null && book) {
+          pagesRead = Math.max(0, endP - (Number(book.currentPage) || 0));
+        }
+
+        if (book && endP !== null) {
+          book.currentPage = Math.max(0, Math.min(Number(book.totalPages) || endP, endP));
+          if (book.status === 'havent_read' && book.currentPage > 0) {
+            book.status = 'reading';
+          }
         }
 
         state.sessions.push({
-          id: `s_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-          bookId,
-          bookTitle,
-          minutes,
-          restMinutes,
-          pages,
-          chapters,
-          date,
-          time,
-          focus: currentFocus
+          id: 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          bookId: book ? book.id : '',
+          bookTitle: book ? book.title : 'General Reading',
+          date: dateStr,
+          hour: new Date().getHours(),
+          durationSecs: durMins * 60,
+          pagesRead,
+          focusRating: selectedFocusRating,
+          notes,
+          createdAt: Date.now()
         });
 
-        if (bookId && pages > 0) {
-          const b = state.books.find((item) => item.id === bookId);
-          if (b) {
-            b.currentPage = Math.min(b.totalPages || 9999, (b.currentPage || 0) + pages);
-            b.updatedAt = date;
-            if (b.status === "havent_read") b.status = "reading";
-            if (b.totalPages && b.currentPage >= b.totalPages) b.status = "finished";
-          }
-        }
-
-        timerMode = "idle";
-        readingElapsedSecs = 0;
-        restUsedSecs = 0;
-        restRemainingSecs = (Number(state.manualRestMins) || 5) * 60;
-        lastTickMs = null;
-
         saveState();
-        document.getElementById("log-modal").classList.remove("open");
+        document.getElementById('session-modal').classList.remove('open');
         renderAll();
       });
 
-      document.getElementById("session-list").addEventListener("click", (e) => {
-        const del = e.target.closest("[data-del-session]");
-        if (!del) return;
-        state.sessions = state.sessions.filter((s) => s.id !== del.dataset.delSession);
+      window.__deleteSession = function (id) {
+        state.sessions = state.sessions.filter(s => s.id !== id);
         saveState();
         renderAll();
+      };
+
+      // Book Modal
+      document.getElementById('open-add-book-btn').addEventListener('click', () => {
+        document.getElementById('book-modal-title').textContent = 'Add Book to Shelf';
+        document.getElementById('book-edit-id').value = '';
+        document.getElementById('book-title-input').value = '';
+        document.getElementById('book-author-input').value = '';
+        document.getElementById('book-total-pages-input').value = '';
+        document.getElementById('book-current-page-input').value = '0';
+        document.getElementById('book-status-input').value = 'reading';
+        document.getElementById('book-modal').classList.add('open');
       });
 
-      // Bookshelf modal
-      function openBookModal(id = null) {
-        const b = id ? state.books.find((item) => item.id === id) : null;
-        document.getElementById("book-modal-title").textContent = b ? "Edit Book" : "Add Book to Bookshelf";
-        document.getElementById("book-edit-id").value = b ? b.id : "";
-        document.getElementById("book-title-input").value = b ? b.title : "";
-        document.getElementById("book-author-input").value = b ? (b.author || "") : "";
-        document.getElementById("book-genre-input").value = b ? (b.genre || "") : "";
-        document.getElementById("book-total-pages-input").value = b ? (b.totalPages || 300) : 300;
-        document.getElementById("book-current-page-input").value = b ? (b.currentPage || 0) : 0;
-        document.getElementById("book-status-select").value = b ? (b.status || "reading") : "reading";
-        document.getElementById("book-modal").classList.add("open");
-      }
+      document.getElementById('close-book-modal').addEventListener('click', () => {
+        document.getElementById('book-modal').classList.remove('open');
+      });
 
-      document.getElementById("open-add-book-btn").addEventListener("click", () => openBookModal());
-      document.getElementById("close-book-modal").addEventListener("click", () => document.getElementById("book-modal").classList.remove("open"));
-      document.getElementById("cancel-book-btn").addEventListener("click", () => document.getElementById("book-modal").classList.remove("open"));
+      window.__editBook = function (id) {
+        const b = state.books.find(x => x.id === id);
+        if (!b) return;
+        document.getElementById('book-modal-title').textContent = 'Edit Book';
+        document.getElementById('book-edit-id').value = b.id;
+        document.getElementById('book-title-input').value = b.title;
+        document.getElementById('book-author-input').value = b.author || '';
+        document.getElementById('book-total-pages-input').value = b.totalPages;
+        document.getElementById('book-current-page-input').value = b.currentPage;
+        document.getElementById('book-status-input').value = b.status || 'reading';
+        document.getElementById('book-modal').classList.add('open');
+      };
 
-      document.getElementById("book-form").addEventListener("submit", (e) => {
+      window.__deleteBook = function (id) {
+        state.books = state.books.filter(b => b.id !== id);
+        saveState();
+        renderBookshelf();
+      };
+
+      document.getElementById('book-form').addEventListener('submit', e => {
         e.preventDefault();
-        const editId = document.getElementById("book-edit-id").value;
-        const title = document.getElementById("book-title-input").value.trim();
+        const editId = document.getElementById('book-edit-id').value;
+        const title = document.getElementById('book-title-input').value.trim();
+        const author = document.getElementById('book-author-input').value.trim();
+        const totalPages = Math.max(1, Number(document.getElementById('book-total-pages-input').value) || 100);
+        const currentPage = Math.max(0, Math.min(totalPages, Number(document.getElementById('book-current-page-input').value) || 0));
+        const status = document.getElementById('book-status-input').value;
+
         if (!title) return;
-        const author = document.getElementById("book-author-input").value.trim();
-        const genre = document.getElementById("book-genre-input").value.trim();
-        const totalPages = Math.max(1, Number(document.getElementById("book-total-pages-input").value) || 300);
-        const currentPage = Math.max(0, Math.min(totalPages, Number(document.getElementById("book-current-page-input").value) || 0));
-        const status = document.getElementById("book-status-select").value;
 
         if (editId) {
-          const b = state.books.find((item) => item.id === editId);
-          if (b) Object.assign(b, { title, author, genre, totalPages, currentPage, status, updatedAt: todayKey() });
+          const idx = state.books.findIndex(b => b.id === editId);
+          if (idx !== -1) {
+            state.books[idx] = { ...state.books[idx], title, author, totalPages, currentPage, status };
+          }
         } else {
           state.books.push({
-            id: `b_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            id: 'b_' + Date.now(),
             title,
             author,
-            genre,
             totalPages,
             currentPage,
-            status,
-            updatedAt: todayKey()
+            status
           });
         }
+
         saveState();
-        document.getElementById("book-modal").classList.remove("open");
-        renderAll();
+        document.getElementById('book-modal').classList.remove('open');
+        renderBookshelf();
       });
 
-      document.getElementById("bookshelf-list").addEventListener("click", (e) => {
-        const edit = e.target.closest("[data-edit]");
-        const del = e.target.closest("[data-del]");
-        const dnf = e.target.closest("[data-dnf]");
-        if (edit) openBookModal(edit.dataset.edit);
-        if (del) {
-          state.books = state.books.filter((b) => b.id !== del.dataset.del);
-          saveState();
-          renderAll();
-        }
-        if (dnf) {
-          const b = state.books.find((item) => item.id === dnf.dataset.dnf);
-          if (b) {
-            b.status = "dnf";
-            b.updatedAt = todayKey();
-            saveState();
-            renderAll();
-          }
-        }
-      });
-
-      // Tallies & Achievements filters
-      document.getElementById("timeframe-tabs").addEventListener("click", (e) => {
-        const btn = e.target.closest(".tf-btn");
+      // Timeframe & Metric Tabs
+      document.getElementById('timeframe-tabs').addEventListener('click', e => {
+        const btn = e.target.closest('.tf-btn');
         if (!btn) return;
         activeTimeframe = btn.dataset.tf;
-        document.querySelectorAll(".tf-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll('#timeframe-tabs .tf-btn').forEach(b => b.classList.toggle('active', b === btn));
         renderTallies();
       });
 
-      document.getElementById("chart-metric-toggle").addEventListener("click", (e) => {
-        const btn = e.target.closest(".metric-btn");
+      document.getElementById('chart-metric-toggle').addEventListener('click', e => {
+        const btn = e.target.closest('.metric-btn');
         if (!btn) return;
         activeChartMetric = btn.dataset.metric;
-        document.querySelectorAll(".metric-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll('#chart-metric-toggle .metric-btn').forEach(b => b.classList.toggle('active', b === btn));
         renderTallies();
       });
 
-      document.getElementById("ach-filter-bar").addEventListener("click", (e) => {
-        const chip = e.target.closest(".choice-chip");
-        if (!chip) return;
-        activeAchFilter = chip.dataset.filter;
-        document.querySelectorAll("#ach-filter-bar .choice-chip").forEach((c) => c.classList.toggle("selected", c === chip));
-        renderAchievements();
+      // Settings & Backup Modal
+      document.getElementById('open-settings-btn').addEventListener('click', () => {
+        document.getElementById('set-daily-mins').value = state.settings.dailyGoalMins || 60;
+        document.getElementById('set-session-mins').value = state.timer.sessionTargetMins ?? 20;
+        document.getElementById('settings-modal').classList.add('open');
       });
 
-      document.getElementById("ach-list").addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-share-ach]");
-        if (!btn) return;
-        openMilestoneModal(btn.dataset.shareAch);
+      document.getElementById('close-settings-modal').addEventListener('click', () => {
+        document.getElementById('settings-modal').classList.remove('open');
       });
 
-      document.getElementById("toast-close-btn").addEventListener("click", () => {
-        document.getElementById("unlock-toast").classList.remove("show");
-      });
-
-      document.getElementById("close-milestone-modal").addEventListener("click", () => {
-        document.getElementById("milestone-modal").classList.remove("open");
-      });
-
-      document.getElementById("copy-milestone-text").addEventListener("click", () => {
-        const ach = ACHIEVEMENTS.find((a) => a.id === activeMilestoneId);
-        if (!ach) return;
-        navigator.clipboard?.writeText(`ReadLog — ${ach.title}: ${ach.desc}`).catch(() => {});
-      });
-
-      document.getElementById("download-milestone-png").addEventListener("click", () => {
-        const ach = ACHIEVEMENTS.find((a) => a.id === activeMilestoneId) || ACHIEVEMENTS[0];
-        const pal = PALETTES.find((p) => p.id === state.appearance.palette) || PALETTES[1];
-        const canvas = document.createElement("canvas");
-        canvas.width = 680;
-        canvas.height = 340;
-        const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#111827";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.strokeStyle = pal.primary;
-        ctx.lineWidth = 4;
-        ctx.strokeRect(14, 14, canvas.width - 28, canvas.height - 28);
-        ctx.fillStyle = pal.primary;
-        ctx.font = "bold 16px sans-serif";
-        ctx.fillText("READLOG MILESTONE", 38, 60);
-        ctx.fillStyle = "#f8fafc";
-        ctx.font = "bold 30px sans-serif";
-        ctx.fillText(ach.title, 38, 114);
-        ctx.fillStyle = pal.secondary;
-        ctx.font = "20px sans-serif";
-        ctx.fillText(ach.desc, 38, 158);
-        const link = document.createElement("a");
-        link.download = `readlog-${ach.id}.png`;
-        link.href = canvas.toDataURL("image/png");
-        link.click();
-      });
-
-      // Appearance modal
-      function syncAppearanceUI() {
-        document.querySelectorAll("#app-mode-group .choice-chip").forEach((c) => {
-          c.classList.toggle("selected", c.dataset.mode === state.appearance.mode);
-        });
-        document.querySelectorAll("#app-font-group .choice-chip").forEach((c) => {
-          c.classList.toggle("selected", c.dataset.font === state.appearance.font);
-        });
-        document.querySelectorAll("#app-size-group .choice-chip").forEach((c) => {
-          c.classList.toggle("selected", c.dataset.size === state.appearance.size);
-        });
-        document.getElementById("app-palette-list").innerHTML = PALETTES.map((p) => `
-          <button type="button" class="palette-btn ${p.id === state.appearance.palette ? "selected" : ""}" data-pal="${p.id}">
-            <span>${escapeHtml(p.name)}</span>
-            <span class="swatches">
-              <span class="swatch" style="background:${p.primary};"></span>
-              <span class="swatch" style="background:${p.secondary};"></span>
-            </span>
-          </button>
-        `).join("");
-      }
-
-      document.getElementById("open-appearance-btn").addEventListener("click", () => {
-        syncAppearanceUI();
-        document.getElementById("appearance-modal").classList.add("open");
-      });
-      document.getElementById("close-appearance-modal").addEventListener("click", () => document.getElementById("appearance-modal").classList.remove("open"));
-      document.getElementById("done-appearance-btn").addEventListener("click", () => document.getElementById("appearance-modal").classList.remove("open"));
-
-      document.getElementById("app-mode-group").addEventListener("click", (e) => {
-        const c = e.target.closest(".choice-chip");
-        if (!c) return;
-        state.appearance.mode = c.dataset.mode;
-        applyAppearance();
-        syncAppearanceUI();
-        renderTallies();
-      });
-
-      document.getElementById("app-palette-list").addEventListener("click", (e) => {
-        const b = e.target.closest("[data-pal]");
-        if (!b) return;
-        state.appearance.palette = b.dataset.pal;
-        applyAppearance();
-        syncAppearanceUI();
-        renderCompanion();
-        renderTallies();
-      });
-
-      document.getElementById("app-font-group").addEventListener("click", (e) => {
-        const c = e.target.closest(".choice-chip");
-        if (!c) return;
-        state.appearance.font = c.dataset.font;
-        applyAppearance();
-        syncAppearanceUI();
-      });
-
-      document.getElementById("app-size-group").addEventListener("click", (e) => {
-        const c = e.target.closest(".choice-chip");
-        if (!c) return;
-        state.appearance.size = c.dataset.size;
-        applyAppearance();
-        syncAppearanceUI();
-      });
-
-      // Settings & Backup
-      document.getElementById("open-settings-btn").addEventListener("click", () => {
-        document.getElementById("settings-daily-goal").value = state.dailyGoalMins;
-        document.getElementById("settings-session-target").value = state.sessionTargetMins;
-        document.getElementById("settings-rest-target").value = state.manualRestMins;
-        document.getElementById("settings-modal").classList.add("open");
-      });
-      document.getElementById("close-settings-modal").addEventListener("click", () => document.getElementById("settings-modal").classList.remove("open"));
-
-      document.getElementById("save-settings-btn").addEventListener("click", () => {
-        state.dailyGoalMins = Math.max(1, Math.min(720, Number(document.getElementById("settings-daily-goal").value) || 60));
-        state.sessionTargetMins = Math.max(0, Math.min(600, Number(document.getElementById("settings-session-target").value) || 0));
-        state.manualRestMins = Math.max(1, Math.min(120, Number(document.getElementById("settings-rest-target").value) || 5));
-        if (timerMode !== "resting" && timerMode !== "paused_rest") {
-          restRemainingSecs = state.manualRestMins * 60;
-        }
+      document.getElementById('save-settings-btn').addEventListener('click', () => {
+        const dMins = Math.max(1, Math.min(720, Number(document.getElementById('set-daily-mins').value) || 60));
+        const sMins = Math.max(0, Math.min(600, Number(document.getElementById('set-session-mins').value) || 0));
+        state.settings.dailyGoalMins = dMins;
+        state.settings.defaultSessionMins = sMins;
+        state.timer.sessionTargetMins = sMins;
+        document.getElementById('session-target-mins').value = sMins;
         saveState();
-        document.getElementById("settings-modal").classList.remove("open");
+        document.getElementById('settings-modal').classList.remove('open');
         renderAll();
       });
 
-      function onBackupExport() {
-        state.achievements.backupCount = (Number(state.achievements.backupCount) || 0) + 1;
-        saveState();
-        renderAll();
-      }
-
-      document.getElementById("export-json-btn").addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      document.getElementById('export-json-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
+        const a = document.createElement('a');
         a.href = url;
-        a.download = `readlog-${todayKey()}.json`;
+        a.download = `readlog-backup-${todayKey(0)}.json`;
         a.click();
         URL.revokeObjectURL(url);
-        onBackupExport();
       });
 
-      document.getElementById("export-csv-btn").addEventListener("click", () => {
-        const rows = [["id", "date", "time", "bookTitle", "minutes", "restMinutes", "pages", "chapters", "focus"]];
-        for (const s of state.sessions) {
-          rows.push([
-            s.id,
-            s.date,
-            s.time || "",
-            `"${String(s.bookTitle || "").replace(/"/g, '""')}"`,
-            s.minutes || 0,
-            s.restMinutes || 0,
-            s.pages || 0,
-            s.chapters || 0,
-            s.focus || ""
-          ]);
-        }
-        const blob = new Blob([rows.map((r) => r.join(",")).join("\n")], { type: "text/csv" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `readlog-${todayKey()}.csv`;
-        a.click();
-        URL.revokeObjectURL(url);
-        onBackupExport();
+      document.getElementById('import-json-btn').addEventListener('click', () => {
+        document.getElementById('import-file-input').click();
       });
 
-      document.getElementById("import-json-btn").addEventListener("click", () => document.getElementById("import-json-input").click());
-
-      document.getElementById("import-json-input").addEventListener("change", (e) => {
-        const file = e.target.files?.[0];
+      document.getElementById('import-file-input').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
         reader.onload = () => {
           try {
-            const p = JSON.parse(String(reader.result || "{}"));
-            const def = defaultState();
-            state = {
-              ...def,
-              ...p,
-              companionSpecies: { ...def.companionSpecies, ...(p.companionSpecies || {}) },
-              appearance: { ...def.appearance, ...(p.appearance || {}) },
-              books: Array.isArray(p.books) ? p.books : [],
-              sessions: Array.isArray(p.sessions) ? p.sessions : [],
-              achievements: {
-                ...def.achievements,
-                ...(p.achievements || {}),
-                unlocked: { ...(p.achievements?.unlocked || {}) }
-              }
-            };
-            applyAppearance();
-            document.getElementById("settings-modal").classList.remove("open");
-            renderAll();
-          } catch {}
+            const imported = JSON.parse(String(reader.result || '{}'));
+            if (imported && typeof imported === 'object') {
+              const def = defaultState();
+              state = {
+                settings: {
+                  ...def.settings,
+                  ...(imported.settings || {}),
+                  selectedSpeciesByKind: {
+                    ...def.settings.selectedSpeciesByKind,
+                    ...((imported.settings && imported.settings.selectedSpeciesByKind) || {})
+                  }
+                },
+                books: Array.isArray(imported.books) ? imported.books : def.books,
+                sessions: Array.isArray(imported.sessions) ? imported.sessions : [],
+                dailyCompanions: imported.dailyCompanions && typeof imported.dailyCompanions === 'object' ? imported.dailyCompanions : {},
+                timer: { ...def.timer, ...(imported.timer || {}) }
+              };
+              saveState();
+              renderAll();
+              document.getElementById('settings-modal').classList.remove('open');
+            }
+          } catch (err) {}
         };
         reader.readAsText(file);
-        e.target.value = "";
+        e.target.value = '';
       });
 
-      document.getElementById("reset-data-btn").addEventListener("click", () => {
-        state = defaultState();
-        timerMode = "idle";
-        readingElapsedSecs = 0;
-        restUsedSecs = 0;
-        restRemainingSecs = state.manualRestMins * 60;
-        lastTickMs = null;
-        applyAppearance();
-        document.getElementById("settings-modal").classList.remove("open");
-        renderAll();
-      });
-
-      document.getElementById("header-date").textContent = new Date().toLocaleDateString(undefined, {
-        weekday: "short",
-        month: "short",
-        day: "numeric"
-      });
-
+      // Live tick
       setInterval(() => {
-        if (timerMode === "reading" || timerMode === "resting") {
-          tickTimer();
+        if (state.timer.status === 'running') {
+          renderTimer();
+          renderDailyAndStreaks();
         }
       }, 250);
 
-      applyAppearance();
+      // PWA Manifest
+      try {
+        const manifest = {
+          name: 'ReadLog',
+          short_name: 'ReadLog',
+          display: 'standalone',
+          background_color: '#0b1120',
+          theme_color: '#0f172a'
+        };
+        const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        document.getElementById('manifest-link').href = URL.createObjectURL(mBlob);
+      } catch (e) {}
+
       renderAll();
     })();
   </script>
