@@ -105,10 +105,10 @@
       transform: scale(0.97);
     }
 
-    /* Main Page Tabs (Tracker / Forest / Aviary) */
+    /* Main Page Tabs (Tracker / Forest / Aviary / Pasture) */
     .main-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       background: var(--surface);
       border: 1px solid var(--border);
       padding: 4px;
@@ -121,15 +121,16 @@
       background: transparent;
       border: none;
       color: var(--text-muted);
-      padding: 8px 6px;
+      padding: 8px 4px;
       border-radius: 9px;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
+      white-space: nowrap;
     }
 
     .main-tab-btn.active {
@@ -170,7 +171,7 @@
       font-weight: 700;
     }
 
-    /* Daily Growth (Tree & Bird) Section */
+    /* Daily Companion Growth (Tree / Bird / Farm) Section */
     .companion-toolbar {
       display: flex;
       align-items: center;
@@ -197,9 +198,9 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 6px;
       cursor: pointer;
     }
@@ -225,7 +226,7 @@
 
     .species-select {
       width: auto;
-      min-width: 138px;
+      min-width: 128px;
       padding: 5px 8px;
       font-size: 0.76rem;
       font-weight: 700;
@@ -261,6 +262,11 @@
       border-color: rgba(56, 189, 248, 0.3);
     }
 
+    .tree-stage-box.farm-mode {
+      background: radial-gradient(circle at 50% 82%, rgba(245, 158, 11, 0.16), rgba(15, 23, 42, 0.92));
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
     .tree-stage-tag {
       position: absolute;
       top: 6px;
@@ -283,6 +289,11 @@
     .tree-stage-box.bird-mode .tree-stage-tag {
       color: var(--accent);
       border-color: rgba(56, 189, 248, 0.32);
+    }
+
+    .tree-stage-box.farm-mode .tree-stage-tag {
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.32);
     }
 
     .tree-info-col {
@@ -365,7 +376,7 @@
       transition: width 0.25s linear;
     }
 
-    /* Forest & Aviary Tab Styles */
+    /* Forest / Aviary / Pasture Tab Styles */
     .forest-summary-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -410,9 +421,9 @@
     }
 
     .grove-count-pill {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 999px;
       background: var(--green-dim);
       color: var(--green);
@@ -421,6 +432,11 @@
     .grove-count-pill.bird-pill {
       background: var(--accent-dim);
       color: var(--accent);
+    }
+
+    .grove-count-pill.farm-pill {
+      background: var(--amber-dim);
+      color: var(--amber);
     }
 
     .grove-trees-strip {
@@ -438,6 +454,11 @@
     .grove-trees-strip.aviary-strip {
       background: radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.14), rgba(15, 23, 42, 0.85));
       border-color: rgba(56, 189, 248, 0.24);
+    }
+
+    .grove-trees-strip.pasture-strip {
+      background: radial-gradient(circle at 50% 88%, rgba(245, 158, 11, 0.14), rgba(15, 23, 42, 0.85));
+      border-color: rgba(245, 158, 11, 0.24);
     }
 
     .mini-tree-item {
@@ -1065,16 +1086,21 @@
       <span>Aviary</span>
       <span class="grove-count-pill bird-pill" id="header-aviary-count">0</span>
     </button>
+    <button type="button" class="main-tab-btn" data-tab="pasture">
+      <span>Pasture</span>
+      <span class="grove-count-pill farm-pill" id="header-pasture-count">0</span>
+    </button>
   </nav>
 
   <!-- TAB 1: TRACKER -->
   <div id="tab-tracker" class="tab-panel active">
-    <!-- Daily Companion Growth (Tree or Bird) & Streaks -->
+    <!-- Daily Companion Growth (Tree / Bird / Farm) & Streaks -->
     <section class="card">
       <div class="companion-toolbar">
         <div class="kind-toggle" id="companion-kind-toggle">
           <button type="button" class="kind-btn active" data-kind="tree">Tree</button>
           <button type="button" class="kind-btn" data-kind="bird">Bird</button>
+          <button type="button" class="kind-btn" data-kind="farm">Farm</button>
         </div>
         <div class="species-picker">
           <label for="companion-species-select" id="species-picker-label">Species</label>
@@ -1291,6 +1317,38 @@
     </section>
   </div>
 
+  <!-- TAB 4: PASTURE -->
+  <div id="tab-pasture" class="tab-panel">
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Your Pasture Overview</span>
+        <span class="subtitle">100% Daily Goal = 1 Adult Animal</span>
+      </div>
+      <div class="forest-summary-grid">
+        <div class="forest-stat">
+          <span class="stat-label">Adult Animals</span>
+          <span class="stat-val" id="pasture-total-animals" style="color: var(--amber);">0</span>
+        </div>
+        <div class="forest-stat">
+          <span class="stat-label">Species Raised</span>
+          <span class="stat-val" id="pasture-species-count" style="color: var(--green);">0 / 5</span>
+        </div>
+        <div class="forest-stat">
+          <span class="stat-label">Goal Time Invested</span>
+          <span class="stat-val" id="pasture-total-goal-time" style="color: var(--accent);">0m</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Herds & Flocks by Farm Species</span>
+        <span class="subtitle" id="pasture-subtitle-count">0 animals total</span>
+      </div>
+      <div class="forest-grove-list" id="pasture-herd-list"></div>
+    </section>
+  </div>
+
   <!-- Finish / Manual Log Modal -->
   <div class="modal-backdrop" id="log-modal">
     <div class="modal">
@@ -1475,7 +1533,7 @@
 
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         const swCode = `
-          const CACHE = 'readlog-v7';
+          const CACHE = 'readlog-v8';
           self.addEventListener('install', e => {
             e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])));
             self.skipWaiting();
@@ -1500,8 +1558,8 @@
     })();
 
     // --- Storage & State ---
-    const STORAGE_KEY = "readlog_v7_data";
-    const LEGACY_KEYS = ["readlog_v6_data", "readlog_v5_data", "readlog_v4_data", "readlog_v3_data", "readlog_v2_data", "readlog_v1_data"];
+    const STORAGE_KEY = "readlog_v8_data";
+    const LEGACY_KEYS = ["readlog_v7_data", "readlog_v6_data", "readlog_v5_data", "readlog_v4_data", "readlog_v3_data", "readlog_v2_data", "readlog_v1_data"];
 
     const TREE_SPECIES = [
       { id: "oak", name: "Oak" },
@@ -1517,6 +1575,14 @@
       { id: "flamingo", name: "Flamingo" },
       { id: "shoebill_stork", name: "Shoebill Stork" },
       { id: "resplendent_quetzal", name: "Resplendent Quetzal" }
+    ];
+
+    const FARM_SPECIES = [
+      { id: "carabao", name: "Carabao", stages: ["Calf", "Yearling", "Carabull"], groupWord: "Herd" },
+      { id: "pig", name: "Pig", stages: ["Piglet", "Grower", "Boar"], groupWord: "Pen" },
+      { id: "goat", name: "Goat", stages: ["Kid", "Buckling", "Buck"], groupWord: "Herd" },
+      { id: "sheep", name: "Sheep", stages: ["Lamb", "Yearling", "Ram"], groupWord: "Flock" },
+      { id: "chicken", name: "Chicken", stages: ["Chick", "Pullet", "Hen"], groupWord: "Coop" }
     ];
 
     function todayStr(offsetDays = 0) {
@@ -1536,11 +1602,12 @@
           dailyGoalMins: 60,
           dailyGoalPages: 10,
           sessionGoalMins: 20,
-          companionKind: "tree", // tree | bird
+          companionKind: "tree", // tree | bird | farm
           treeSpecies: "oak",
-          birdSpecies: "philippine_eagle"
+          birdSpecies: "philippine_eagle",
+          farmSpecies: "carabao"
         },
-        dayCompanions: {}, // { [date]: { kind: 'tree'|'bird', species: string } }
+        dayCompanions: {}, // { [date]: { kind: 'tree'|'bird'|'farm', species: string } }
         books: [
           {
             id: "b_default_1",
@@ -1580,24 +1647,17 @@
 
         const validTrees = new Set(TREE_SPECIES.map(t => t.id));
         const validBirds = new Set(BIRD_SPECIES.map(b => b.id));
+        const validFarm = new Set(FARM_SPECIES.map(f => f.id));
 
         const mergedSettings = { ...def.settings, ...(parsed.settings || {}) };
-        if (!["tree", "bird"].includes(mergedSettings.companionKind)) mergedSettings.companionKind = "tree";
+        if (!["tree", "bird", "farm"].includes(mergedSettings.companionKind)) mergedSettings.companionKind = "tree";
         if (!validTrees.has(mergedSettings.treeSpecies)) mergedSettings.treeSpecies = "oak";
         if (!validBirds.has(mergedSettings.birdSpecies)) mergedSettings.birdSpecies = "philippine_eagle";
+        if (!validFarm.has(mergedSettings.farmSpecies)) mergedSettings.farmSpecies = "carabao";
 
         const dayCompanions = (parsed.dayCompanions && typeof parsed.dayCompanions === "object")
           ? { ...parsed.dayCompanions }
           : {};
-
-        // Migrate v6 daySpecies if present
-        if (parsed.daySpecies && typeof parsed.daySpecies === "object") {
-          for (const [ds, sp] of Object.entries(parsed.daySpecies)) {
-            if (!dayCompanions[ds] && validTrees.has(sp)) {
-              dayCompanions[ds] = { kind: "tree", species: sp };
-            }
-          }
-        }
 
         return {
           settings: mergedSettings,
@@ -1636,16 +1696,22 @@
       return (BIRD_SPECIES.find(b => b.id === id) || BIRD_SPECIES[0]).name;
     }
 
+    function getFarmSpeciesMeta(id) {
+      return FARM_SPECIES.find(f => f.id === id) || FARM_SPECIES[0];
+    }
+
     function getActiveTodayCompanion() {
       const today = todayStr(0);
       const entry = state.dayCompanions[today];
-      if (entry && ["tree", "bird"].includes(entry.kind) && entry.species) {
+      if (entry && ["tree", "bird", "farm"].includes(entry.kind) && entry.species) {
         return entry;
       }
       const kind = state.settings.companionKind || "tree";
       const species = kind === "bird"
         ? (state.settings.birdSpecies || "philippine_eagle")
-        : (state.settings.treeSpecies || "oak");
+        : kind === "farm"
+          ? (state.settings.farmSpecies || "carabao")
+          : (state.settings.treeSpecies || "oak");
       return { kind, species };
     }
 
@@ -1654,6 +1720,8 @@
       state.settings.companionKind = kind;
       if (kind === "bird") {
         state.settings.birdSpecies = species;
+      } else if (kind === "farm") {
+        state.settings.farmSpecies = species;
       } else {
         state.settings.treeSpecies = species;
       }
@@ -1842,7 +1910,6 @@
         `;
       }
 
-      // Stage 5: Mature Tree
       if (species === "pine") {
         return ground + `
           <rect x="60.5" y="72" width="9" height="40" rx="2" fill="#78350f" />
@@ -1904,14 +1971,7 @@
     }
 
     // --- 7-Stage Bird Growth (Every 16.67%, Adult at 100%) ---
-    // 1. Egg (< 16.67%)
-    // 2. Hatchling (>= 16.67% to < 33.33%)
-    // 3. Nestling (>= 33.33% to < 50.00%)
-    // 4. Fledgling (>= 50.00% to < 66.67%)
-    // 5. Juvenile (>= 66.67% to < 83.33%)
-    // 6. Sub-adult (>= 83.33% to < 100.00%)
-    // 7. Adult (>= 100.00%)
-    const STEP_PCT = 100 / 6; // 16.6667%
+    const STEP_PCT = 100 / 6;
 
     function getBirdStageIndex(ratio) {
       if (ratio >= 1.0) return 7;
@@ -1937,7 +1997,6 @@
       if (species === "resplendent_quetzal") {
         return { body: "#10b981", dark: "#047857", light: "#6ee7b7", accent: "#ef4444", beak: "#fbbf24" };
       }
-      // Philippine Eagle
       return { body: "#78350f", dark: "#451a03", light: "#f8fafc", accent: "#d97706", beak: "#38bdf8" };
     }
 
@@ -1948,7 +2007,6 @@
         <path d="M22 106 Q65 103 108 106" stroke="#78350f" stroke-width="4" fill="none" stroke-linecap="round" />
       `;
 
-      // Stage 1: Egg
       if (stage === 1) {
         return `
           <ellipse cx="65" cy="111" rx="34" ry="4.5" fill="rgba(245,158,11,0.18)" />
@@ -1959,7 +2017,6 @@
         `;
       }
 
-      // Stage 2: Hatchling
       if (stage === 2) {
         return `
           <ellipse cx="65" cy="111" rx="34" ry="4.5" fill="rgba(245,158,11,0.18)" />
@@ -1973,7 +2030,6 @@
         `;
       }
 
-      // Stage 3: Nestling
       if (stage === 3) {
         return perch + `
           <ellipse cx="65" cy="91" rx="15" ry="13" fill="${pal.light}" stroke="${pal.body}" stroke-width="1.8" />
@@ -1986,7 +2042,6 @@
         `;
       }
 
-      // Stage 4: Fledgling
       if (stage === 4) {
         return perch + `
           <polygon points="52,92 34,103 44,106 56,97" fill="${pal.dark}" />
@@ -2001,7 +2056,6 @@
         `;
       }
 
-      // Stage 5: Juvenile
       if (stage === 5) {
         return perch + `
           <polygon points="52,88 28,104 42,107 57,94" fill="${pal.dark}" />
@@ -2017,7 +2071,6 @@
         `;
       }
 
-      // Stage 6: Sub-adult
       if (stage === 6) {
         return perch + `
           <polygon points="50,86 22,105 39,108 56,93" fill="${pal.dark}" />
@@ -2033,7 +2086,6 @@
         `;
       }
 
-      // Stage 7: Adult (species-distinctive full plumage)
       if (species === "flamingo") {
         return `
           <ellipse cx="65" cy="112" rx="40" ry="5" fill="rgba(251,113,133,0.22)" />
@@ -2085,7 +2137,6 @@
           <line x1="70" y1="93" x2="70" y2="105" stroke="#facc15" stroke-width="2.6" />
         `;
       }
-      // Philippine Eagle (Adult)
       return perch + `
         <polygon points="49,85 18,105 38,108 56,93" fill="#451a03" />
         <ellipse cx="64" cy="74" rx="19" ry="19" fill="#78350f" />
@@ -2100,6 +2151,130 @@
       `;
     }
 
+    // --- 3-Stage Farm Animal Growth (Every 50%, Adult at 100%) ---
+    // Stage 1: Young (0% to < 50%) — calf, piglet, kid, lamb, chick
+    // Stage 2: Teen / Yearling (50% to < 100%) — yearling, grower, buckling, yearling, pullet
+    // Stage 3: Adult (100%+) — carabull, boar, buck, ram, hen
+    function getFarmStageIndex(ratio) {
+      if (ratio >= 1.0) return 3;
+      if (ratio >= 0.50) return 2;
+      return 1;
+    }
+
+    function buildFarmArtwork(species, stage) {
+      const grass = `
+        <ellipse cx="65" cy="112" rx="46" ry="5.5" fill="rgba(245,158,11,0.18)" />
+        <path d="M26 112 Q32 106 36 112 M94 112 Q98 106 104 112" stroke="#10b981" stroke-width="1.6" fill="none" stroke-linecap="round" />
+      `;
+      const scale = stage === 1 ? 0.72 : stage === 2 ? 0.87 : 1.0;
+
+      if (species === "chicken") {
+        const bodyFill = stage === 1 ? "#fde047" : stage === 2 ? "#fef08a" : "#f8fafc";
+        const comb = stage === 1 ? "" : `<path d="M74 44 L77 39 L80 44 L83 40 L85 45 Z" fill="#ef4444" />`;
+        const wattle = stage === 3 ? `<ellipse cx="85" cy="54" rx="2.5" ry="4" fill="#ef4444" />` : "";
+        return grass + `
+          <g transform="translate(65, 108) scale(${scale}) translate(-65, -108)">
+            <polygon points="46,78 32,68 38,85" fill="${stage === 3 ? "#eab308" : bodyFill}" />
+            <ellipse cx="62" cy="80" rx="18" ry="14" fill="${bodyFill}" stroke="#d97706" stroke-width="1.3" />
+            <ellipse cx="62" cy="81" rx="11" ry="8" fill="#fbbf24" opacity="0.35" />
+            <circle cx="76" cy="56" r="10.5" fill="${bodyFill}" stroke="#d97706" stroke-width="1.3" />
+            ${comb}
+            ${wattle}
+            <circle cx="79" cy="54" r="1.8" fill="#0f172a" />
+            <polygon points="86,55 94,58 86,60" fill="#f59e0b" />
+            <line x1="58" y1="94" x2="58" y2="107" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" />
+            <line x1="68" y1="94" x2="68" y2="107" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" />
+          </g>
+        `;
+      }
+
+      if (species === "pig") {
+        const pigColor = stage === 1 ? "#fda4af" : stage === 2 ? "#fb7185" : "#f472b6";
+        const snoutColor = "#fb7185";
+        return grass + `
+          <g transform="translate(65, 108) scale(${scale}) translate(-65, -108)">
+            <path d="M36 76 Q26 70 30 64 Q34 62 33 68" stroke="${pigColor}" stroke-width="2.4" fill="none" stroke-linecap="round" />
+            <ellipse cx="60" cy="80" rx="24" ry="16" fill="${pigColor}" stroke="#be185d" stroke-width="1.3" />
+            <circle cx="82" cy="70" r="12" fill="${pigColor}" stroke="#be185d" stroke-width="1.3" />
+            <polygon points="75,60 72,50 81,58" fill="${snoutColor}" stroke="#be185d" stroke-width="1.2" />
+            <ellipse cx="93" cy="72" rx="4.5" ry="3.8" fill="#fbcfe8" stroke="#be185d" stroke-width="1.2" />
+            <circle cx="92" cy="72" r="1.1" fill="#831843" />
+            <circle cx="94.5" cy="72" r="1.1" fill="#831843" />
+            <circle cx="84" cy="67" r="1.8" fill="#0f172a" />
+            <rect x="44" y="94" width="5.5" height="13" rx="2" fill="${pigColor}" />
+            <rect x="68" y="94" width="5.5" height="13" rx="2" fill="${pigColor}" />
+          </g>
+        `;
+      }
+
+      if (species === "goat") {
+        const coat = stage === 1 ? "#f8fafc" : stage === 2 ? "#e2e8f0" : "#cbd5e1";
+        const horns = stage === 1
+          ? ""
+          : stage === 2
+            ? `<path d="M81 56 Q84 46 88 45" stroke="#78350f" stroke-width="2.4" fill="none" stroke-linecap="round" />`
+            : `<path d="M80 56 Q83 41 91 39 M83 56 Q87 43 94 42" stroke="#78350f" stroke-width="2.8" fill="none" stroke-linecap="round" />`;
+        const beard = stage === 3 ? `<path d="M90 73 L92 80 L88 78 Z" fill="#94a3b8" />` : "";
+        return grass + `
+          <g transform="translate(65, 108) scale(${scale}) translate(-65, -108)">
+            <path d="M35 74 L30 68 L35 71 Z" fill="#475569" />
+            <rect x="38" y="66" width="42" height="24" rx="10" fill="${coat}" stroke="#64748b" stroke-width="1.3" />
+            <path d="M75 72 L83 58 L91 63 L83 76 Z" fill="${coat}" stroke="#64748b" stroke-width="1.3" />
+            <ellipse cx="77" cy="61" rx="5.5" ry="2.6" transform="rotate(-25 77 61)" fill="#94a3b8" />
+            ${horns}
+            ${beard}
+            <circle cx="86" cy="62" r="1.7" fill="#0f172a" />
+            <line x1="43" y1="88" x2="42" y2="107" stroke="#64748b" stroke-width="3.2" stroke-linecap="round" />
+            <line x1="74" y1="88" x2="75" y2="107" stroke="#64748b" stroke-width="3.2" stroke-linecap="round" />
+          </g>
+        `;
+      }
+
+      if (species === "sheep") {
+        const wool = "#f1f5f9";
+        const face = "#334155";
+        const horns = stage === 3
+          ? `<path d="M82 59 Q92 55 91 64 Q87 67 84 63" stroke="#92400e" stroke-width="2.6" fill="none" />`
+          : "";
+        return grass + `
+          <g transform="translate(65, 108) scale(${scale}) translate(-65, -108)">
+            <circle cx="40" cy="78" r="11" fill="${wool}" />
+            <circle cx="52" cy="75" r="12" fill="${wool}" />
+            <circle cx="65" cy="76" r="12" fill="${wool}" />
+            <circle cx="75" cy="80" r="10" fill="${wool}" />
+            <circle cx="48" cy="85" r="10" fill="${wool}" />
+            <circle cx="62" cy="86" r="10" fill="${wool}" />
+            <ellipse cx="86" cy="64" rx="8.5" ry="6.5" fill="${face}" />
+            <ellipse cx="81" cy="59" rx="5" ry="2.4" transform="rotate(-20 81 59)" fill="${face}" />
+            ${horns}
+            <circle cx="89" cy="63" r="1.6" fill="#f8fafc" />
+            <line x1="45" y1="92" x2="45" y2="107" stroke="${face}" stroke-width="3" stroke-linecap="round" />
+            <line x1="71" y1="92" x2="71" y2="107" stroke="${face}" stroke-width="3" stroke-linecap="round" />
+          </g>
+        `;
+      }
+
+      // Carabao (calf - yearling - carabull)
+      const hide = stage === 1 ? "#64748b" : stage === 2 ? "#475569" : "#1e293b";
+      const horns = stage === 1
+        ? ""
+        : stage === 2
+          ? `<path d="M81 55 Q86 45 94 46" stroke="#cbd5e1" stroke-width="2.6" fill="none" stroke-linecap="round" />`
+          : `<path d="M79 54 Q85 36 102 38 Q98 48 84 56" stroke="#e2e8f0" stroke-width="3.6" fill="none" stroke-linecap="round" />`;
+      return grass + `
+        <g transform="translate(65, 108) scale(${scale}) translate(-65, -108)">
+          <path d="M34 72 Q26 78 29 88" stroke="${hide}" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          <rect x="35" y="62" width="48" height="28" rx="11" fill="${hide}" stroke="#0f172a" stroke-width="1.4" />
+          <path d="M74 72 L84 54 L94 60 L85 76 Z" fill="${hide}" stroke="#0f172a" stroke-width="1.4" />
+          <ellipse cx="78" cy="57" rx="6" ry="2.8" transform="rotate(-25 78 57)" fill="#475569" />
+          ${horns}
+          <circle cx="88" cy="59" r="1.8" fill="#f8fafc" />
+          <rect x="40" y="88" width="6.5" height="19" rx="2" fill="${hide}" />
+          <rect x="72" y="88" width="6.5" height="19" rx="2" fill="${hide}" />
+        </g>
+      `;
+    }
+
     function renderCompanion(effectiveTodayMins, goalMins, companion) {
       const safeGoal = Math.max(1, Number(goalMins) || 60);
       const ratio = Math.max(0, effectiveTodayMins / safeGoal);
@@ -2107,6 +2282,8 @@
       const svg = document.getElementById("companion-svg");
       const label = document.getElementById("companion-stage-label");
       const box = document.getElementById("companion-stage-box");
+
+      box.classList.remove("bird-mode", "farm-mode");
 
       if (companion.kind === "bird") {
         const stage = getBirdStageIndex(ratio);
@@ -2124,6 +2301,14 @@
         label.textContent = birdStageNames[stage];
         document.getElementById("daily-goal-title").textContent = `Daily ${spName} Goal`;
         svg.innerHTML = buildBirdArtwork(companion.species, stage);
+      } else if (companion.kind === "farm") {
+        const meta = getFarmSpeciesMeta(companion.species);
+        const stage = getFarmStageIndex(ratio); // 1, 2, 3 (every 50%)
+        const stageSub = meta.stages[stage - 1] || "";
+        box.classList.add("farm-mode");
+        label.textContent = `${stage}. ${stageSub}`;
+        document.getElementById("daily-goal-title").textContent = `Daily ${meta.name} Goal`;
+        svg.innerHTML = buildFarmArtwork(meta.id, stage);
       } else {
         const stage = getTreeStageIndex(ratio);
         const spName = getTreeSpeciesName(companion.species);
@@ -2134,14 +2319,13 @@
           4: "4. Sapling",
           5: `5. Mature ${spName}`
         };
-        box.classList.remove("bird-mode");
         label.textContent = treeStageNames[stage];
         document.getElementById("daily-goal-title").textContent = `Daily ${spName} Goal`;
         svg.innerHTML = buildTreeArtwork(companion.species, stage);
       }
     }
 
-    // --- Forest & Aviary Calculation & Rendering ---
+    // --- Forest / Aviary / Pasture Calculation & Rendering ---
     function computeCompletedDays() {
       const goalMins = Math.max(1, Number(state.settings.dailyGoalMins) || 60);
       const effectiveTodayMins = getEffectiveTodayMinutes();
@@ -2156,33 +2340,39 @@
 
       const trees = [];
       const birds = [];
+      const farm = [];
       const daysSorted = Object.keys(minsByDay).sort();
 
       for (const day of daysSorted) {
         const dayMins = minsByDay[day] || 0;
         if (dayMins >= goalMins) {
+          const fallbackKind = state.settings.companionKind || "tree";
+          const fallbackSpecies = fallbackKind === "bird"
+            ? (state.settings.birdSpecies || "philippine_eagle")
+            : fallbackKind === "farm"
+              ? (state.settings.farmSpecies || "carabao")
+              : (state.settings.treeSpecies || "oak");
+
           const entry = state.dayCompanions[day] || (
             day === today
               ? getActiveTodayCompanion()
-              : {
-                  kind: state.settings.companionKind || "tree",
-                  species: (state.settings.companionKind === "bird")
-                    ? (state.settings.birdSpecies || "philippine_eagle")
-                    : (state.settings.treeSpecies || "oak")
-                }
+              : { kind: fallbackKind, species: fallbackSpecies }
           );
+
           const item = {
             date: day,
             species: entry.species,
             goalMins,
             loggedMins: Math.round(dayMins)
           };
+
           if (entry.kind === "bird") birds.push(item);
+          else if (entry.kind === "farm") farm.push(item);
           else trees.push(item);
         }
       }
 
-      return { trees, birds };
+      return { trees, birds, farm };
     }
 
     function renderForestTab(trees) {
@@ -2281,6 +2471,55 @@
       }).join("");
     }
 
+    function renderPastureTab(farmList) {
+      const totalAnimals = farmList.length;
+      const totalGoalMins = farmList.reduce((sum, a) => sum + a.goalMins, 0);
+
+      const bySpecies = {};
+      for (const sp of FARM_SPECIES) bySpecies[sp.id] = [];
+      for (const a of farmList) {
+        if (!bySpecies[a.species]) bySpecies[a.species] = [];
+        bySpecies[a.species].push(a);
+      }
+
+      const activeSpeciesCount = FARM_SPECIES.filter(sp => bySpecies[sp.id].length > 0).length;
+
+      document.getElementById("header-pasture-count").textContent = String(totalAnimals);
+      document.getElementById("pasture-total-animals").textContent = String(totalAnimals);
+      document.getElementById("pasture-species-count").textContent = `${activeSpeciesCount} / ${FARM_SPECIES.length}`;
+      document.getElementById("pasture-total-goal-time").textContent = fmtDuration(totalGoalMins);
+      document.getElementById("pasture-subtitle-count").textContent = `${totalAnimals} ${totalAnimals === 1 ? "animal" : "animals"} total`;
+
+      const herdList = document.getElementById("pasture-herd-list");
+      herdList.innerHTML = FARM_SPECIES.map(sp => {
+        const list = bySpecies[sp.id] || [];
+        const groupGoalTotal = list.reduce((acc, item) => acc + item.goalMins, 0);
+        const adultLabel = sp.stages[2];
+        const animalsHtml = list.length
+          ? list.map(a => `
+              <div class="mini-tree-item" title="${sp.name} (${adultLabel}) raised on ${a.date} • Goal: ${a.goalMins}m (Read: ${a.loggedMins}m)">
+                <svg viewBox="0 0 130 120" width="54" height="50">${buildFarmArtwork(sp.id, 3)}</svg>
+                <span class="mini-tree-goal">${fmtDuration(a.goalMins)}</span>
+                <span class="mini-tree-date">${a.date.slice(5)}</span>
+              </div>
+            `).join("")
+          : `<div class="empty-state" style="width:100%; padding:12px 6px;">No ${sp.name} (${adultLabel}) raised yet. Reach 100% daily goal with ${sp.name} selected.</div>`;
+
+        return `
+          <div class="grove-card">
+            <div class="grove-header">
+              <div class="grove-title">
+                <span>${sp.name} ${sp.groupWord}</span>
+                <span class="grove-count-pill farm-pill">${list.length}</span>
+              </div>
+              <span class="subtitle">Goal time: ${fmtDuration(groupGoalTotal)}</span>
+            </div>
+            <div class="grove-trees-strip pasture-strip">${animalsHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
     // --- Streaks & Daily Goal ---
     function computeStreaks(effectiveTodayMins) {
       const minsByDay = {};
@@ -2352,9 +2591,10 @@
 
       renderCompanion(effectiveTodayMins, goalMins, companion);
 
-      const { trees, birds } = computeCompletedDays();
+      const { trees, birds, farm } = computeCompletedDays();
       renderForestTab(trees);
       renderAviaryTab(birds);
+      renderPastureTab(farm);
     }
 
     // --- Line Chart Renderer ---
@@ -2774,7 +3014,7 @@
       }
     }, 1000);
 
-    // Main Tab Switcher (Tracker / Forest / Aviary)
+    // Main Tab Switcher (Tracker / Forest / Aviary / Pasture)
     document.querySelectorAll("#main-tabs .main-tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         activeTab = btn.dataset.tab;
@@ -2782,18 +3022,20 @@
         document.getElementById("tab-tracker").classList.toggle("active", activeTab === "tracker");
         document.getElementById("tab-forest").classList.toggle("active", activeTab === "forest");
         document.getElementById("tab-aviary").classList.toggle("active", activeTab === "aviary");
-        const { trees, birds } = computeCompletedDays();
+        document.getElementById("tab-pasture").classList.toggle("active", activeTab === "pasture");
+        const { trees, birds, farm } = computeCompletedDays();
         if (activeTab === "forest") renderForestTab(trees);
         if (activeTab === "aviary") renderAviaryTab(birds);
+        if (activeTab === "pasture") renderPastureTab(farm);
       });
     });
 
-    // Companion Kind (Tree / Bird) & Species Controls
+    // Companion Kind (Tree / Bird / Farm) & Species Controls
     function syncSpeciesDropdownForKind(kind, selectedSpecies) {
       const sel = document.getElementById("companion-species-select");
       const lbl = document.getElementById("species-picker-label");
-      const list = kind === "bird" ? BIRD_SPECIES : TREE_SPECIES;
-      lbl.textContent = kind === "bird" ? "Bird" : "Tree";
+      const list = kind === "bird" ? BIRD_SPECIES : kind === "farm" ? FARM_SPECIES : TREE_SPECIES;
+      lbl.textContent = kind === "bird" ? "Bird" : kind === "farm" ? "Animal" : "Tree";
       sel.innerHTML = list.map(item => `<option value="${item.id}">${escapeHtml(item.name)}</option>`).join("");
       const valid = list.some(i => i.id === selectedSpecies) ? selectedSpecies : list[0].id;
       sel.value = valid;
@@ -2805,7 +3047,9 @@
         const kind = btn.dataset.kind;
         const species = kind === "bird"
           ? (state.settings.birdSpecies || "philippine_eagle")
-          : (state.settings.treeSpecies || "oak");
+          : kind === "farm"
+            ? (state.settings.farmSpecies || "carabao")
+            : (state.settings.treeSpecies || "oak");
         setTodayCompanion(kind, species);
         saveState();
         renderCompanionSelectorUI();
