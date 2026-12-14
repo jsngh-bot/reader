@@ -123,45 +123,113 @@
       font-weight: 700;
     }
 
-    /* Streak & Daily Target Strip */
-    .streak-grid {
+    /* Daily Tree Growth & Streak Section */
+    .tree-hero {
       display: grid;
-      grid-template-columns: 1fr 1fr 1.2fr;
+      grid-template-columns: 124px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .tree-stage-box {
+      background: radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.16), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 12px;
+      height: 132px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tree-stage-tag {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    .tree-info-col {
+      display: flex;
+      flex-direction: column;
       gap: 8px;
-      margin-bottom: 12px;
+    }
+
+    .streak-mini-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
     }
 
     .stat-pill {
       background: var(--surface-2);
-      border-radius: 11px;
-      padding: 10px;
+      border-radius: 10px;
+      padding: 8px 10px;
       border: 1px solid rgba(255, 255, 255, 0.04);
     }
 
     .stat-label {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--text-muted);
       display: block;
-      margin-bottom: 2px;
     }
 
     .stat-val {
-      font-size: 1.12rem;
+      font-size: 1.05rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
     }
 
-    .stat-sub {
-      font-size: 0.68rem;
+    .daily-goal-box {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+
+    .daily-goal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 5px;
+    }
+
+    .daily-goal-inline {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 7px;
+      font-size: 0.72rem;
       color: var(--text-muted);
     }
 
+    .inline-num-input {
+      width: 58px;
+      padding: 4px 6px;
+      font-size: 0.78rem;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-align: center;
+      font-weight: 700;
+    }
+
     .progress-wrap {
-      background: var(--surface-2);
+      background: var(--surface);
       height: 8px;
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 6px;
     }
 
     .progress-fill {
@@ -172,9 +240,27 @@
     }
 
     /* Timer Section */
+    .session-goal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-2);
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 0.76rem;
+    }
+
+    .session-goal-inputs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
     .timer-display {
       text-align: center;
-      padding: 10px 0 14px;
+      padding: 6px 0 12px;
     }
 
     .timer-clock {
@@ -189,11 +275,31 @@
       color: var(--green);
     }
 
+    .timer-clock.goal-hit {
+      color: var(--amber);
+    }
+
     .timer-meta {
       font-size: 0.78rem;
       color: var(--text-muted);
       margin-top: 2px;
       min-height: 18px;
+    }
+
+    .session-prog-wrap {
+      background: var(--surface-2);
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px auto 2px;
+      max-width: 260px;
+    }
+
+    .session-prog-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.3s ease;
     }
 
     .timer-controls {
@@ -252,7 +358,7 @@
       pointer-events: none;
     }
 
-    /* Tallies Tabs */
+    /* Tallies Tabs & Line Chart */
     .timeframe-tabs {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -278,6 +384,58 @@
       background: var(--surface);
       color: var(--accent);
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    .chart-card-box {
+      background: var(--surface-2);
+      border-radius: 11px;
+      padding: 10px 10px 8px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .chart-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .chart-metric-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .metric-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .metric-btn.active {
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .chart-svg-wrap {
+      width: 100%;
+      height: 145px;
+      position: relative;
+    }
+
+    .chart-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
     }
 
     .tally-grid {
@@ -314,7 +472,7 @@
     .dist-row {
       display: flex;
       gap: 6px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     .dist-chip {
@@ -540,27 +698,44 @@
     </div>
   </header>
 
-  <!-- Streaks & Daily Progress -->
+  <!-- Daily Tree Growth & Streaks -->
   <section class="card">
-    <div class="streak-grid">
-      <div class="stat-pill">
-        <span class="stat-label">Current Streak</span>
-        <span class="stat-val" id="current-streak" style="color: var(--amber);">0d</span>
-        <span class="stat-sub" id="streak-rule-sub">≥10p or 15m</span>
+    <div class="tree-hero">
+      <div class="tree-stage-box">
+        <span class="tree-stage-tag" id="tree-stage-label">Seed</span>
+        <svg id="tree-svg" viewBox="0 0 120 120" width="112" height="112" aria-label="Daily reading tree growth"></svg>
       </div>
-      <div class="stat-pill">
-        <span class="stat-label">Best Streak</span>
-        <span class="stat-val" id="best-streak">0d</span>
-        <span class="stat-sub">all-time record</span>
+
+      <div class="tree-info-col">
+        <div class="streak-mini-row">
+          <div class="stat-pill">
+            <span class="stat-label">Current Streak</span>
+            <span class="stat-val" id="current-streak" style="color: var(--amber);">0d</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Best Streak</span>
+            <span class="stat-val" id="best-streak">0d</span>
+          </div>
+        </div>
+
+        <div class="daily-goal-box">
+          <div class="daily-goal-top">
+            <span class="stat-label" style="font-weight:700; color:var(--text);">Daily Tree Goal</span>
+            <span class="stat-val" id="today-goal-pct" style="font-size:0.95rem; color: var(--green);">0%</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-fill" id="today-progress-bar"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+            <span class="subtitle" id="today-goal-text">0m / 60m</span>
+            <div class="daily-goal-inline" style="margin-top:0;">
+              <span>Goal:</span>
+              <input type="number" id="quick-daily-mins" class="inline-num-input" min="1" max="720" value="60" />
+              <span>min</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="stat-pill">
-        <span class="stat-label">Today's Goal</span>
-        <span class="stat-val" id="today-goal-pct" style="color: var(--green);">0%</span>
-        <span class="stat-sub" id="today-goal-text">0 / 10 pages</span>
-      </div>
-    </div>
-    <div class="progress-wrap">
-      <div class="progress-fill" id="today-progress-bar"></div>
     </div>
   </section>
 
@@ -570,17 +745,31 @@
       <span class="card-title">Live Reading Timer</span>
       <span class="subtitle" id="timer-status-badge">Ready</span>
     </div>
+
+    <div class="session-goal-bar">
+      <span style="color: var(--text-muted); font-weight: 600;">Session Target</span>
+      <div class="session-goal-inputs">
+        <input type="number" id="session-target-mins" class="inline-num-input" min="0" max="600" value="20" />
+        <span style="color: var(--text-muted);">min</span>
+        <span id="session-goal-status" style="margin-left:6px; font-weight:700; color:var(--accent);">20m left</span>
+      </div>
+    </div>
+
     <div class="timer-display">
       <div class="timer-clock" id="timer-clock">00:00:00</div>
+      <div class="session-prog-wrap" id="session-prog-wrap">
+        <div class="session-prog-fill" id="session-prog-fill"></div>
+      </div>
       <div class="timer-meta" id="timer-started-label">Tap Start when you open your book</div>
     </div>
+
     <div class="timer-controls">
       <button class="btn btn-primary" id="btn-start-pause">Start Reading</button>
       <button class="btn btn-stop" id="btn-finish" disabled>Finish & Log</button>
     </div>
   </section>
 
-  <!-- Multi-Timeframe Tallies -->
+  <!-- Multi-Timeframe Tallies + Line Graph -->
   <section class="card">
     <div class="card-header">
       <span class="card-title">Reading Tallies</span>
@@ -593,6 +782,18 @@
       <button class="tf-btn" data-tf="month">Month</button>
       <button class="tf-btn" data-tf="year">Year</button>
       <button class="tf-btn" data-tf="all">All-Time</button>
+    </div>
+
+    <!-- Line Graph -->
+    <div class="chart-card-box">
+      <div class="chart-top-bar">
+        <span class="subtitle" id="chart-caption" style="font-weight:600;">Cumulative Minutes Today</span>
+        <div class="chart-metric-toggle" id="chart-metric-toggle">
+          <button type="button" class="metric-btn active" data-metric="minutes">Minutes</button>
+          <button type="button" class="metric-btn" data-metric="pages">Pages</button>
+        </div>
+      </div>
+      <div class="chart-svg-wrap" id="tally-line-chart"></div>
     </div>
 
     <div class="tally-grid">
@@ -667,7 +868,10 @@
         <div class="form-group full">
           <label>Trigger / Context</label>
           <div class="chip-group" id="context-chips">
-            <button type="button" class="choice-chip selected" data-val="Habit Anchor">Habit Anchor</button>
+            <button type="button" class="choice-chip selected" data-val="Morning Reading">Morning Reading</button>
+            <button type="button" class="choice-chip" data-val="Afternoon Reading">Afternoon Reading</button>
+            <button type="button" class="choice-chip" data-val="Night Reading">Night Reading</button>
+            <button type="button" class="choice-chip" data-val="Habit Anchor">Habit Anchor</button>
             <button type="button" class="choice-chip" data-val="Replaced Scrolling">Replaced Scrolling</button>
             <button type="button" class="choice-chip" data-val="Break / Downtime">Break / Downtime</button>
             <button type="button" class="choice-chip" data-val="Before Sleep">Before Sleep</button>
@@ -707,19 +911,16 @@
       </div>
       <div class="form-grid">
         <div class="form-group">
-          <label for="set-goal-pages">Daily Page Goal</label>
-          <input type="number" id="set-goal-pages" min="1" max="500" />
+          <label for="set-goal-mins">Daily Tree Goal (minutes)</label>
+          <input type="number" id="set-goal-mins" min="1" max="720" />
         </div>
         <div class="form-group">
-          <label for="set-goal-mins">Daily Minutes Goal</label>
-          <input type="number" id="set-goal-mins" min="1" max="600" />
+          <label for="set-goal-pages">Daily Page Streak Target</label>
+          <input type="number" id="set-goal-pages" min="1" max="500" />
         </div>
         <div class="form-group full">
-          <label for="set-goal-mode">Primary Daily Progress Bar</label>
-          <select id="set-goal-mode">
-            <option value="pages">Pages per day (e.g. 10 pages)</option>
-            <option value="minutes">Minutes per day (e.g. 20 mins)</option>
-          </select>
+          <label for="set-session-mins">Default Single-Session Goal (minutes)</label>
+          <input type="number" id="set-session-mins" min="1" max="600" />
         </div>
         <div class="form-group full" style="margin-top: 4px;">
           <button type="button" class="btn btn-primary" id="btn-save-settings">Save Goals</button>
@@ -760,7 +961,7 @@
 
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         const swCode = `
-          const CACHE = 'readlog-v1';
+          const CACHE = 'readlog-v2';
           self.addEventListener('install', e => {
             e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])));
             self.skipWaiting();
@@ -785,24 +986,30 @@
 
     // --- State Management ---
     const STORAGE_KEY = "readlog_sessions_v1";
-    const SETTINGS_KEY = "readlog_settings_v1";
-    const TIMER_KEY = "readlog_active_timer_v1";
+    const SETTINGS_KEY = "readlog_settings_v2";
+    const TIMER_KEY = "readlog_active_timer_v2";
 
     let sessions = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
     let settings = Object.assign({
       goalPages: 10,
-      goalMinutes: 20,
-      goalMode: "pages"
+      goalMinutes: 60,
+      sessionGoalMinutes: 20
     }, JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}"));
 
     let timerState = JSON.parse(localStorage.getItem(TIMER_KEY) || "null") || {
       running: false,
       accumulatedMs: 0,
       lastResumeTs: null,
-      initialStartTs: null
+      initialStartTs: null,
+      sessionTargetMins: settings.sessionGoalMinutes
     };
 
+    if (typeof timerState.sessionTargetMins !== "number") {
+      timerState.sessionTargetMins = settings.sessionGoalMinutes;
+    }
+
     let activeTimeframe = "day";
+    let chartMetric = "minutes";
     let timerInterval = null;
     let isTimerCompletion = false;
 
@@ -838,7 +1045,7 @@
 
     function getStartOfWeek(dateObj) {
       const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
-      const day = d.getDay(); // 0 Sun, 1 Mon
+      const day = d.getDay();
       const diff = (day === 0 ? -6 : 1) - day;
       d.setDate(d.getDate() + diff);
       return d;
@@ -861,6 +1068,85 @@
       localStorage.setItem(TIMER_KEY, JSON.stringify(timerState));
     }
 
+    // --- Dynamic Tree Growth Renderer (Seed -> Sprout -> Sapling -> Young Tree -> Full Canopy Tree) ---
+    function renderGrowthTree(progressRatio) {
+      const p = Math.max(0, Math.min(1, progressRatio));
+      const svg = document.getElementById("tree-svg");
+      const stageLabel = document.getElementById("tree-stage-label");
+
+      let stageName = "Seed";
+      if (p >= 1) stageName = "Full Tree";
+      else if (p >= 0.7) stageName = "Lush Tree";
+      else if (p >= 0.4) stageName = "Young Tree";
+      else if (p >= 0.15) stageName = "Sapling";
+      else if (p > 0) stageName = "Sprout";
+      stageLabel.textContent = stageName;
+
+      let markup = `
+        <ellipse cx="60" cy="108" rx="46" ry="7" fill="#334155" />
+        <path d="M22 108 Q60 99 98 108 Z" fill="#78350f" />
+      `;
+
+      if (p === 0) {
+        markup += `
+          <ellipse cx="60" cy="103" rx="7" ry="4.5" fill="#d97706" stroke="#92400e" stroke-width="1.2" />
+          <path d="M56 102 Q60 99 64 102" stroke="#fef3c7" stroke-width="1" fill="none" opacity="0.7" />
+        `;
+      } else if (p < 0.15) {
+        const h = 8 + (p / 0.15) * 14;
+        markup += `
+          <ellipse cx="60" cy="104" rx="6" ry="3.8" fill="#b45309" />
+          <path d="M60 103 Q58 ${103 - h * 0.6} 60 ${103 - h}" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round" fill="none" />
+          <ellipse cx="54" cy="${103 - h + 2}" rx="6" ry="3" transform="rotate(-25 54 ${103 - h + 2})" fill="#22c55e" />
+          <ellipse cx="66" cy="${103 - h + 2}" rx="6" ry="3" transform="rotate(25 66 ${103 - h + 2})" fill="#4ade80" />
+        `;
+      } else {
+        const t = (p - 0.15) / 0.85;
+        const trunkTopY = 82 - t * 34;
+        const trunkWidth = 4 + t * 7;
+
+        markup += `
+          <path d="M${60 - trunkWidth * 0.65} 105
+                   Q${60 - trunkWidth * 0.35} ${(105 + trunkTopY) / 2} ${60 - trunkWidth * 0.28} ${trunkTopY}
+                   L${60 + trunkWidth * 0.28} ${trunkTopY}
+                   Q${60 + trunkWidth * 0.35} ${(105 + trunkTopY) / 2} ${60 + trunkWidth * 0.65} 105 Z"
+                fill="#92400e" />
+        `;
+
+        if (t > 0.3) {
+          markup += `
+            <path d="M60 ${trunkTopY + 14} L${60 - 14 * t} ${trunkTopY + 4}" stroke="#78350f" stroke-width="${1.5 + t * 2}" stroke-linecap="round" />
+            <path d="M60 ${trunkTopY + 10} L${60 + 15 * t} ${trunkTopY + 1}" stroke="#78350f" stroke-width="${1.5 + t * 2}" stroke-linecap="round" />
+          `;
+        }
+
+        const mainR = 13 + t * 18;
+        const sideR = 9 + t * 14;
+        markup += `
+          <circle cx="${60 - sideR * 0.9}" cy="${trunkTopY + 4}" r="${sideR}" fill="#15803d" />
+          <circle cx="${60 + sideR * 0.9}" cy="${trunkTopY + 4}" r="${sideR}" fill="#16a34a" />
+          <circle cx="60" cy="${trunkTopY - 4}" r="${mainR}" fill="#22c55e" />
+        `;
+
+        if (t > 0.55) {
+          const topR = 8 + (t - 0.55) * 16;
+          markup += `<circle cx="60" cy="${trunkTopY - 13 * t}" r="${topR}" fill="#4ade80" opacity="0.92" />`;
+        }
+
+        if (p >= 1) {
+          markup += `
+            <circle cx="46" cy="46" r="2.7" fill="#fbbf24" />
+            <circle cx="72" cy="43" r="2.7" fill="#fbbf24" />
+            <circle cx="58" cy="31" r="2.7" fill="#fbbf24" />
+            <circle cx="65" cy="54" r="2.5" fill="#f59e0b" />
+            <circle cx="49" cy="56" r="2.5" fill="#f59e0b" />
+          `;
+        }
+      }
+
+      svg.innerHTML = markup;
+    }
+
     // --- Timer Logic ---
     function getElapsedMs() {
       if (!timerState.running) return timerState.accumulatedMs;
@@ -874,25 +1160,52 @@
       const finishBtn = document.getElementById("btn-finish");
       const badge = document.getElementById("timer-status-badge");
       const startedLbl = document.getElementById("timer-started-label");
+      const goalStatusEl = document.getElementById("session-goal-status");
+      const sessionFillEl = document.getElementById("session-prog-fill");
 
       clockEl.textContent = formatClock(ms);
 
+      const targetMins = Math.max(0, Number(timerState.sessionTargetMins) || 0);
+      const elapsedMins = ms / 60000;
+
+      if (targetMins > 0) {
+        const pct = Math.min(100, (elapsedMins / targetMins) * 100);
+        sessionFillEl.style.width = `${pct}%`;
+        if (elapsedMins >= targetMins) {
+          goalStatusEl.textContent = "Goal reached!";
+          goalStatusEl.style.color = "var(--amber)";
+          sessionFillEl.style.background = "var(--amber)";
+        } else {
+          const remSecs = Math.max(0, Math.ceil(targetMins * 60 - ms / 1000));
+          const rm = Math.floor(remSecs / 60);
+          const rs = String(remSecs % 60).padStart(2, "0");
+          goalStatusEl.textContent = `${rm}:${rs} left`;
+          goalStatusEl.style.color = "var(--accent)";
+          sessionFillEl.style.background = "var(--accent)";
+        }
+      } else {
+        sessionFillEl.style.width = "0%";
+        goalStatusEl.textContent = "No limit";
+        goalStatusEl.style.color = "var(--text-muted)";
+      }
+
       if (timerState.running) {
-        clockEl.classList.add("running");
+        clockEl.classList.toggle("goal-hit", targetMins > 0 && elapsedMins >= targetMins);
+        clockEl.classList.toggle("running", !(targetMins > 0 && elapsedMins >= targetMins));
         startPauseBtn.textContent = "Pause";
         startPauseBtn.className = "btn btn-pause";
         finishBtn.disabled = false;
         badge.textContent = "Reading in progress";
         badge.style.color = "var(--green)";
       } else if (ms > 0) {
-        clockEl.classList.remove("running");
+        clockEl.classList.remove("running", "goal-hit");
         startPauseBtn.textContent = "Resume";
         startPauseBtn.className = "btn btn-primary";
         finishBtn.disabled = false;
         badge.textContent = "Paused";
         badge.style.color = "var(--amber)";
       } else {
-        clockEl.classList.remove("running");
+        clockEl.classList.remove("running", "goal-hit");
         startPauseBtn.textContent = "Start Reading";
         startPauseBtn.className = "btn btn-primary";
         finishBtn.disabled = true;
@@ -906,7 +1219,27 @@
       } else {
         startedLbl.textContent = "Tap Start when you open your book";
       }
+
+      updateDailyTreeAndGoal();
     }
+
+    document.getElementById("session-target-mins").value = timerState.sessionTargetMins;
+    document.getElementById("session-target-mins").addEventListener("input", e => {
+      const val = Math.max(0, parseInt(e.target.value, 10) || 0);
+      timerState.sessionTargetMins = val;
+      settings.sessionGoalMinutes = val;
+      saveTimerState();
+      saveAll();
+      updateTimerUI();
+    });
+
+    document.getElementById("quick-daily-mins").value = settings.goalMinutes;
+    document.getElementById("quick-daily-mins").addEventListener("input", e => {
+      const val = Math.max(1, parseInt(e.target.value, 10) || 60);
+      settings.goalMinutes = val;
+      saveAll();
+      renderDashboard();
+    });
 
     document.getElementById("btn-start-pause").addEventListener("click", () => {
       if (timerState.running) {
@@ -943,7 +1276,13 @@
     });
 
     document.getElementById("btn-discard-timer").addEventListener("click", () => {
-      timerState = { running: false, accumulatedMs: 0, lastResumeTs: null, initialStartTs: null };
+      timerState = {
+        running: false,
+        accumulatedMs: 0,
+        lastResumeTs: null,
+        initialStartTs: null,
+        sessionTargetMins: settings.sessionGoalMinutes
+      };
       saveTimerState();
       updateTimerUI();
       closeLogModal();
@@ -964,11 +1303,10 @@
 
       const qualifiedDates = new Set(
         Object.keys(byDate).filter(d =>
-          byDate[d].pages >= settings.goalPages || byDate[d].mins >= settings.goalMinutes
+          byDate[d].mins >= settings.goalMinutes || byDate[d].pages >= settings.goalPages
         )
       );
 
-      // Current streak (includes today if qualified, or yesterday if today not yet done)
       let current = 0;
       const cursor = new Date();
       const todayStr = toLocalDateStr(cursor);
@@ -980,7 +1318,6 @@
         cursor.setDate(cursor.getDate() - 1);
       }
 
-      // Best streak across all dates
       const sortedDates = Array.from(qualifiedDates).sort();
       let best = 0;
       let run = 0;
@@ -999,6 +1336,171 @@
 
       const todayStats = byDate[todayStr] || { mins: 0, pages: 0 };
       return { current, best, todayStats };
+    }
+
+    function updateDailyTreeAndGoal() {
+      const { current, best, todayStats } = computeStreaks();
+      document.getElementById("current-streak").textContent = `${current}d`;
+      document.getElementById("best-streak").textContent = `${best}d`;
+
+      const liveExtraMins = getElapsedMs() / 60000;
+      const totalTodayMins = todayStats.mins + liveExtraMins;
+      const targetMins = Math.max(1, Number(settings.goalMinutes) || 60);
+      const ratio = totalTodayMins / targetMins;
+      const pct = Math.min(100, Math.round(ratio * 100));
+
+      document.getElementById("today-goal-pct").textContent = `${pct}%`;
+      document.getElementById("today-goal-text").textContent = `${Math.floor(totalTodayMins)}m / ${targetMins}m`;
+      document.getElementById("today-progress-bar").style.width = `${pct}%`;
+
+      renderGrowthTree(ratio);
+    }
+
+    // --- Line Chart Builder ---
+    function buildChartSeries(tf, filteredSessions, metric) {
+      const now = new Date();
+      const valOf = s => metric === "pages" ? (Number(s.pages) || 0) : (Number(s.duration) || 0);
+
+      if (tf === "day") {
+        const sorted = [...filteredSessions].sort((a, b) => (a.startTime || "").localeCompare(b.startTime || ""));
+        const points = [{ label: "Start", value: 0 }];
+        let running = 0;
+        sorted.forEach(s => {
+          running += valOf(s);
+          points.push({ label: s.startTime || "", value: running });
+        });
+        if (points.length === 1) points.push({ label: "Now", value: 0 });
+        return { points, caption: `Cumulative ${metric === "pages" ? "Pages" : "Minutes"} Today` };
+      }
+
+      if (tf === "week") {
+        const start = getStartOfWeek(now);
+        const dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+        const points = [];
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(start);
+          d.setDate(start.getDate() + i);
+          const dStr = toLocalDateStr(d);
+          const sum = filteredSessions.filter(s => s.date === dStr).reduce((a, s) => a + valOf(s), 0);
+          points.push({ label: dayNames[i], value: sum });
+        }
+        return { points, caption: `Daily ${metric === "pages" ? "Pages" : "Minutes"} (Mon–Sun)` };
+      }
+
+      if (tf === "month") {
+        const year = now.getFullYear();
+        const month = now.getMonth();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const points = [];
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          const sum = filteredSessions.filter(s => s.date === dStr).reduce((a, s) => a + valOf(s), 0);
+          points.push({ label: day === 1 || day % 5 === 0 || day === daysInMonth ? String(day) : "", value: sum });
+        }
+        return { points, caption: `Daily ${metric === "pages" ? "Pages" : "Minutes"} This Month` };
+      }
+
+      if (tf === "year") {
+        const year = now.getFullYear();
+        const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        const points = monthNames.map((mName, idx) => {
+          const prefix = `${year}-${String(idx + 1).padStart(2, "0")}`;
+          const sum = filteredSessions.filter(s => s.date.startsWith(prefix)).reduce((a, s) => a + valOf(s), 0);
+          return { label: mName, value: sum };
+        });
+        return { points, caption: `Monthly ${metric === "pages" ? "Pages" : "Minutes"} (${year})` };
+      }
+
+      const byMonth = {};
+      filteredSessions.forEach(s => {
+        const ym = s.date.slice(0, 7);
+        byMonth[ym] = (byMonth[ym] || 0) + valOf(s);
+      });
+      const keys = Object.keys(byMonth).sort();
+      if (keys.length === 0) {
+        return { points: [{ label: "Start", value: 0 }, { label: "Now", value: 0 }], caption: "All-Time Trend" };
+      }
+      if (keys.length === 1) {
+        return {
+          points: [{ label: "Start", value: 0 }, { label: keys[0], value: byMonth[keys[0]] }],
+          caption: `All-Time Monthly ${metric === "pages" ? "Pages" : "Minutes"}`
+        };
+      }
+      const points = keys.map((k, idx) => ({
+        label: idx === 0 || idx === keys.length - 1 || idx % Math.ceil(keys.length / 5) === 0 ? k : "",
+        value: byMonth[k]
+      }));
+      return { points, caption: `All-Time Monthly ${metric === "pages" ? "Pages" : "Minutes"}` };
+    }
+
+    function renderLineChart(tf, filteredSessions) {
+      const container = document.getElementById("tally-line-chart");
+      const { points, caption } = buildChartSeries(tf, filteredSessions, chartMetric);
+      document.getElementById("chart-caption").textContent = caption;
+
+      const W = 440;
+      const H = 135;
+      const padL = 32;
+      const padR = 12;
+      const padT = 14;
+      const padB = 22;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const maxVal = Math.max(1, ...points.map(p => p.value));
+      const strokeColor = chartMetric === "pages" ? "#10b981" : "#38bdf8";
+      const fillId = chartMetric === "pages" ? "gradPages" : "gradMins";
+
+      const coords = points.map((pt, i) => {
+        const x = padL + (points.length === 1 ? plotW / 2 : (i / (points.length - 1)) * plotW);
+        const y = padT + plotH - (pt.value / maxVal) * plotH;
+        return { x, y, label: pt.label, value: pt.value };
+      });
+
+      const linePath = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ");
+      const areaPath = `${linePath} L${coords[coords.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L${coords[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
+
+      const midVal = Math.round(maxVal / 2);
+      const yTicks = [
+        { val: maxVal, y: padT },
+        { val: midVal, y: padT + plotH / 2 },
+        { val: 0, y: padT + plotH }
+      ];
+
+      const gridLines = yTicks.map(t => `
+        <line x1="${padL}" y1="${t.y}" x2="${W - padR}" y2="${t.y}" stroke="#334155" stroke-width="0.8" stroke-dasharray="3 3" />
+        <text x="${padL - 5}" y="${t.y + 3}" text-anchor="end" fill="#94a3b8" font-size="9" font-family="sans-serif">${t.val}</text>
+      `).join("");
+
+      const xLabels = coords.map(c => c.label ? `
+        <text x="${c.x}" y="${H - 5}" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="sans-serif">${c.label}</text>
+      ` : "").join("");
+
+      const dots = coords.length <= 32 ? coords.map(c => `
+        <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${coords.length > 15 ? 2.2 : 3.2}" fill="${strokeColor}" stroke="#0f172a" stroke-width="1.2">
+          <title>${c.label || ""}: ${c.value} ${chartMetric}</title>
+        </circle>
+      `).join("") : "";
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="gradMins" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0" />
+            </linearGradient>
+            <linearGradient id="gradPages" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10b981" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0.0" />
+            </linearGradient>
+          </defs>
+          ${gridLines}
+          <path d="${areaPath}" fill="url(#${fillId})" />
+          <path d="${linePath}" fill="none" stroke="${strokeColor}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          ${dots}
+          ${xLabels}
+        </svg>
+      `;
     }
 
     // --- Tallies & Filtering ---
@@ -1027,22 +1529,9 @@
         weekday: "short", month: "short", day: "numeric"
       });
 
-      // Streaks & Goal
-      const { current, best, todayStats } = computeStreaks();
-      document.getElementById("current-streak").textContent = `${current}d`;
-      document.getElementById("best-streak").textContent = `${best}d`;
-      document.getElementById("streak-rule-sub").textContent = `≥${settings.goalPages}p or ${settings.goalMinutes}m`;
+      document.getElementById("quick-daily-mins").value = settings.goalMinutes;
+      updateDailyTreeAndGoal();
 
-      const targetVal = settings.goalMode === "pages" ? settings.goalPages : settings.goalMinutes;
-      const currentVal = settings.goalMode === "pages" ? todayStats.pages : todayStats.mins;
-      const unitLabel = settings.goalMode === "pages" ? "pages" : "mins";
-      const pct = Math.min(100, Math.round((currentVal / Math.max(1, targetVal)) * 100));
-
-      document.getElementById("today-goal-pct").textContent = `${pct}%`;
-      document.getElementById("today-goal-text").textContent = `${currentVal} / ${targetVal} ${unitLabel}`;
-      document.getElementById("today-progress-bar").style.width = `${pct}%`;
-
-      // Tallies
       const filtered = filterSessionsByTimeframe(activeTimeframe);
       const rangeNames = {
         day: "Today",
@@ -1052,6 +1541,8 @@
         all: "All-Time History"
       };
       document.getElementById("tally-range-label").textContent = rangeNames[activeTimeframe];
+
+      renderLineChart(activeTimeframe, filtered);
 
       const totalMins = filtered.reduce((acc, s) => acc + (Number(s.duration) || 0), 0);
       const totalPages = filtered.reduce((acc, s) => acc + (Number(s.pages) || 0), 0);
@@ -1075,7 +1566,6 @@
       document.getElementById("tally-daily-avg").textContent = formatDuration(dailyAvg);
       document.getElementById("tally-active-days").textContent = `${activeDays} active day${activeDays === 1 ? "" : "s"}`;
 
-      // Time of Day Distribution
       const tod = { morning: 0, afternoon: 0, evening: 0, night: 0 };
       filtered.forEach(s => {
         tod[getTimeOfDayBucket(s.startTime)] += Number(s.duration) || 0;
@@ -1085,13 +1575,11 @@
       document.getElementById("tod-evening").textContent = formatDuration(tod.evening);
       document.getElementById("tod-night").textContent = formatDuration(tod.night);
 
-      // Book Datalist Suggestions
       const uniqueBooks = Array.from(new Set(sessions.map(s => s.book).filter(Boolean)));
       document.getElementById("book-suggestions").innerHTML = uniqueBooks
         .map(b => `<option value="${b.replace(/"/g, "&quot;")}"></option>`)
         .join("");
 
-      // Recent Sessions List
       document.getElementById("total-logged-count").textContent = `${sessions.length} total`;
       const listEl = document.getElementById("session-list");
       const sorted = [...sessions].sort((a, b) => `${b.date} ${b.startTime}`.localeCompare(`${a.date} ${a.startTime}`));
@@ -1136,12 +1624,20 @@
       renderDashboard();
     };
 
-    // --- Timeframe Tabs ---
+    // --- Timeframe & Chart Metric Toggles ---
     document.getElementById("timeframe-tabs").addEventListener("click", e => {
       if (!e.target.classList.contains("tf-btn")) return;
       document.querySelectorAll(".tf-btn").forEach(b => b.classList.remove("active"));
       e.target.classList.add("active");
       activeTimeframe = e.target.dataset.tf;
+      renderDashboard();
+    });
+
+    document.getElementById("chart-metric-toggle").addEventListener("click", e => {
+      if (!e.target.classList.contains("metric-btn")) return;
+      document.querySelectorAll(".metric-btn").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      chartMetric = e.target.dataset.metric;
       renderDashboard();
     });
 
@@ -1156,13 +1652,22 @@
     function openLogModal({ fromTimer = false, date, startTime, duration } = {}) {
       isTimerCompletion = fromTimer;
       const now = new Date();
+      const useTime = startTime || toLocalTimeStr(now);
       document.getElementById("log-modal-heading").textContent = fromTimer ? "Complete Reading Session" : "Log Manual Session";
       document.getElementById("inp-date").value = date || toLocalDateStr(now);
-      document.getElementById("inp-start").value = startTime || toLocalTimeStr(now);
+      document.getElementById("inp-start").value = useTime;
       document.getElementById("inp-duration").value = duration || 15;
       document.getElementById("inp-pages").value = "";
 
-      // Pre-fill most recent book
+      // Auto-select Morning / Afternoon / Night Reading chip based on start time
+      const hour = parseInt(useTime.split(":")[0], 10);
+      const autoContext = hour >= 5 && hour < 12
+        ? "Morning Reading"
+        : (hour >= 12 && hour < 18 ? "Afternoon Reading" : "Night Reading");
+      document.querySelectorAll("#context-chips .choice-chip").forEach(c => {
+        c.classList.toggle("selected", c.dataset.val === autoContext);
+      });
+
       const lastWithBook = [...sessions].reverse().find(s => s.book);
       document.getElementById("inp-book").value = lastWithBook ? lastWithBook.book : "";
 
@@ -1179,7 +1684,7 @@
 
     document.getElementById("session-form").addEventListener("submit", e => {
       e.preventDefault();
-      const selectedContext = document.querySelector("#context-chips .choice-chip.selected")?.dataset.val || "Habit Anchor";
+      const selectedContext = document.querySelector("#context-chips .choice-chip.selected")?.dataset.val || "Morning Reading";
       const entry = {
         id: String(Date.now()) + Math.random().toString(36).slice(2, 6),
         date: document.getElementById("inp-date").value,
@@ -1196,7 +1701,13 @@
       saveAll();
 
       if (isTimerCompletion) {
-        timerState = { running: false, accumulatedMs: 0, lastResumeTs: null, initialStartTs: null };
+        timerState = {
+          running: false,
+          accumulatedMs: 0,
+          lastResumeTs: null,
+          initialStartTs: null,
+          sessionTargetMins: settings.sessionGoalMinutes
+        };
         saveTimerState();
         updateTimerUI();
       }
@@ -1207,9 +1718,9 @@
 
     // --- Settings & Export Modal ---
     document.getElementById("open-settings-btn").addEventListener("click", () => {
-      document.getElementById("set-goal-pages").value = settings.goalPages;
       document.getElementById("set-goal-mins").value = settings.goalMinutes;
-      document.getElementById("set-goal-mode").value = settings.goalMode;
+      document.getElementById("set-goal-pages").value = settings.goalPages;
+      document.getElementById("set-session-mins").value = settings.sessionGoalMinutes;
       document.getElementById("settings-modal").classList.add("open");
     });
 
@@ -1218,10 +1729,14 @@
     });
 
     document.getElementById("btn-save-settings").addEventListener("click", () => {
+      settings.goalMinutes = Math.max(1, parseInt(document.getElementById("set-goal-mins").value, 10) || 60);
       settings.goalPages = Math.max(1, parseInt(document.getElementById("set-goal-pages").value, 10) || 10);
-      settings.goalMinutes = Math.max(1, parseInt(document.getElementById("set-goal-mins").value, 10) || 20);
-      settings.goalMode = document.getElementById("set-goal-mode").value;
+      settings.sessionGoalMinutes = Math.max(0, parseInt(document.getElementById("set-session-mins").value, 10) || 20);
+      timerState.sessionTargetMins = settings.sessionGoalMinutes;
+      document.getElementById("session-target-mins").value = settings.sessionGoalMinutes;
       saveAll();
+      saveTimerState();
+      updateTimerUI();
       renderDashboard();
       document.getElementById("settings-modal").classList.remove("open");
     });
