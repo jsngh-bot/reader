@@ -1,9 +1,9 @@
-html_code = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#1e3f2d" />
+  <meta name="theme-color" content="#142c20" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -11,20 +11,20 @@ html_code = """<!DOCTYPE html>
   <link id="manifest-link" rel="manifest" />
   <style>
     :root {
-      --bg: #f6f4ec;
-      --surface: #fffdf7;
-      --surface-2: #ebe7da;
-      --border: #c5d1c8;
-      --text: #163022;
-      --text-muted: #4b6556;
-      --accent: #2d6a4f;
-      --accent-dim: rgba(45, 106, 79, 0.14);
-      --green: #3b7a57;
-      --green-dim: rgba(59, 122, 87, 0.15);
-      --amber: #9a6b1f;
-      --amber-dim: rgba(154, 107, 31, 0.15);
-      --red: #9e2a2b;
-      --red-dim: rgba(158, 42, 43, 0.14);
+      --bg: #142c20;
+      --surface: #1b3a2b;
+      --surface-2: #234937;
+      --border: #35644d;
+      --text: #fffdf7;
+      --text-muted: #cfe0d6;
+      --accent: #a8d5ba;
+      --accent-dim: rgba(168, 213, 186, 0.16);
+      --green: #8fd1ab;
+      --green-dim: rgba(143, 209, 171, 0.16);
+      --amber: #f3c677;
+      --amber-dim: rgba(243, 198, 119, 0.18);
+      --red: #f28b82;
+      --red-dim: rgba(242, 139, 130, 0.16);
       --radius: 14px;
     }
 
@@ -62,12 +62,12 @@ html_code = """<!DOCTYPE html>
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #24573e, #4a8b68);
+      background: #fffdf7;
       display: grid;
       place-items: center;
       font-weight: 800;
       font-size: 16px;
-      color: #fffdf7;
+      color: #163022;
     }
 
     h1 {
@@ -108,7 +108,7 @@ html_code = """<!DOCTYPE html>
       border-radius: var(--radius);
       padding: 15px;
       margin-bottom: 12px;
-      box-shadow: 0 2px 6px rgba(22, 48, 34, 0.04);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
     }
 
     .card-header {
@@ -135,7 +135,7 @@ html_code = """<!DOCTYPE html>
     }
 
     .tree-stage-box {
-      background: radial-gradient(circle at 50% 82%, rgba(59, 122, 87, 0.2), rgba(235, 231, 218, 0.9));
+      background: radial-gradient(circle at 50% 82%, rgba(168, 213, 186, 0.18), rgba(20, 44, 32, 0.95));
       border: 1px solid var(--border);
       border-radius: 12px;
       height: 136px;
@@ -158,8 +158,8 @@ html_code = """<!DOCTYPE html>
       letter-spacing: 0.04em;
       padding: 2px 6px;
       border-radius: 999px;
-      background: #fffdf7;
-      color: var(--accent);
+      background: #142c20;
+      color: #fffdf7;
       border: 1px solid var(--border);
     }
 
@@ -239,7 +239,7 @@ html_code = """<!DOCTYPE html>
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, #3b7a57, #23533b);
+      background: linear-gradient(90deg, #7ec49c, #fffdf7);
       width: 0%;
       transition: width 0.3s ease;
     }
@@ -339,17 +339,17 @@ html_code = """<!DOCTYPE html>
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: #fffdf7;
+      background: #fffdf7;
+      color: #163022;
     }
 
     .btn-pause {
       background: var(--amber);
-      color: #fffdf7;
+      color: #142c20;
     }
 
     .btn-stop {
-      background: #1f4d36;
+      background: #2f5e47;
       color: #fffdf7;
     }
 
@@ -458,7 +458,7 @@ html_code = """<!DOCTYPE html>
 
     .book-prog-fill {
       height: 100%;
-      background: linear-gradient(90deg, #3b7a57, #1f4d36);
+      background: linear-gradient(90deg, #7ec49c, #fffdf7);
       transition: width 0.25s ease;
     }
 
@@ -517,7 +517,7 @@ html_code = """<!DOCTYPE html>
     .tf-btn.active {
       background: var(--surface);
       color: var(--accent);
-      box-shadow: 0 1px 3px rgba(22, 48, 34, 0.12);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
     }
 
     .chart-card-box {
@@ -789,7 +789,7 @@ html_code = """<!DOCTYPE html>
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(22, 48, 34, 0.55);
+      background: rgba(7, 18, 13, 0.72);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -1162,10 +1162,10 @@ html_code = """<!DOCTYPE html>
         short_name: "ReadLog",
         start_url: "./",
         display: "standalone",
-        background_color: "#f6f4ec",
-        theme_color: "#2d6a4f",
+        background_color: "#142c20",
+        theme_color: "#142c20",
         icons: [{
-          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%232d6a4f'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='104' fill='%23fffdf7'%3ER%3C/text%3E%3C/svg%3E",
+          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23fffdf7'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='104' fill='%23163022'%3ER%3C/text%3E%3C/svg%3E",
           sizes: "192x192",
           type: "image/svg+xml"
         }]
@@ -1332,7 +1332,7 @@ html_code = """<!DOCTYPE html>
       stageLabel.textContent = stageName;
 
       let markup = `
-        <ellipse cx="65" cy="109" rx="52" ry="7.5" fill="#d7dfd9" />
+        <ellipse cx="65" cy="109" rx="52" ry="7.5" fill="#294f3d" />
         <path d="M18 109 Q65 99 112 109 Z" fill="#6b4423" />
       `;
 
@@ -1830,7 +1830,7 @@ html_code = """<!DOCTYPE html>
       const plotH = H - padT - padB;
 
       const maxVal = Math.max(1, ...points.map(p => p.value));
-      const strokeColor = chartMetric === "pages" ? "#3b7a57" : "#2d6a4f";
+      const strokeColor = chartMetric === "pages" ? "#8fd1ab" : "#fffdf7";
       const fillId = chartMetric === "pages" ? "gradPages" : "gradMins";
 
       const coords = points.map((pt, i) => {
@@ -1850,16 +1850,16 @@ html_code = """<!DOCTYPE html>
       ];
 
       const gridLines = yTicks.map(t => `
-        <line x1="${padL}" y1="${t.y}" x2="${W - padR}" y2="${t.y}" stroke="#c5d1c8" stroke-width="0.9" stroke-dasharray="3 3" />
-        <text x="${padL - 5}" y="${t.y + 3}" text-anchor="end" fill="#4b6556" font-size="9" font-family="sans-serif">${t.val}</text>
+        <line x1="${padL}" y1="${t.y}" x2="${W - padR}" y2="${t.y}" stroke="#3a6b53" stroke-width="0.9" stroke-dasharray="3 3" />
+        <text x="${padL - 5}" y="${t.y + 3}" text-anchor="end" fill="#cfe0d6" font-size="9" font-family="sans-serif">${t.val}</text>
       `).join("");
 
       const xLabels = coords.map(c => c.label ? `
-        <text x="${c.x}" y="${H - 5}" text-anchor="middle" fill="#4b6556" font-size="9" font-family="sans-serif">${c.label}</text>
+        <text x="${c.x}" y="${H - 5}" text-anchor="middle" fill="#cfe0d6" font-size="9" font-family="sans-serif">${c.label}</text>
       ` : "").join("");
 
       const dots = coords.length <= 32 ? coords.map(c => `
-        <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${coords.length > 15 ? 2.2 : 3.2}" fill="${strokeColor}" stroke="#fffdf7" stroke-width="1.2">
+        <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${coords.length > 15 ? 2.2 : 3.2}" fill="${strokeColor}" stroke="#1b3a2b" stroke-width="1.4">
           <title>${c.label || ""}: ${c.value} ${chartMetric}</title>
         </circle>
       `).join("") : "";
@@ -1868,12 +1868,12 @@ html_code = """<!DOCTYPE html>
         <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
           <defs>
             <linearGradient id="gradMins" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#2d6a4f" stop-opacity="0.28" />
-              <stop offset="100%" stop-color="#2d6a4f" stop-opacity="0.0" />
+              <stop offset="0%" stop-color="#fffdf7" stop-opacity="0.26" />
+              <stop offset="100%" stop-color="#fffdf7" stop-opacity="0.0" />
             </linearGradient>
             <linearGradient id="gradPages" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#3b7a57" stop-opacity="0.28" />
-              <stop offset="100%" stop-color="#3b7a57" stop-opacity="0.0" />
+              <stop offset="0%" stop-color="#8fd1ab" stop-opacity="0.26" />
+              <stop offset="100%" stop-color="#8fd1ab" stop-opacity="0.0" />
             </linearGradient>
           </defs>
           ${gridLines}
@@ -2185,7 +2185,7 @@ html_code = """<!DOCTYPE html>
         `"${(s.format || "").replace(/"/g, '""')}"`,
         s.focus || ""
       ].join(","));
-      downloadFile([headers.join(","), ...rows].join("\\n"), `readlog-${toLocalDateStr(new Date())}.csv`, "text/csv");
+      downloadFile([headers.join(","), ...rows].join("\n"), `readlog-${toLocalDateStr(new Date())}.csv`, "text/csv");
     });
 
     document.getElementById("inp-import-json").addEventListener("change", e => {
@@ -2218,9 +2218,4 @@ html_code = """<!DOCTYPE html>
   </script>
 </body>
 </html>
-"""
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_code)
-
-print("Updated index.html with author, total chapters, grand oak tree, and Dark Sea Green + Cream White theme.")
+```[cite: 5]
