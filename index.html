@@ -7,8 +7,15 @@
 <meta name="theme-color" content="#f4efe6">
 <title>Read Shelf</title>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/epubjs/dist/epub.min.js"></script>
+<!-- Load dependencies in order: Supabase, JSZip, EPUB.js, then app configuration. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script>
+  // EPUB.js expects JSZip to be available globally.
+  window.JSZip = window.JSZip || (typeof JSZip !== "undefined" ? JSZip : undefined);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js"></script>
+<script src="./config.js"></script>
   
 <style>
 :root {
@@ -487,7 +494,31 @@ footer{
 <footer>READ SHELF · YOUR PERSONAL READING SPACE</footer>
 
 <script>
-const client = supabase.createClient(
+if (!window.supabase || typeof SUPABASE_URL === "undefined" || typeof SUPABASE_PUBLISHABLE_KEY === "undefined") {
+  document.body.insertAdjacentHTML(
+    "afterbegin",
+    '<p style="padding:16px;color:#9d4528">App setup error: Supabase library or config.js could not be loaded. Check that config.js is in the same GitHub repository folder as index.html.</p>'
+  );
+  throw new Error("Supabase library or config.js not loaded.");
+}
+
+if (typeof window.JSZip === "undefined") {
+  document.body.insertAdjacentHTML(
+    "afterbegin",
+    '<p style="padding:16px;color:#9d4528">App setup error: JSZip failed to load. Refresh the page or check whether the JSZip CDN is blocked.</p>'
+  );
+  throw new Error("JSZip library not loaded.");
+}
+
+if (typeof window.ePub === "undefined") {
+  document.body.insertAdjacentHTML(
+    "afterbegin",
+    '<p style="padding:16px;color:#9d4528">App setup error: EPUB.js failed to load.</p>'
+  );
+  throw new Error("EPUB.js library not loaded.");
+}
+
+const client = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY
 );
