@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -540,6 +541,7 @@ let saveTimer = null;
 let currentFontSize = 100;
 let currentTheme = "light";
 let loadedHighlightIds = [];
+let highlightCfiById = {};
 let selectedHighlightId = null;
 
 const colors = {
@@ -1075,10 +1077,13 @@ async function loadAnnotations() {
 
   // Remove old overlays before rebuilding them. This prevents duplicate
   // highlights when the reader font size or theme changes.
+  // epub.js removes annotations by their CFI range, not by the CSS class name.
   for(const id of loadedHighlightIds) {
-    rendition?.annotations.remove("highlight-" + id,"highlight");
+    const cfi = highlightCfiById[id];
+    if(cfi) rendition?.annotations.remove(cfi,"highlight");
   }
   loadedHighlightIds = [];
+  highlightCfiById = {};
 
   for(const item of highlights.data) {
     rendition.annotations.highlight(
@@ -1093,6 +1098,7 @@ async function loadAnnotations() {
       }
     );
     loadedHighlightIds.push(item.id);
+    highlightCfiById[item.id] = item.location_cfi;
 
     const div = document.createElement("div");
     div.className = "annotation";
@@ -1179,7 +1185,11 @@ async function deleteAnnotation(table,id) {
   if(error) return alert(error.message);
 
   if(table === "highlights") {
-    rendition?.annotations.remove("highlight-" + id,"highlight");
+    // Remove the visible EPUB overlay using the exact CFI key epub.js registered.
+    const cfi = highlightCfiById[id];
+    if(cfi) rendition?.annotations.remove(cfi,"highlight");
+    delete highlightCfiById[id];
+    loadedHighlightIds = loadedHighlightIds.filter(itemId => itemId !== id);
     selectedHighlightId = null;
     $("highlightAction").classList.add("hidden");
   }
