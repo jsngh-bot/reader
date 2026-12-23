@@ -234,6 +234,7 @@ input{
 }
 
 #readerContent{
+  position:relative;
   flex:1;
   min-height:0;
   display:flex;
@@ -457,6 +458,10 @@ footer{
 
   <div id="readerContent">
     <div id="viewer"></div>
+    <div id="highlightAction" class="hidden" style="position:absolute;z-index:20;top:12px;right:16px;padding:8px;background:var(--paper);border:1px solid var(--border);border-radius:8px;box-shadow:0 3px 12px rgba(0,0,0,.16)">
+    <button id="deleteSelectedHighlight" class="danger">Delete highlight</button>
+    <button id="cancelSelectedHighlight" class="secondary">Cancel</button>
+  </div>
   </div>
 
   <div id="readerFooter" class="reader-footer">
@@ -535,6 +540,7 @@ let saveTimer = null;
 let currentFontSize = 100;
 let currentTheme = "light";
 let loadedHighlightIds = [];
+let selectedHighlightId = null;
 
 const colors = {
   yellow:"#f4dc65",
@@ -825,6 +831,13 @@ async function openBook(book) {
 
     await rendition.display(progress?.location_cfi || undefined);
 
+    rendition.on("markClicked",(cfiRange, data) => {
+      const highlightId = data && data.highlightId;
+      if(!highlightId) return;
+      selectedHighlightId = highlightId;
+      $("highlightAction").classList.remove("hidden");
+    });
+
     rendition.on("relocated",location => {
       currentCfi = location.start.cfi;
 
@@ -889,6 +902,8 @@ function closeReader() {
   $("fontSettings").classList.add("hidden");
   $("selectionTools").classList.add("hidden");
 
+  $("highlightAction").classList.add("hidden");
+  selectedHighlightId = null;
   if(rendition) rendition.destroy();
   if(epubBook) epubBook.destroy();
 
@@ -1068,7 +1083,7 @@ async function loadAnnotations() {
   for(const item of highlights.data) {
     rendition.annotations.highlight(
       item.location_cfi,
-      {},
+      {highlightId:item.id},
       null,
       "highlight-" + item.id,
       {
@@ -1165,10 +1180,24 @@ async function deleteAnnotation(table,id) {
 
   if(table === "highlights") {
     rendition?.annotations.remove("highlight-" + id,"highlight");
+    selectedHighlightId = null;
+    $("highlightAction").classList.add("hidden");
   }
 
+  // Update the current reader in place. Do not reload or navigate away.
   await loadAnnotations();
 }
+
+
+$("deleteSelectedHighlight").onclick = async () => {
+  if(!selectedHighlightId) return;
+  await deleteAnnotation("highlights",selectedHighlightId);
+};
+
+$("cancelSelectedHighlight").onclick = () => {
+  selectedHighlightId = null;
+  $("highlightAction").classList.add("hidden");
+};
 
 // ==========================================
 // BOOKMARKS
