@@ -3,153 +3,351 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f4efe6">
 <title>Read Shelf</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/epubjs/dist/epub.min.js"></script>
 <script src="config.js"></script>
 
 <style>
 :root {
-  --forest: #1c2e26;
-  --parchment: #f4efe6;
-  --paper: #fffdf8;
-  --terracotta: #c86d3b;
-  --muted: #817e73;
-  --border: #e5dfd3;
+  --forest:#1c2e26;
+  --parchment:#f4efe6;
+  --paper:#fffdf8;
+  --terra:#c86d3b;
+  --muted:#817e73;
+  --border:#e5dfd3;
 }
 
-* { box-sizing: border-box; }
+*{box-sizing:border-box}
 
-body {
-  margin: 0;
-  background: var(--parchment);
-  color: var(--forest);
-  font-family: Georgia, "Times New Roman", serif;
-  min-height: 100vh;
+body{
+  margin:0;
+  background:var(--parchment);
+  color:var(--forest);
+  font-family:Georgia,"Times New Roman",serif;
 }
 
-button, input { font: inherit; }
+button,input,select{font:inherit}
+button{cursor:pointer}
 
-header {
-  padding: 22px 7%;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+header{
+  height:75px;
+  padding:0 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
 }
 
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-  letter-spacing: -1px;
+.logo{
+  font-size:25px;
+  font-weight:bold;
+  letter-spacing:-1px;
 }
 
-.logo span { color: var(--terracotta); }
+.logo span{color:var(--terra)}
 
-main {
-  max-width: 1100px;
-  margin: 70px auto;
-  padding: 0 24px;
+main{
+  max-width:1200px;
+  margin:45px auto;
+  padding:0 24px;
 }
 
-.auth-card {
-  background: var(--paper);
-  max-width: 430px;
-  margin: auto;
-  padding: 38px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+.hidden{display:none!important}
+
+button{
+  border:0;
+  border-radius:5px;
+  padding:11px 17px;
 }
 
-h1 { font-size: 32px; margin-top: 0; }
-
-.subtitle {
-  color: var(--muted);
-  line-height: 1.6;
+.primary{
+  background:var(--forest);
+  color:white;
 }
 
-input {
-  width: 100%;
-  padding: 14px;
-  margin: 8px 0 18px;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  background: white;
-  color: var(--forest);
+.primary:hover{background:#30483b}
+
+.secondary{
+  background:transparent;
+  color:var(--terra);
 }
 
-label { font-size: 14px; }
-
-button {
-  cursor: pointer;
-  border: none;
-  border-radius: 5px;
-  padding: 13px 20px;
+.danger{
+  background:#f8e9e3;
+  color:#9d4528;
 }
 
-.primary {
-  width: 100%;
-  background: var(--forest);
-  color: white;
+input{
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:5px;
+  background:white;
+  color:var(--forest);
 }
 
-.primary:hover { background: #30483b; }
-
-.secondary {
-  background: transparent;
-  color: var(--terracotta);
-  padding: 8px 0;
+#auth{
+  max-width:430px;
+  margin:65px auto;
+  padding:35px;
+  background:var(--paper);
+  border:1px solid var(--border);
+  border-radius:8px;
 }
 
-#message {
-  font-size: 14px;
-  line-height: 1.5;
-  margin-top: 16px;
-  color: var(--terracotta);
+#auth input{width:100%;margin:8px 0 18px}
+
+#message{
+  color:var(--terra);
+  font-size:14px;
+  line-height:1.5;
 }
 
-.hidden { display: none !important; }
+.subtitle{color:var(--muted);line-height:1.6}
 
-#library {
-  display: none;
+.library-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
 }
 
-.library-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
+.upload-area{
+  background:var(--paper);
+  border:1px dashed var(--border);
+  padding:25px;
+  border-radius:7px;
+  margin:30px 0;
 }
 
-.empty-state {
-  margin-top: 35px;
-  padding: 65px 20px;
-  text-align: center;
-  background: var(--paper);
-  border: 1px dashed var(--border);
-  border-radius: 8px;
+.upload-area input{max-width:100%}
+
+#bookGrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
+  gap:24px;
+  margin-top:25px;
 }
 
-.empty-state p {
-  color: var(--muted);
-  line-height: 1.7;
+.book-card{
+  min-width:0;
+  cursor:pointer;
 }
 
-footer {
-  text-align: center;
-  color: var(--muted);
-  padding: 35px;
-  font-size: 13px;
+.book-cover{
+  height:225px;
+  background:#e8e0d1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:16px;
+  border-radius:4px;
+  box-shadow:3px 4px 9px #00000015;
+  overflow:hidden;
 }
 
-@media(max-width: 600px) {
-  header { padding: 18px 6%; }
-  main { margin: 40px auto; }
-  .auth-card { padding: 25px; }
-  h1 { font-size: 28px; }
+.book-cover strong{
+  font-size:19px;
+  line-height:1.3;
+}
+
+.book-cover small{
+  margin-top:12px;
+  color:var(--muted);
+}
+
+.book-info{
+  padding-top:12px;
+  line-height:1.4;
+}
+
+.book-info strong{display:block}
+.book-info small{color:var(--muted)}
+
+.book-actions{
+  display:flex;
+  justify-content:space-between;
+  margin-top:7px;
+}
+
+.book-actions button{
+  font-size:12px;
+  padding:5px;
+}
+
+.empty-state{
+  background:var(--paper);
+  padding:55px 20px;
+  text-align:center;
+  border:1px dashed var(--border);
+  margin-top:30px;
+}
+
+#reader{
+  position:fixed;
+  inset:0;
+  z-index:10;
+  background:var(--parchment);
+  display:flex;
+  flex-direction:column;
+}
+
+.reader-header{
+  min-height:65px;
+  padding:10px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  border-bottom:1px solid var(--border);
+  background:var(--paper);
+}
+
+.reader-title{
+  font-size:17px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.reader-controls{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.reader-controls button{
+  background:transparent;
+  color:var(--forest);
+}
+
+#readerContent{
+  flex:1;
+  min-height:0;
+  display:flex;
+  align-items:stretch;
+  justify-content:center;
+  padding:15px 0;
+}
+
+#viewer{
+  width:100%;
+  max-width:850px;
+  height:100%;
+  background:var(--paper);
+}
+
+.reader-footer{
+  min-height:55px;
+  border-top:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+  background:var(--paper);
+}
+
+#progressText{
+  font-size:13px;
+  color:var(--muted);
+  min-width:90px;
+  text-align:center;
+}
+
+#selectionTools{
+  position:absolute;
+  z-index:20;
+  bottom:75px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--forest);
+  color:white;
+  padding:10px;
+  border-radius:7px;
+  display:flex;
+  gap:6px;
+  box-shadow:0 4px 15px #0003;
+}
+
+#selectionTools button{
+  background:transparent;
+  color:white;
+  padding:8px;
+  font-size:13px;
+}
+
+#notesPanel{
+  position:fixed;
+  right:0;
+  top:0;
+  bottom:0;
+  width:min(370px,90vw);
+  background:var(--paper);
+  z-index:30;
+  padding:25px;
+  overflow-y:auto;
+  box-shadow:-5px 0 20px #0002;
+}
+
+#notesPanel textarea{
+  width:100%;
+  min-height:100px;
+  padding:12px;
+  margin:12px 0;
+  border:1px solid var(--border);
+  resize:vertical;
+}
+
+.annotation{
+  border-bottom:1px solid var(--border);
+  padding:15px 0;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+.annotation button{
+  padding:6px;
+  font-size:12px;
+  margin-top:6px;
+}
+
+#fontSettings{
+  position:absolute;
+  right:15px;
+  top:70px;
+  z-index:25;
+  background:var(--paper);
+  border:1px solid var(--border);
+  padding:15px;
+  border-radius:7px;
+}
+
+#fontSettings button{margin:4px}
+
+footer{
+  padding:30px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+@media(max-width:600px){
+  header{padding:0 16px}
+  main{margin:30px auto;padding:0 16px}
+  #bookGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .book-cover{height:200px}
+  .reader-header{padding:8px}
+  .reader-title{max-width:100px;font-size:13px}
+  .reader-controls{gap:2px}
+  .reader-controls button{padding:9px}
+  #readerContent{padding:5px 0}
 }
 </style>
 </head>
@@ -158,113 +356,136 @@ footer {
 
 <header>
   <div class="logo">READ <span>SHELF.</span></div>
-  <div style="font-size:13px;color:#817e73">
-    YOUR PERSONAL LIBRARY
-  </div>
+  <div id="userLabel" style="font-size:12px;color:#817e73"></div>
 </header>
 
 <main>
 
-  <!-- LOGIN AND REGISTRATION -->
+<section id="auth">
+  <div id="loginForm">
+    <h1>Welcome back.</h1>
+    <p class="subtitle">Your library, wherever you read.</p>
 
-  <section id="auth">
-    <div class="auth-card">
+    <form id="signInForm">
+      <label>Email address</label>
+      <input type="email" id="loginEmail" required>
+      <label>Password</label>
+      <input type="password" id="loginPassword" required>
+      <button class="primary" style="width:100%">Sign in</button>
+    </form>
 
-      <div id="loginForm">
-        <h1>Welcome back.</h1>
-        <p class="subtitle">
-          Your library, wherever you read.
-        </p>
+    <p class="subtitle">
+      New here?
+      <button class="secondary" id="showRegister">Create account</button>
+    </p>
+  </div>
 
-        <form id="signInForm">
-          <label>Email address</label>
-          <input type="email" id="loginEmail"
-            placeholder="you@example.com" required>
+  <div id="registerForm" class="hidden">
+    <h1>Create account.</h1>
+    <p class="subtitle">Start building your personal library.</p>
 
-          <label>Password</label>
-          <input type="password" id="loginPassword"
-            placeholder="Your password" required>
+    <form id="signUpForm">
+      <label>Email address</label>
+      <input type="email" id="registerEmail" required>
+      <label>Password</label>
+      <input type="password" id="registerPassword"
+        minlength="8" required>
+      <button class="primary" style="width:100%">Register</button>
+    </form>
 
-          <button class="primary" type="submit">
-            Sign in
-          </button>
-        </form>
+    <button class="secondary" id="showLogin">Back to login</button>
+  </div>
 
-        <p class="subtitle">
-          New to Read Shelf?
-          <button class="secondary" id="showRegister">
-            Create an account
-          </button>
-        </p>
-      </div>
+  <p id="message" role="status"></p>
+</section>
 
-      <div id="registerForm" class="hidden">
-        <h1>Create your account.</h1>
-        <p class="subtitle">
-          Start building your personal library.
-        </p>
-
-        <form id="signUpForm">
-          <label>Email address</label>
-          <input type="email" id="registerEmail"
-            placeholder="you@example.com" required>
-
-          <label>Password</label>
-          <input type="password" id="registerPassword"
-            placeholder="At least 8 characters"
-            minlength="8" required>
-
-          <button class="primary" type="submit">
-            Create account
-          </button>
-        </form>
-
-        <p class="subtitle">
-          Already have an account?
-          <button class="secondary" id="showLogin">
-            Sign in
-          </button>
-        </p>
-      </div>
-
-      <div id="message" role="status"></div>
-
+<section id="library" class="hidden">
+  <div class="library-heading">
+    <div>
+      <h1>My Library.</h1>
+      <p class="subtitle">A quiet place for your books and thoughts.</p>
     </div>
-  </section>
+    <button class="secondary" id="signOut">Sign out</button>
+  </div>
 
-  <!-- PERSONAL LIBRARY -->
+  <div class="upload-area">
+    <h3>Add a book to your library</h3>
+    <p class="subtitle">Upload an EPUB file from your device.</p>
+    <input type="file" id="epubFile" accept=".epub,application/epub+zip">
+    <button class="primary" id="uploadButton">Upload EPUB</button>
+    <p id="uploadStatus" class="subtitle"></p>
+  </div>
 
-  <section id="library">
+  <h2>My Bookshelf</h2>
+  <div id="bookGrid"></div>
 
-    <div class="library-heading">
-      <div>
-        <h1>My Library.</h1>
-        <p class="subtitle">
-          A quiet place for your books and thoughts.
-        </p>
-      </div>
-
-      <button id="signOut" class="secondary">
-        Sign out
-      </button>
-    </div>
-
-    <div class="empty-state">
-      <h2>Your bookshelf awaits.</h2>
-      <p>
-        Your EPUB collection will appear here.<br>
-        Soon, your reading progress and annotations
-        will follow you across all your devices.
-      </p>
-    </div>
-
-  </section>
+  <div id="emptyLibrary" class="empty-state hidden">
+    <h2>Your bookshelf awaits.</h2>
+    <p class="subtitle">Upload your first EPUB to begin reading.</p>
+  </div>
+</section>
 
 </main>
 
-<footer>
-  READ SHELF · YOUR PERSONAL READING SPACE
-</footer>
+<div id="reader" class="hidden">
+
+  <div class="reader-header">
+    <button id="closeReader">← Library</button>
+    <div id="readerTitle" class="reader-title">Reading</div>
+
+    <div class="reader-controls">
+      <button id="fontButton" title="Font settings">Aa</button>
+      <button id="notesButton" title="Highlights and notes">Notes</button>
+    </div>
+  </div>
+
+  <div id="fontSettings" class="hidden">
+    <strong>Reading appearance</strong>
+    <p>Text size</p>
+    <button id="decreaseFont">A−</button>
+    <button id="increaseFont">A+</button>
+    <p>Theme</p>
+    <button data-theme="light">Light</button>
+    <button data-theme="sepia">Sepia</button>
+    <button data-theme="dark">Dark</button>
+  </div>
+
+  <div id="readerContent">
+    <div id="viewer"></div>
+  </div>
+
+  <div id="readerFooter" class="reader-footer">
+    <button id="previousPage">← Previous</button>
+    <span id="progressText">0%</span>
+    <button id="nextPage">Next →</button>
+  </div>
+
+  <div id="selectionTools" class="hidden">
+    <button data-color="yellow">Yellow</button>
+    <button data-color="green">Green</button>
+    <button data-color="blue">Blue</button>
+    <button data-color="pink">Pink</button>
+    <button id="clearSelection">Cancel</button>
+  </div>
+</div>
+
+<div id="notesPanel" class="hidden">
+  <button id="closeNotes" class="secondary">← Close</button>
+  <h2>My Annotations</h2>
+  <p class="subtitle">Highlights, notes and bookmarks.</p>
+
+  <h3>Highlights</h3>
+  <div id="highlightList"></div>
+
+  <h3>Bookmarks</h3>
+  <button id="addBookmark" class="primary">Bookmark current page</button>
+  <div id="bookmarkList"></div>
+
+  <h3>Notes</h3>
+  <div id="noteList"></div>
+</div>
+
+<footer>READ SHELF · YOUR PERSONAL READING SPACE</footer>
 
 <script>
 const client = supabase.createClient(
@@ -272,105 +493,690 @@ const client = supabase.createClient(
   SUPABASE_PUBLISHABLE_KEY
 );
 
-const authSection = document.getElementById("auth");
-const librarySection = document.getElementById("library");
-const loginForm = document.getElementById("loginForm");
-const registerForm = document.getElementById("registerForm");
-const message = document.getElementById("message");
+const $ = id => document.getElementById(id);
 
-function showMessage(text) {
-  message.textContent = text;
+let currentUser = null;
+let currentBook = null;
+let epubBook = null;
+let rendition = null;
+let currentCfi = null;
+let selectedCfi = null;
+let selectedText = "";
+let saveTimer = null;
+let currentFontSize = 100;
+let currentTheme = "light";
+
+const colors = {
+  yellow:"#f4dc65",
+  green:"#a4d7a0",
+  blue:"#a6c9ed",
+  pink:"#efb0bd"
+};
+
+function message(text) {
+  $("message").textContent = text;
+}
+
+function showAuth() {
+  $("auth").classList.remove("hidden");
+  $("library").classList.add("hidden");
+  $("reader").classList.add("hidden");
+  $("userLabel").textContent = "";
 }
 
 function showLibrary() {
-  authSection.style.display = "none";
-  librarySection.style.display = "block";
+  $("auth").classList.add("hidden");
+  $("library").classList.remove("hidden");
+  $("reader").classList.add("hidden");
+  $("userLabel").textContent = currentUser?.email || "";
 }
 
-function showAuthentication() {
-  authSection.style.display = "block";
-  librarySection.style.display = "none";
-}
-
-document.getElementById("showRegister").onclick = () => {
-  loginForm.classList.add("hidden");
-  registerForm.classList.remove("hidden");
-  showMessage("");
+$("showRegister").onclick = () => {
+  $("loginForm").classList.add("hidden");
+  $("registerForm").classList.remove("hidden");
+  message("");
 };
 
-document.getElementById("showLogin").onclick = () => {
-  registerForm.classList.add("hidden");
-  loginForm.classList.remove("hidden");
-  showMessage("");
+$("showLogin").onclick = () => {
+  $("registerForm").classList.add("hidden");
+  $("loginForm").classList.remove("hidden");
+  message("");
 };
 
-document.getElementById("signUpForm").onsubmit = async (event) => {
+$("signUpForm").onsubmit = async event => {
   event.preventDefault();
+  message("Creating account...");
 
-  showMessage("Creating your account...");
-
-  const email = document.getElementById("registerEmail").value;
-  const password = document.getElementById("registerPassword").value;
-
-  const { data, error } = await client.auth.signUp({
-    email,
-    password
+  const {data,error} = await client.auth.signUp({
+    email:$("registerEmail").value,
+    password:$("registerPassword").value
   });
 
-  if (error) {
-    showMessage(error.message);
-    return;
-  }
+  if(error) return message(error.message);
 
-  if (data.session) {
-    showLibrary();
-    return;
-  }
-
-  showMessage(
-    "Account created. Please check your email to confirm your registration."
-  );
-};
-
-document.getElementById("signInForm").onsubmit = async (event) => {
-  event.preventDefault();
-
-  showMessage("Signing in...");
-
-  const email = document.getElementById("loginEmail").value;
-  const password = document.getElementById("loginPassword").value;
-
-  const { error } = await client.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    showMessage(error.message);
-    return;
-  }
-
-  showLibrary();
-};
-
-document.getElementById("signOut").onclick = async () => {
-  const { error } = await client.auth.signOut();
-
-  if (error) {
-    alert(error.message);
-    return;
-  }
-
-  showAuthentication();
-};
-
-client.auth.onAuthStateChange((event, session) => {
-  if (session) {
-    showLibrary();
+  if(data.session) {
+    currentUser = data.user;
+    await loadLibrary();
   } else {
-    showAuthentication();
+    message("Check your email to confirm your account.");
+  }
+};
+
+$("signInForm").onsubmit = async event => {
+  event.preventDefault();
+  message("Signing in...");
+
+  const {data,error} = await client.auth.signInWithPassword({
+    email:$("loginEmail").value,
+    password:$("loginPassword").value
+  });
+
+  if(error) return message(error.message);
+
+  currentUser = data.user;
+  await loadLibrary();
+};
+
+$("signOut").onclick = async () => {
+  await client.auth.signOut();
+};
+
+client.auth.onAuthStateChange(async (event,session) => {
+  if(session) {
+    currentUser = session.user;
+    await loadLibrary();
+  } else {
+    currentUser = null;
+    closeReader();
+    showAuth();
   }
 });
+
+// ==========================================
+// BOOKSHELF
+// ==========================================
+
+async function loadLibrary() {
+  showLibrary();
+
+  $("bookGrid").innerHTML = "<p>Loading your books...</p>";
+
+  const {data,error} = await client
+    .from("books")
+    .select("*")
+    .eq("user_id",currentUser.id)
+    .order("created_at",{ascending:false});
+
+  if(error) {
+    $("bookGrid").textContent = error.message;
+    return;
+  }
+
+  $("bookGrid").innerHTML = "";
+  $("emptyLibrary").classList.toggle("hidden",data.length > 0);
+
+  for(const book of data) {
+    const card = document.createElement("div");
+    card.className = "book-card";
+
+    const cover = document.createElement("div");
+    cover.className = "book-cover";
+
+    const title = document.createElement("strong");
+    title.textContent = book.title;
+
+    const author = document.createElement("small");
+    author.textContent = book.author || "Unknown author";
+
+    cover.append(title,author);
+
+    const info = document.createElement("div");
+    info.className = "book-info";
+
+    const titleLabel = document.createElement("strong");
+    titleLabel.textContent = book.title;
+
+    const authorLabel = document.createElement("small");
+    authorLabel.textContent = book.author || "Unknown author";
+
+    const actions = document.createElement("div");
+    actions.className = "book-actions";
+
+    const open = document.createElement("button");
+    open.className = "primary";
+    open.textContent = "Read";
+    open.onclick = () => openBook(book);
+
+    const remove = document.createElement("button");
+    remove.className = "danger";
+    remove.textContent = "Remove";
+    remove.onclick = () => deleteBook(book);
+
+    actions.append(open,remove);
+    info.append(titleLabel,authorLabel,actions);
+    card.append(cover,info);
+
+    $("bookGrid").append(card);
+  }
+}
+
+$("uploadButton").onclick = async () => {
+  const file = $("epubFile").files[0];
+
+  if(!file) {
+    $("uploadStatus").textContent = "Choose an EPUB file first.";
+    return;
+  }
+
+  if(!file.name.toLowerCase().endsWith(".epub")) {
+    $("uploadStatus").textContent = "Only EPUB files are supported.";
+    return;
+  }
+
+  if(file.size > 50 * 1024 * 1024) {
+    $("uploadStatus").textContent = "Maximum file size is 50 MB.";
+    return;
+  }
+
+  $("uploadButton").disabled = true;
+  $("uploadStatus").textContent = "Uploading your book...";
+
+  try {
+    const path = currentUser.id + "/" +
+      crypto.randomUUID() + "-" +
+      file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+
+    const {error:uploadError} = await client.storage
+      .from("epub-library")
+      .upload(path,file,{
+        contentType:"application/epub+zip",
+        upsert:false
+      });
+
+    if(uploadError) throw uploadError;
+
+    const tempBook = ePub(await file.arrayBuffer());
+    await tempBook.ready;
+
+    const metadata = tempBook.package.metadata;
+
+    const {error:insertError} = await client
+      .from("books")
+      .insert({
+        user_id:currentUser.id,
+        title:metadata.title || file.name.replace(/\.epub$/i,""),
+        author:metadata.creator || "Unknown author",
+        file_path:path,
+        file_size:file.size
+      });
+
+    if(insertError) {
+      await client.storage.from("epub-library").remove([path]);
+      throw insertError;
+    }
+
+    tempBook.destroy();
+
+    $("epubFile").value = "";
+    $("uploadStatus").textContent = "Book added successfully.";
+
+    await loadLibrary();
+
+  } catch(error) {
+    $("uploadStatus").textContent = error.message;
+  } finally {
+    $("uploadButton").disabled = false;
+  }
+};
+
+async function deleteBook(book) {
+  if(!confirm("Remove this book from your library?")) return;
+
+  const {error} = await client.storage
+    .from("epub-library")
+    .remove([book.file_path]);
+
+  if(error) return alert(error.message);
+
+  const {error:dbError} = await client
+    .from("books")
+    .delete()
+    .eq("id",book.id)
+    .eq("user_id",currentUser.id);
+
+  if(dbError) return alert(dbError.message);
+
+  await loadLibrary();
+}
+
+// ==========================================
+// EPUB READER
+// ==========================================
+
+async function openBook(book) {
+  closeReader();
+
+  currentBook = book;
+
+  $("reader").classList.remove("hidden");
+  $("library").classList.add("hidden");
+  $("readerTitle").textContent = book.title;
+  $("progressText").textContent = "Loading...";
+
+  try {
+    const {data,error} = await client.storage
+      .from("epub-library")
+      .download(book.file_path);
+
+    if(error) throw error;
+
+    const arrayBuffer = await data.arrayBuffer();
+
+    epubBook = ePub(arrayBuffer);
+
+    await epubBook.ready;
+
+    rendition = epubBook.renderTo("viewer",{
+      width:"100%",
+      height:"100%",
+      spread:"none"
+    });
+
+    applyTheme();
+
+    const {data:progress,error:progressError} = await client
+      .from("reading_progress")
+      .select("*")
+      .eq("user_id",currentUser.id)
+      .eq("book_id",book.id)
+      .maybeSingle();
+
+    if(progressError) throw progressError;
+
+    await rendition.display(progress?.location_cfi || undefined);
+
+    rendition.on("relocated",location => {
+      currentCfi = location.start.cfi;
+
+      const percentage = Math.round(
+        location.start.percentage * 100
+      );
+
+      $("progressText").textContent = percentage + "%";
+
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(
+        () => saveProgress(location),
+        1200
+      );
+    });
+
+    rendition.on("selected",(cfiRange,contents) => {
+      const selection = contents.window.getSelection();
+
+      selectedCfi = cfiRange;
+      selectedText = selection ? selection.toString() : "";
+
+      if(selectedText.trim()) {
+        $("selectionTools").classList.remove("hidden");
+      }
+    });
+
+    await loadAnnotations();
+
+  } catch(error) {
+    alert("Unable to open EPUB: " + error.message);
+    closeReader();
+  }
+}
+
+async function saveProgress(location) {
+  if(!currentBook || !currentUser) return;
+
+  const {error} = await client
+    .from("reading_progress")
+    .upsert({
+      user_id:currentUser.id,
+      book_id:currentBook.id,
+      location_cfi:location.start.cfi,
+      percentage:location.start.percentage,
+      updated_at:new Date().toISOString()
+    },{
+      onConflict:"user_id,book_id"
+    });
+
+  if(error) console.error("Progress save failed:",error);
+}
+
+$("nextPage").onclick = () => rendition?.next();
+$("previousPage").onclick = () => rendition?.prev();
+
+function closeReader() {
+  clearTimeout(saveTimer);
+
+  $("reader").classList.add("hidden");
+  $("notesPanel").classList.add("hidden");
+  $("fontSettings").classList.add("hidden");
+  $("selectionTools").classList.add("hidden");
+
+  if(rendition) rendition.destroy();
+  if(epubBook) epubBook.destroy();
+
+  rendition = null;
+  epubBook = null;
+  currentBook = null;
+  currentCfi = null;
+}
+
+$("closeReader").onclick = async () => {
+  if(currentBook) {
+    const {data} = await client
+      .from("reading_progress")
+      .select("*")
+      .eq("user_id",currentUser.id)
+      .eq("book_id",currentBook.id)
+      .maybeSingle();
+
+    if(data) {
+      // Latest progress is already saved by relocation events.
+    }
+  }
+
+  closeReader();
+  await loadLibrary();
+};
+
+// ==========================================
+// READING APPEARANCE
+// ==========================================
+
+$("fontButton").onclick = () => {
+  $("fontSettings").classList.toggle("hidden");
+};
+
+$("increaseFont").onclick = () => {
+  currentFontSize = Math.min(180,currentFontSize+10);
+  applyTheme();
+};
+
+$("decreaseFont").onclick = () => {
+  currentFontSize = Math.max(70,currentFontSize-10);
+  applyTheme();
+};
+
+document.querySelectorAll("[data-theme]").forEach(button => {
+  button.onclick = () => {
+    currentTheme = button.dataset.theme;
+    applyTheme();
+  };
+});
+
+function applyTheme() {
+  if(!rendition) return;
+
+  const themes = {
+    light:{
+      background:"#fffdf8",
+      color:"#26352c"
+    },
+    sepia:{
+      background:"#f1e5cf",
+      color:"#493b2b"
+    },
+    dark:{
+      background:"#252923",
+      color:"#e5dfd2"
+    }
+  };
+
+  const theme = themes[currentTheme];
+
+  rendition.themes.default({
+    body:{
+      "background":theme.background + "!important",
+      "color":theme.color + "!important",
+      "font-family":"Georgia, serif !important",
+      "line-height":"1.8 !important",
+      "padding":"0 20px !important"
+    },
+    p:{
+      "font-size":currentFontSize + "% !important"
+    }
+  });
+}
+
+// ==========================================
+// HIGHLIGHTS
+// ==========================================
+
+document.querySelectorAll("[data-color]").forEach(button => {
+  button.onclick = () => saveHighlight(button.dataset.color);
+});
+
+$("clearSelection").onclick = () => {
+  $("selectionTools").classList.add("hidden");
+  selectedCfi = null;
+  selectedText = "";
+};
+
+async function saveHighlight(color) {
+  if(!selectedCfi || !selectedText || !currentBook) return;
+
+  const {data,error} = await client
+    .from("highlights")
+    .insert({
+      user_id:currentUser.id,
+      book_id:currentBook.id,
+      location_cfi:selectedCfi,
+      highlighted_text:selectedText,
+      color
+    })
+    .select()
+    .single();
+
+  if(error) return alert(error.message);
+
+  rendition.annotations.highlight(
+    selectedCfi,
+    {},
+    null,
+    "highlight-" + data.id,
+    {
+      fill:colors[color],
+      "fill-opacity":"0.4",
+      "mix-blend-mode":"multiply"
+    }
+  );
+
+  $("selectionTools").classList.add("hidden");
+  selectedCfi = null;
+  selectedText = "";
+
+  await loadAnnotations();
+}
+
+async function loadAnnotations() {
+  if(!currentBook) return;
+
+  const [highlights,bookmarks,notes] = await Promise.all([
+    client.from("highlights").select("*")
+      .eq("book_id",currentBook.id)
+      .order("created_at",{ascending:false}),
+
+    client.from("bookmarks").select("*")
+      .eq("book_id",currentBook.id)
+      .order("created_at",{ascending:false}),
+
+    client.from("notes").select("*")
+      .eq("book_id",currentBook.id)
+      .order("created_at",{ascending:false})
+  ]);
+
+  if(highlights.error || bookmarks.error || notes.error) {
+    console.error(highlights.error,bookmarks.error,notes.error);
+    return;
+  }
+
+  $("highlightList").innerHTML = "";
+  $("bookmarkList").innerHTML = "";
+  $("noteList").innerHTML = "";
+
+  for(const item of highlights.data) {
+    rendition.annotations.highlight(
+      item.location_cfi,
+      {},
+      null,
+      "highlight-" + item.id,
+      {
+        fill:colors[item.color] || colors.yellow,
+        "fill-opacity":"0.4",
+        "mix-blend-mode":"multiply"
+      }
+    );
+
+    const div = document.createElement("div");
+    div.className = "annotation";
+
+    const quote = document.createElement("p");
+    quote.textContent = "“" + item.highlighted_text + "”";
+
+    const remove = document.createElement("button");
+    remove.className = "danger";
+    remove.textContent = "Delete highlight";
+    remove.onclick = () => deleteAnnotation("highlights",item.id);
+
+    const jump = document.createElement("button");
+    jump.className = "secondary";
+    jump.textContent = "Go to passage";
+    jump.onclick = () => {
+      $("notesPanel").classList.add("hidden");
+      rendition.display(item.location_cfi);
+    };
+
+    div.append(quote,jump,remove);
+    $("highlightList").append(div);
+  }
+
+  for(const item of bookmarks.data) {
+    const div = document.createElement("div");
+    div.className = "annotation";
+
+    const jump = document.createElement("button");
+    jump.textContent = "Open bookmark";
+    jump.onclick = () => {
+      $("notesPanel").classList.add("hidden");
+      rendition.display(item.location_cfi);
+    };
+
+    const remove = document.createElement("button");
+    remove.className = "danger";
+    remove.textContent = "Delete";
+    remove.onclick = () => deleteAnnotation("bookmarks",item.id);
+
+    div.append(
+      document.createTextNode(item.label || "Saved page"),
+      jump,
+      remove
+    );
+
+    $("bookmarkList").append(div);
+  }
+
+  for(const item of notes.data) {
+    const div = document.createElement("div");
+    div.className = "annotation";
+
+    const text = document.createElement("p");
+    text.textContent = item.note_text;
+
+    const jump = document.createElement("button");
+    jump.className = "secondary";
+    jump.textContent = "Go to note";
+    jump.onclick = () => {
+      $("notesPanel").classList.add("hidden");
+      if(item.location_cfi) rendition.display(item.location_cfi);
+    };
+
+    const remove = document.createElement("button");
+    remove.className = "danger";
+    remove.textContent = "Delete note";
+    remove.onclick = () => deleteAnnotation("notes",item.id);
+
+    div.append(text,jump,remove);
+    $("noteList").append(div);
+  }
+}
+
+async function deleteAnnotation(table,id) {
+  if(!confirm("Delete this item?")) return;
+
+  const {error} = await client.from(table)
+    .delete()
+    .eq("id",id)
+    .eq("user_id",currentUser.id);
+
+  if(error) return alert(error.message);
+
+  if(table === "highlights") {
+    rendition?.annotations.remove("highlight-" + id,"highlight");
+  }
+
+  await loadAnnotations();
+}
+
+// ==========================================
+// BOOKMARKS
+// ==========================================
+
+$("addBookmark").onclick = async () => {
+  if(!currentCfi) return alert("Wait for the page to load.");
+
+  const {error} = await client.from("bookmarks").insert({
+    user_id:currentUser.id,
+    book_id:currentBook.id,
+    location_cfi:currentCfi,
+    label:"Reading bookmark"
+  });
+
+  if(error) return alert(error.message);
+
+  alert("Bookmark saved.");
+  await loadAnnotations();
+};
+
+// ==========================================
+// ANNOTATION PANEL
+// ==========================================
+
+$("notesButton").onclick = () => {
+  $("notesPanel").classList.toggle("hidden");
+};
+
+$("closeNotes").onclick = () => {
+  $("notesPanel").classList.add("hidden");
+};
+
+// ==========================================
+// INITIAL SESSION
+// ==========================================
+
+async function initialize() {
+  const {data,error} = await client.auth.getSession();
+
+  if(error) {
+    showAuth();
+    return;
+  }
+
+  if(data.session) {
+    currentUser = data.session.user;
+    await loadLibrary();
+  } else {
+    showAuth();
+  }
+}
+
+initialize();
 </script>
 
 </body>
